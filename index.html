@@ -120,6 +120,34 @@
     body.menu-open .menu-backdrop, body.add-panel-open .menu-backdrop { opacity: 1; visibility: visible; }
     body.menu-open .menu-panel { transform: translateX(0); }
     body.add-panel-open .add-panel { transform: translateX(0); }
+    /* Mobile-first visual editor */
+    .workspace-screen { display:none; margin:0; min-height:100dvh; height:100dvh; padding:0 12px 92px; align-items:center; justify-content:center; background:#f3f7ff; overflow:hidden; }
+    .workspace-screen.active { display:flex; }
+    .workspace-topbar { position:absolute; top:0; right:0; left:0; height:68px; display:flex; align-items:center; justify-content:space-between; padding:0 14px; background:linear-gradient(110deg,#1768ee,#3478d4); color:#fff; box-shadow:0 3px 12px #1d5fc52b; }
+    .workspace-brand { font:800 20px Poppins,Arial,sans-serif; direction:ltr; white-space:nowrap; }
+    .workspace-project { position:absolute; left:50%; transform:translateX(-50%); max-width:38%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:700 13px Vazir,Tahoma,sans-serif; }
+    .workspace-top-action { display:flex; align-items:center; justify-content:center; gap:6px; min-width:42px; height:40px; border:1px solid #ffffff55; border-radius:22px; background:#ffffff18; color:#fff; font:700 13px Vazir,Tahoma,sans-serif; }
+    .workspace-top-action svg { width:19px; height:19px; }
+    .workspace-tabs { display:none; }
+    .phone-frame { width:min(270px,72vw); height:min(550px,calc(100dvh - 190px)); min-height:360px; padding:6px; border:1px solid #050505; border-radius:43px; background:#050505; box-shadow:0 18px 38px #172b4a30,0 5px 12px #0003; }
+    .phone-screen { inset:6px; border-radius:37px; }
+    .mobile-editor-nav { position:fixed; z-index:5; right:10px; left:10px; bottom:10px; height:72px; display:grid; grid-template-columns:1fr 1.2fr 1fr; align-items:center; padding:7px; border:1px solid #e1eafb; border-radius:22px; background:#fff; box-shadow:0 8px 28px #244c8220; }
+    .mobile-editor-nav button { height:54px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; border:0; border-radius:15px; background:transparent; color:#536789; font:700 11px Vazir,Tahoma,sans-serif; }
+    .mobile-editor-nav button svg { width:21px; height:21px; }
+    .mobile-editor-nav .primary { background:#1768ee; color:#fff; font-size:14px; }
+    .editor-sheet { position:fixed; z-index:13; right:0; bottom:0; left:0; max-height:72dvh; padding:18px 18px calc(18px + env(safe-area-inset-bottom)); border-radius:24px 24px 0 0; background:#fff; box-shadow:0 -12px 35px #132e5528; transform:translateY(110%); transition:transform .32s cubic-bezier(.22,1,.36,1); overflow:auto; }
+    .editor-sheet.open { transform:translateY(0); }
+    .sheet-handle { width:42px; height:4px; margin:0 auto 15px; border-radius:9px; background:#d6e0ef; }
+    .sheet-title { margin:0 0 14px; color:#1c3151; font:800 17px Vazir,Tahoma,sans-serif; }
+    .sheet-tools { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
+    .sheet-tool { min-height:82px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; border:1px solid #e0e9f7; border-radius:15px; background:#f8fbff; color:#286fd4; font:700 12px Vazir,Tahoma,sans-serif; }
+    .sheet-tool svg { width:27px; height:27px; }
+    .sheet-field { display:block; margin:12px 0 6px; color:#40516b; font:700 13px Vazir,Tahoma,sans-serif; }
+    .sheet-input { width:100%; height:45px; padding:0 12px; border:1px solid #dce6f3; border-radius:11px; background:#fff; color:#24344c; font:14px Vazir,Tahoma,sans-serif; }
+    .sheet-close { width:100%; height:46px; margin-top:14px; border:0; border-radius:12px; background:#1768ee; color:#fff; font:700 14px Vazir,Tahoma,sans-serif; }
+    .sheet-backdrop { position:fixed; z-index:12; inset:0; border:0; background:#10213d55; opacity:0; visibility:hidden; transition:.25s; }
+    .sheet-backdrop.open { opacity:1; visibility:visible; }
+    @media (max-width:380px) { .workspace-brand{font-size:17px}.workspace-project{font-size:11px}.phone-frame{width:68vw} }
     @media (prefers-reduced-motion: reduce) {
       .menu-backdrop, .menu-panel, .add-panel, .menu-icon path { transition-duration: 0.01ms; }
     }
@@ -161,15 +189,48 @@
   </main>
 
   <main class="workspace-screen" id="workspaceScreen" aria-hidden="true">
-    <div class="workspace-tabs" aria-label="محل قرارگیری تب‌ها">
-      <button class="workspace-tab-add" id="workspaceAddButton" type="button">افزودن</button>
-      <button class="workspace-tab-customize" type="button">شخصی سازی</button>
-      <button class="workspace-tab-performance" type="button">عملکرد</button>
-    </div>
-    <div class="phone-frame" aria-label="قالب واقع‌گرایانه گوشی برای پیش‌نمایش اپلیکیشن">
+    <header class="workspace-topbar">
+      <span class="workspace-brand">App Flow</span>
+      <span class="workspace-project" id="workspaceProjectName">My App</span>
+      <button class="workspace-top-action" id="workspaceSaveButton" type="button" aria-label="ذخیره">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+        ذخیره
+      </button>
+    </header>
+    <div class="phone-frame" aria-label="پیش‌نمایش اپلیکیشن">
       <div class="phone-screen" id="phoneScreen"></div>
     </div>
+    <nav class="mobile-editor-nav" aria-label="ابزارهای ویرایش">
+      <button id="mobileCustomizeButton" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .3 1.8l.1.1-2.8 2.8-.1-.1a1.65 1.65 0 0 0-1.8-.3 1.65 1.65 0 0 0-1 1.5v.2h-4v-.2a1.65 1.65 0 0 0-1-1.5 1.65 1.65 0 0 0-1.8.3l-.1.1-2.8-2.8.1-.1a1.65 1.65 0 0 0 .3-1.8 1.65 1.65 0 0 0-1.5-1H3v-4h.2a1.65 1.65 0 0 0 1.5-1 1.65 1.65 0 0 0-.3-1.8l-.1-.1 2.8-2.8.1.1a1.65 1.65 0 0 0 1.8.3 1.65 1.65 0 0 0 1-1.5V3h4v.2a1.65 1.65 0 0 0 1 1.5 1.65 1.65 0 0 0 1.8-.3l.1-.1 2.8 2.8-.1.1a1.65 1.65 0 0 0-.3 1.8 1.65 1.65 0 0 0 1.5 1h.2v4h-.2a1.65 1.65 0 0 0-1.5 1Z"/></svg>
+        شخصی‌سازی
+      </button>
+      <button class="primary" id="mobileAddButton" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        افزودن
+      </button>
+      <button id="mobilePerformanceButton" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19V3"/></svg>
+        عملکرد
+      </button>
+    </nav>
   </main>
+  <button class="sheet-backdrop" id="sheetBackdrop" type="button" aria-label="بستن پنل"></button>
+  <section class="editor-sheet" id="addSheet" aria-label="افزودن عنصر">
+    <div class="sheet-handle"></div><h3 class="sheet-title">افزودن به صفحه</h3>
+    <div class="sheet-tools">
+      <button class="sheet-tool" data-add="0" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6V4h16v2M12 4v16M8 20h8"/></svg>متن</button>
+      <button class="sheet-tool" data-add="1" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>تصویر</button>
+      <button class="sheet-tool" data-add="2" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="3"/><path d="M9 12h6"/></svg>دکمه</button>
+      <button class="sheet-tool" data-add="3" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="4"/><path d="M14 5h6v6h-6zM5 15h8v6H5z"/></svg>شکل</button>
+    </div>
+  </section>
+  <section class="editor-sheet" id="customizeSheet" aria-label="شخصی‌سازی">
+    <div class="sheet-handle"></div><h3 class="sheet-title">شخصی‌سازی صفحه</h3>
+    <label class="sheet-field" for="pageBackground">رنگ پس‌زمینه</label><input class="sheet-input" id="pageBackground" type="color" value="#ffffff">
+    <label class="sheet-field" for="pageTitle">عنوان صفحه</label><input class="sheet-input" id="pageTitle" type="text" placeholder="عنوان اپلیکیشن">
+    <button class="sheet-close" id="applyCustomizeButton" type="button">اعمال تغییرات</button>
+  </section>
 
   <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
   <aside class="add-panel" id="addPanel" aria-hidden="true">
@@ -253,7 +314,46 @@
     const newProjectButton = document.getElementById("newProjectButton");
     const projectName = document.getElementById("projectName");
     const continueButton = document.getElementById("continueButton");
-    const backButton = document.getElementById("backButton");
+    const backButton = document.getElementById("backButton"); 
+    const workspaceProjectName = document.getElementById("workspaceProjectName");
+    const mobileAddButton = document.getElementById("mobileAddButton");
+    const mobileCustomizeButton = document.getElementById("mobileCustomizeButton");
+    const mobilePerformanceButton = document.getElementById("mobilePerformanceButton");
+    const addSheet = document.getElementById("addSheet");
+    const customizeSheet = document.getElementById("customizeSheet");
+    const sheetBackdrop = document.getElementById("sheetBackdrop");
+    const pageBackground = document.getElementById("pageBackground");
+    const pageTitle = document.getElementById("pageTitle");
+    function closeEditorSheets() {
+      addSheet.classList.remove("open"); customizeSheet.classList.remove("open");
+      sheetBackdrop.classList.remove("open");
+    }
+    function openEditorSheet(sheet) {
+      closeEditorSheets(); sheet.classList.add("open"); sheetBackdrop.classList.add("open");
+    }
+    mobileAddButton.addEventListener("click", () => openEditorSheet(addSheet));
+    mobileCustomizeButton.addEventListener("click", () => openEditorSheet(customizeSheet));
+    mobilePerformanceButton.addEventListener("click", () => {
+      openEditorSheet(customizeSheet);
+      document.querySelector("#customizeSheet .sheet-title").textContent = "عملکرد اپلیکیشن";
+      pageTitle.placeholder = "تنظیمات عملکرد در نسخه بعدی";
+    });
+    sheetBackdrop.addEventListener("click", closeEditorSheets);
+    document.getElementById("applyCustomizeButton").addEventListener("click", () => {
+      phoneScreen.style.background = pageBackground.value;
+      closeEditorSheets();
+    });
+    document.getElementById("workspaceSaveButton").addEventListener("click", event => {
+      const button = event.currentTarget; button.lastChild.textContent = " ذخیره شد";
+      setTimeout(() => button.lastChild.textContent = " ذخیره", 1400);
+    });
+    document.querySelectorAll("[data-add]").forEach(item => item.addEventListener("click", () => {
+      const index = Number(item.dataset.add);
+      const wrapper = document.createElement("div"); wrapper.className = "phone-added-item";
+      wrapper.innerHTML = addElementTemplates[index]; phoneScreen.appendChild(wrapper);
+      closeEditorSheets();
+    }));
+
 
     function showStartScreen() {
       homeScreen.classList.add("hidden");
@@ -272,6 +372,7 @@
     }
 
     function showWorkspaceScreen() {
+      workspaceProjectName.textContent = projectName.value.trim() || "My App";
       startScreen.classList.remove("active");
       startScreen.setAttribute("aria-hidden", "true");
       workspaceScreen.classList.add("active");
