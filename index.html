@@ -20,12 +20,16 @@
       letter-spacing: -0.055em; line-height: 1.2; text-align: center;
       text-shadow: 0 1px 0 #2866b8, 0 2px 0 #20579f, 0 3px 0 #194984, 0 5px 7px rgba(25, 73, 132, 0.2);
     }
-    .support-icon, .menu-icon {
-      position: absolute; top: 4px; width: 27px; height: 27px;
+    .menu-button {
+      position: absolute; top: 4px; left: 16px; width: 27px; height: 27px;
+      padding: 0; border: 0; background: transparent; color: #3478d4;
+      filter: drop-shadow(0 2px 1px rgba(25, 73, 132, 0.25)); cursor: pointer;
+    }
+    .menu-icon { display: block; width: 27px; height: 27px; }
+    .support-icon {
+      position: absolute; top: 4px; right: 16px; width: 27px; height: 27px;
       color: #3478d4; filter: drop-shadow(0 2px 1px rgba(25, 73, 132, 0.25));
     }
-    .menu-icon { left: 16px; }
-    .support-icon { right: 16px; }
     .separator { width: 100%; margin-top: 4px; border-top: 2px solid #3478d4; }
     .project-tile {
       width: calc(100% - 32px);
@@ -46,15 +50,32 @@
       box-shadow: 0 3px 9px rgba(25, 73, 132, 0.18);
     }
     .project-tile + .project-tile { margin-top: 12px; }
+    .menu-backdrop {
+      position: fixed; inset: 0; z-index: 10; border: 0; padding: 0;
+      background: rgba(0, 0, 0, 0.28); opacity: 0; visibility: hidden;
+      transition: opacity 320ms ease, visibility 320ms ease;
+    }
+    .menu-panel {
+      position: fixed; z-index: 11; top: 0; left: 0; width: 50vw; height: 100vh; height: 100dvh;
+      background: #fff; box-shadow: 8px 0 28px rgba(0, 0, 0, 0.12);
+      transform: translateX(-100%); transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.menu-open .menu-backdrop { opacity: 1; visibility: visible; }
+    body.menu-open .menu-panel { transform: translateX(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .menu-backdrop, .menu-panel { transition-duration: 0.01ms; }
+    }
   </style>
 </head>
 <body>
   <div class="heading">
-    <svg class="menu-icon" role="img" aria-label="Menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <path d="M4 6h16"/>
-      <path d="M4 12h16"/>
-      <path d="M4 18h16"/>
-    </svg>
+    <button class="menu-button" id="menuButton" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="menuPanel">
+      <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 6h16"/>
+        <path d="M4 12h16"/>
+        <path d="M4 18h16"/>
+      </svg>
+    </button>
     <h1>App Flow</h1>
     <svg class="support-icon" role="img" aria-label="Support" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-.98L3 21l1.98-5.5A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
@@ -66,5 +87,26 @@
   <div class="project-tile">ساخت پروژه جدید</div>
   <div class="project-tile">پروژه های من</div>
   <div class="project-tile">آموزش ساخت اپلیکیشن</div>
+
+  <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true"></aside>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const menuBackdrop = document.getElementById("menuBackdrop");
+    const menuPanel = document.getElementById("menuPanel");
+
+    function setMenuOpen(open) {
+      document.body.classList.toggle("menu-open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuPanel.setAttribute("aria-hidden", String(!open));
+    }
+
+    menuButton.addEventListener("click", () => setMenuOpen(true));
+    menuBackdrop.addEventListener("click", () => setMenuOpen(false));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") setMenuOpen(false);
+    });
+  </script>
 </body>
 </html>
