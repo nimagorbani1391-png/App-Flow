@@ -72,6 +72,17 @@
     .continue-button { width: 100%; max-width: 480px; min-height: 54px; margin-top: 18px; border: 0; border-radius: 12px; background: #3478d4; color: #fff; font: 700 17px "Vazir", Tahoma, sans-serif; box-shadow: 0 3px 9px rgba(25,73,132,.18); cursor: pointer; }
     .continue-button:disabled { opacity: .48; cursor: default; box-shadow: none; }
     .home-screen.hidden { display: none; }
+    .workspace-screen { display: none; width: 100%; min-height: 100dvh; align-items: center; justify-content: center; padding: 24px 12px; background: #fff; }
+    .workspace-screen.active { display: flex; }
+    .phone-frame { position: relative; width: min(224px, 72vw); height: min(430px, 78vh); min-height: 330px; border: 8px solid #171717; border-radius: 31px; background: #f8f8f8; box-shadow: 0 5px 3px rgba(0,0,0,.22); }
+    .phone-screen { position: absolute; inset: 2px; border-radius: 22px; background: #f8f8f8; }
+    .phone-speaker { position: absolute; top: 8px; left: 50%; width: 36px; height: 4px; border-radius: 4px; background: #111; transform: translateX(-50%); }
+    .phone-camera, .phone-sensor { position: absolute; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: #111; }
+    .phone-camera { left: calc(50% - 30px); }
+    .phone-sensor { left: calc(50% - 21px); }
+    .phone-lens { position: absolute; top: 6px; left: calc(50% + 25px); width: 6px; height: 6px; border-radius: 50%; background: #111; }
+    .phone-side-left { position: absolute; left: -11px; top: 48px; width: 3px; height: 35px; border-radius: 3px 0 0 3px; background: #222; box-shadow: 0 42px 0 #222; }
+    .phone-side-right { position: absolute; right: -11px; top: 65px; width: 3px; height: 48px; border-radius: 0 3px 3px 0; background: #222; }
     .menu-backdrop {
       position: fixed; inset: 0; z-index: 10; border: 0; padding: 0;
       background: rgba(0, 0, 0, 0.28); opacity: 0; visibility: hidden;
@@ -133,6 +144,18 @@
     <button class="continue-button" id="continueButton" type="button" disabled>ادامه</button>
   </main>
 
+  <main class="workspace-screen" id="workspaceScreen" aria-hidden="true">
+    <div class="phone-frame" aria-label="قالب گوشی برای پیش‌نمایش اپلیکیشن">
+      <div class="phone-screen"></div>
+      <span class="phone-camera"></span>
+      <span class="phone-sensor"></span>
+      <span class="phone-speaker"></span>
+      <span class="phone-lens"></span>
+      <span class="phone-side-left"></span>
+      <span class="phone-side-right"></span>
+    </div>
+  </main>
+
   <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
   <aside class="menu-panel" id="menuPanel" aria-hidden="true">
     <button class="menu-item" type="button">
@@ -186,6 +209,7 @@
     const menuPanel = document.getElementById("menuPanel");
     const homeScreen = document.getElementById("homeScreen");
     const startScreen = document.getElementById("startScreen");
+    const workspaceScreen = document.getElementById("workspaceScreen");
     const newProjectButton = document.getElementById("newProjectButton");
     const projectName = document.getElementById("projectName");
     const continueButton = document.getElementById("continueButton");
@@ -200,9 +224,19 @@
     }
 
     function showHomeScreen() {
+      workspaceScreen.classList.remove("active");
+      workspaceScreen.setAttribute("aria-hidden", "true");
       startScreen.classList.remove("active");
       startScreen.setAttribute("aria-hidden", "true");
       homeScreen.classList.remove("hidden");
+    }
+
+    function showWorkspaceScreen() {
+      startScreen.classList.remove("active");
+      startScreen.setAttribute("aria-hidden", "true");
+      workspaceScreen.classList.add("active");
+      workspaceScreen.setAttribute("aria-hidden", "false");
+      history.pushState({ page: "workspace" }, "");
     }
 
     newProjectButton.addEventListener("click", showStartScreen);
@@ -216,7 +250,20 @@
     projectName.addEventListener("input", () => {
       continueButton.disabled = projectName.value.trim().length === 0;
     });
-    window.addEventListener("popstate", showHomeScreen);
+    continueButton.addEventListener("click", () => {
+      if (projectName.value.trim().length > 0) showWorkspaceScreen();
+    });
+    window.addEventListener("popstate", event => {
+      if (event.state && event.state.page === "start-project") {
+        workspaceScreen.classList.remove("active");
+        workspaceScreen.setAttribute("aria-hidden", "true");
+        homeScreen.classList.add("hidden");
+        startScreen.classList.add("active");
+        startScreen.setAttribute("aria-hidden", "false");
+      } else {
+        showHomeScreen();
+      }
+    });
 
     function setMenuOpen(open) {
       document.body.classList.toggle("menu-open", open);
