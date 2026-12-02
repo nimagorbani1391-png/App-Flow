@@ -74,15 +74,9 @@
     .home-screen.hidden { display: none; }
     .workspace-screen { display: none; width: 100%; min-height: 100dvh; align-items: center; justify-content: center; padding: 24px 12px; background: #fff; }
     .workspace-screen.active { display: flex; }
-    .phone-frame { position: relative; width: min(236px, 76vw); height: min(470px, 80vh); min-height: 350px; padding: 5px; border-radius: 39px; background: linear-gradient(112deg,#555 0%,#d7d9dc 8%,#777 15%,#252629 28%,#090a0c 55%,#777 83%,#d7d9dc 94%,#45464a 100%); box-shadow: 0 22px 38px rgba(16,24,40,.22), 0 7px 12px rgba(0,0,0,.2), inset 0 0 0 1px rgba(255,255,255,.5); }
-    .phone-frame::before { content:""; position:absolute; inset:2px; border-radius:37px; border:1px solid rgba(255,255,255,.34); pointer-events:none; z-index:4; }
-    .phone-glass { position:absolute; inset:5px; overflow:hidden; border-radius:34px; background:linear-gradient(145deg,#fff 0%,#fafafa 55%,#f1f2f4 100%); box-shadow:inset 0 0 0 1px rgba(0,0,0,.16), inset 0 0 12px rgba(0,0,0,.07); }
-    .phone-glass::after { content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(112deg,rgba(255,255,255,.22),transparent 23%,transparent 75%,rgba(255,255,255,.13)); pointer-events:none; }
-    .phone-island { position:absolute; z-index:3; top:13px; left:50%; width:76px; height:22px; border-radius:16px; background:linear-gradient(180deg,#050505,#171719); transform:translateX(-50%); box-shadow:0 1px 2px rgba(0,0,0,.55); }
-    .phone-island::after { content:""; position:absolute; right:10px; top:7px; width:7px; height:7px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#39445b,#080a10 70%); box-shadow:0 0 2px #53617d; }
-    .phone-volume { position:absolute; left:-7px; top:82px; width:3px; height:39px; border-radius:2px 0 0 2px; background:linear-gradient(90deg,#333,#b7b9bc,#555); box-shadow:0 49px 0 #777; }
-    .phone-action { position:absolute; left:-7px; top:53px; width:3px; height:17px; border-radius:2px 0 0 2px; background:linear-gradient(90deg,#333,#bbb,#555); }
-    .phone-power { position:absolute; right:-7px; top:105px; width:3px; height:61px; border-radius:0 2px 2px 0; background:linear-gradient(90deg,#555,#c4c6c8,#333); }
+    .phone-frame { position: relative; width: min(236px, 76vw); height: min(470px, 80vh); min-height: 350px; padding: 5px; border: 1px solid #000; border-radius: 39px; background: #050505; box-shadow: 0 22px 38px rgba(16,24,40,.22), 0 7px 12px rgba(0,0,0,.2); }
+    .phone-screen { position:absolute; inset:5px; overflow:hidden; border-radius:34px; background:#fff; }
+    .phone-island { position:absolute; z-index:3; top:13px; left:50%; width:76px; height:22px; border-radius:16px; background:#050505; transform:translateX(-50%); }
     .menu-backdrop {
       position: fixed; inset: 0; z-index: 10; border: 0; padding: 0;
       background: rgba(0, 0, 0, 0.28); opacity: 0; visibility: hidden;
@@ -146,11 +140,8 @@
 
   <main class="workspace-screen" id="workspaceScreen" aria-hidden="true">
     <div class="phone-frame" aria-label="قالب واقع‌گرایانه گوشی برای پیش‌نمایش اپلیکیشن">
-      <div class="phone-glass"></div>
+      <div class="phone-screen"></div>
       <span class="phone-island"></span>
-      <span class="phone-action"></span>
-      <span class="phone-volume"></span>
-      <span class="phone-power"></span>
     </div>
   </main>
 
