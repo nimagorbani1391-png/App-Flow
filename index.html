@@ -83,6 +83,8 @@
     .workspace-tab-performance { position: absolute; left: 12px; bottom: 0; height: 42px; min-width: 84px; padding: 0 18px 6px; border: 0; border-radius: 10px 10px 0 0; background: #3478d4; color: #fff; font: 700 15px "Vazir", Tahoma, sans-serif; cursor: pointer; }
     .phone-frame { position: relative; width: min(236px, 76vw); height: min(470px, 80vh); min-height: 350px; padding: 5px; border: 1px solid #000; border-radius: 39px; background: #050505; box-shadow: 0 22px 38px rgba(16,24,40,.22), 0 7px 12px rgba(0,0,0,.2); }
     .phone-screen { position:absolute; inset:5px; overflow:hidden; border-radius:34px; background:#fff; }
+    .phone-added-icon { width: 34px; height: 34px; color: #3478d4; flex: 0 0 34px; }
+    .phone-added-item { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; }
     .phone-island { position:absolute; z-index:3; top:13px; left:50%; width:76px; height:22px; border-radius:16px; background:#050505; transform:translateX(-50%); }
     .menu-backdrop {
       position: fixed; inset: 0; z-index: 10; border: 0; padding: 0;
@@ -162,8 +164,7 @@
       <button class="workspace-tab-performance" type="button">عملکرد</button>
     </div>
     <div class="phone-frame" aria-label="قالب واقع‌گرایانه گوشی برای پیش‌نمایش اپلیکیشن">
-      <div class="phone-screen">
-      </div>
+      <div class="phone-screen" id="phoneScreen"></div>
       <span class="phone-island"></span>
     </div>
   </main>
@@ -242,6 +243,8 @@
     const menuPanel = document.getElementById("menuPanel");
     const addPanel = document.getElementById("addPanel");
     const workspaceAddButton = document.getElementById("workspaceAddButton");
+    const phoneScreen = document.getElementById("phoneScreen");
+    const addPanelItems = document.querySelectorAll(".add-panel-item");
     const homeScreen = document.getElementById("homeScreen");
     const startScreen = document.getElementById("startScreen");
     const workspaceScreen = document.getElementById("workspaceScreen");
@@ -316,6 +319,20 @@
     }
 
     workspaceAddButton.addEventListener("click", () => setAddPanelOpen(true));
+    const addIconSvgs = [
+      '<path d="M4 6V4h16v2M12 4v16M8 20h8"/>',
+      '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>',
+      '<rect x="3" y="7" width="18" height="10" rx="3"/><path d="M9 12h6"/>',
+      '<circle cx="8" cy="8" r="4"/><path d="M14 5h6v6h-6zM5 15h8v6H5z"/>'
+    ];
+    addPanelItems.forEach((item, index) => {
+      item.addEventListener("click", () => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "phone-added-item";
+        wrapper.innerHTML = '<svg class="phone-added-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + addIconSvgs[index] + '</svg>';
+        phoneScreen.appendChild(wrapper);
+      });
+    });
     menuBackdrop.addEventListener("click", () => {
       setMenuOpen(false);
       setAddPanelOpen(false);
