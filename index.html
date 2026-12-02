@@ -197,6 +197,19 @@
       .mobile-editor-nav button svg { width:21px; height:21px; }
       .mobile-editor-nav .primary { font-size:14px; }
     }
+
+    .project-info-screen { display:none; width:100%; min-height:calc(100dvh - 70px); padding:34px 16px 28px; flex-direction:column; align-items:center; font-family:"Vazir",Tahoma,sans-serif; }
+    .project-info-screen.active { display:flex; }
+    .info-heading { position:relative; width:100%; max-width:480px; min-height:48px; display:flex; align-items:center; justify-content:center; margin:0 0 24px; }
+    .info-title { margin:0; color:#3478d4; font-size:22px; font-weight:800; text-align:center; }
+    .info-fields { width:100%; max-width:480px; display:flex; flex-direction:column; gap:16px; }
+    .info-field { display:flex; flex-direction:column; gap:7px; color:#34445b; font-size:14px; font-weight:700; }
+    .info-input { width:100%; height:54px; padding:0 15px; border:1.5px solid #d5e2f3; border-radius:12px; outline:none; background:#fff; color:#26364a; font:16px "Vazir",Tahoma,sans-serif; text-align:right; direction:auto; }
+    .info-input::placeholder { color:#9aa9bb; }
+    .info-input:focus { border-color:#3478d4; box-shadow:0 0 0 3px rgba(52,120,212,.10); }
+    .info-submit { width:100%; max-width:480px; min-height:54px; margin-top:24px; border:0; border-radius:12px; background:#3478d4; color:#fff; font:700 17px "Vazir",Tahoma,sans-serif; box-shadow:0 3px 9px rgba(25,73,132,.18); cursor:pointer; }
+    .info-submit:disabled { opacity:.48; cursor:default; box-shadow:none; }
+
   </style>
 </head>
 <body>
@@ -234,6 +247,30 @@
     <button class="continue-button" id="continueButton" type="button" disabled>ادامه</button>
   </main>
 
+
+  <main class="project-info-screen" id="projectInfoScreen" aria-hidden="true">
+    <div class="info-heading">
+      <h2 class="info-title">اطلاعات پروژه</h2>
+      <button class="back-button" id="infoBackButton" type="button" aria-label="بازگشت به مرحله قبل">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="info-fields">
+      <label class="info-field">نام برنامه
+        <input class="info-input" id="appName" type="text" maxlength="40" placeholder="مثلاً اپ من" autocomplete="off">
+      </label>
+      <label class="info-field">نام بسته
+        <input class="info-input" id="packageName" type="text" placeholder="مثلاً ir.my.app.flow" autocomplete="off" dir="ltr">
+      </label>
+      <label class="info-field">نام نسخه
+        <input class="info-input" id="versionName" type="text" placeholder="مثلاً 1.0" autocomplete="off" dir="ltr">
+      </label>
+      <label class="info-field">کد نسخه
+        <input class="info-input" id="versionCode" type="number" min="1" step="1" placeholder="مثلاً 1" inputmode="numeric" dir="ltr">
+      </label>
+    </div>
+    <button class="info-submit" id="saveProjectInfoButton" type="button" disabled>ثبت اطلاعات پروژه</button>
+  </main>
 
   <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
   <aside class="menu-panel" id="menuPanel" aria-hidden="true">
@@ -292,6 +329,13 @@
     const projectName = document.getElementById("projectName");
     const backButton = document.getElementById("backButton");
     const continueButton = document.getElementById("continueButton");
+    const projectInfoScreen = document.getElementById("projectInfoScreen");
+    const infoBackButton = document.getElementById("infoBackButton");
+    const appName = document.getElementById("appName");
+    const packageName = document.getElementById("packageName");
+    const versionName = document.getElementById("versionName");
+    const versionCode = document.getElementById("versionCode");
+    const saveProjectInfoButton = document.getElementById("saveProjectInfoButton");
 
     function showStartScreen() {
       homeScreen.classList.add("hidden");
@@ -301,9 +345,22 @@
       projectName.focus();
     }
     function showHomeScreen() {
+      projectInfoScreen.classList.remove("active");
+      projectInfoScreen.setAttribute("aria-hidden", "true");
       startScreen.classList.remove("active");
       startScreen.setAttribute("aria-hidden", "true");
       homeScreen.classList.remove("hidden");
+    }
+    function showProjectInfo() {
+      if (!projectName.value.trim()) return;
+      startScreen.classList.remove("active");
+      startScreen.setAttribute("aria-hidden", "true");
+      projectInfoScreen.classList.add("active");
+      projectInfoScreen.setAttribute("aria-hidden", "false");
+      history.pushState({ page: "project-info" }, "");
+    }
+    function updateInfoButton() {
+      saveProjectInfoButton.disabled = !appName.value.trim() || !packageName.value.trim() || !versionName.value.trim() || !/^\\d+$/.test(versionCode.value) || Number(versionCode.value) < 1;
     }
     newProjectButton.addEventListener("click", showStartScreen);
     backButton.addEventListener("click", () => {
@@ -313,14 +370,33 @@
     projectName.addEventListener("input", () => {
       continueButton.disabled = projectName.value.trim().length === 0;
     });
-    continueButton.addEventListener("click", () => {
-      if (!projectName.value.trim()) return;
-      continueButton.textContent = "نام پروژه ثبت شد";
-      continueButton.disabled = true;
+    continueButton.addEventListener("click", showProjectInfo);
+    infoBackButton.addEventListener("click", () => {
+      if (history.state && history.state.page === "project-info") history.back();
+      else {
+        projectInfoScreen.classList.remove("active");
+        projectInfoScreen.setAttribute("aria-hidden", "true");
+        startScreen.classList.add("active");
+        startScreen.setAttribute("aria-hidden", "false");
+      }
+    });
+    [appName, packageName, versionName, versionCode].forEach(input => input.addEventListener("input", updateInfoButton));
+    saveProjectInfoButton.addEventListener("click", () => {
+      updateInfoButton();
+      if (saveProjectInfoButton.disabled) return;
+      saveProjectInfoButton.textContent = "اطلاعات ثبت شد";
     });
     window.addEventListener("popstate", event => {
-      if (event.state && event.state.page === "start-project") {
+      if (event.state && event.state.page === "project-info") {
         homeScreen.classList.add("hidden");
+        startScreen.classList.remove("active");
+        startScreen.setAttribute("aria-hidden", "true");
+        projectInfoScreen.classList.add("active");
+        projectInfoScreen.setAttribute("aria-hidden", "false");
+      } else if (event.state && event.state.page === "start-project") {
+        homeScreen.classList.add("hidden");
+        projectInfoScreen.classList.remove("active");
+        projectInfoScreen.setAttribute("aria-hidden", "true");
         startScreen.classList.add("active");
         startScreen.setAttribute("aria-hidden", "false");
       } else {
