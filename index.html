@@ -59,8 +59,11 @@
     }
     .project-tile + .project-tile { margin-top: 12px; }
     .home-screen { width: 100%; }
-    .start-screen { display: none; width: 100%; min-height: calc(100dvh - 70px); padding: 34px 16px 24px; flex-direction: column; align-items: center; font-family: "Vazir", Tahoma, sans-serif; }
+    .start-screen { position: relative; display: none; width: 100%; min-height: calc(100dvh - 70px); padding: 34px 16px 24px; flex-direction: column; align-items: center; font-family: "Vazir", Tahoma, sans-serif; }
     .start-screen.active { display: flex; }
+    .back-button { position: absolute; top: 12px; right: 24px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #3478d4; cursor: pointer; }
+    .back-button svg { width: 27px; height: 27px; }
+    .back-button:active { background: rgba(52,120,212,.09); }
     .start-title { margin: 0 0 30px; color: #3478d4; font-size: 22px; font-weight: 800; text-align: center; }
     .project-name { width: 100%; max-width: 480px; height: 54px; padding: 0 16px; border: 1.5px solid #d5e2f3; border-radius: 12px; outline: none; background: #fff; color: #26364a; font: 16px "Vazir", Tahoma, sans-serif; text-align: right; transition: border-color 180ms ease, box-shadow 180ms ease; }
     .project-name::placeholder { color: #9aa9bb; }
@@ -117,6 +120,11 @@
   </main>
 
   <main class="start-screen" id="startScreen" aria-hidden="true">
+    <button class="back-button" id="backButton" type="button" aria-label="بازگشت به مرحله قبل">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
     <h2 class="start-title">ساخت پروژه جدید</h2>
     <input class="project-name" id="projectName" type="text" maxlength="40" placeholder="نام پروژه را وارد کنید" autocomplete="off" aria-label="نام پروژه">
     <button class="continue-button" id="continueButton" type="button" disabled>ادامه</button>
@@ -178,6 +186,7 @@
     const newProjectButton = document.getElementById("newProjectButton");
     const projectName = document.getElementById("projectName");
     const continueButton = document.getElementById("continueButton");
+    const backButton = document.getElementById("backButton");
 
     function showStartScreen() {
       homeScreen.classList.add("hidden");
@@ -194,6 +203,13 @@
     }
 
     newProjectButton.addEventListener("click", showStartScreen);
+    backButton.addEventListener("click", () => {
+      if (history.state && history.state.page === "start-project") {
+        history.back();
+      } else {
+        showHomeScreen();
+      }
+    });
     projectName.addEventListener("input", () => {
       continueButton.disabled = projectName.value.trim().length === 0;
     });
