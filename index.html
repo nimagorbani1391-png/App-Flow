@@ -360,7 +360,7 @@
       history.pushState({ page: "project-info" }, "");
     }
     function updateInfoButton() {
-      saveProjectInfoButton.disabled = !appName.value.trim() || !packageName.value.trim() || !versionName.value.trim() || !/^\\d+$/.test(versionCode.value) || Number(versionCode.value) < 1;
+      saveProjectInfoButton.disabled = !appName.value.trim() || !packageName.value.trim() || !versionName.value.trim() || !/^\d+$/.test(versionCode.value) || Number(versionCode.value) < 1;
     }
     newProjectButton.addEventListener("click", showStartScreen);
     backButton.addEventListener("click", () => {
