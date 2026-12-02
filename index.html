@@ -57,6 +57,15 @@
       box-shadow: 0 3px 9px rgba(25, 73, 132, 0.18);
     }
     .project-tile + .project-tile { margin-top: 12px; }
+    .start-screen { display: none; width: 100%; min-height: calc(100dvh - 70px); padding: 34px 16px 24px; flex-direction: column; align-items: center; font-family: "Vazir", Tahoma, sans-serif; }
+    .start-screen.active { display: flex; }
+    .start-title { margin: 0 0 30px; color: #3478d4; font-size: 22px; font-weight: 800; text-align: center; }
+    .project-name { width: 100%; max-width: 480px; height: 54px; padding: 0 16px; border: 1.5px solid #d5e2f3; border-radius: 12px; outline: none; background: #fff; color: #26364a; font: 16px "Vazir", Tahoma, sans-serif; text-align: right; transition: border-color 180ms ease, box-shadow 180ms ease; }
+    .project-name::placeholder { color: #9aa9bb; }
+    .project-name:focus { border-color: #3478d4; box-shadow: 0 0 0 3px rgba(52,120,212,.10); }
+    .continue-button { width: 100%; max-width: 480px; min-height: 54px; margin-top: 18px; border: 0; border-radius: 12px; background: #3478d4; color: #fff; font: 700 17px "Vazir", Tahoma, sans-serif; box-shadow: 0 3px 9px rgba(25,73,132,.18); cursor: pointer; }
+    .continue-button:disabled { opacity: .48; cursor: default; box-shadow: none; }
+    .home-screen.hidden { display: none; }
     .menu-backdrop {
       position: fixed; inset: 0; z-index: 10; border: 0; padding: 0;
       background: rgba(0, 0, 0, 0.28); opacity: 0; visibility: hidden;
@@ -84,6 +93,7 @@
   </style>
 </head>
 <body>
+  <main class="home-screen" id="homeScreen">
   <div class="heading">
     <button class="menu-button" id="menuButton" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="menuPanel">
       <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -99,9 +109,16 @@
     </svg>
   </div>
   <div class="separator" aria-hidden="true"></div>
-  <div class="project-tile">ساخت پروژه جدید</div>
+  <button class="project-tile" id="newProjectButton" type="button">ساخت پروژه جدید</button>
   <div class="project-tile">پروژه های من</div>
   <div class="project-tile">آموزش ساخت اپلیکیشن</div>
+  </main>
+
+  <main class="start-screen" id="startScreen" aria-hidden="true">
+    <h2 class="start-title">ساخت پروژه جدید</h2>
+    <input class="project-name" id="projectName" type="text" maxlength="40" placeholder="نام پروژه را وارد کنید" autocomplete="off" aria-label="نام پروژه">
+    <button class="continue-button" id="continueButton" type="button" disabled>ادامه</button>
+  </main>
 
   <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
   <aside class="menu-panel" id="menuPanel" aria-hidden="true">
@@ -154,6 +171,31 @@
     const menuButton = document.getElementById("menuButton");
     const menuBackdrop = document.getElementById("menuBackdrop");
     const menuPanel = document.getElementById("menuPanel");
+    const homeScreen = document.getElementById("homeScreen");
+    const startScreen = document.getElementById("startScreen");
+    const newProjectButton = document.getElementById("newProjectButton");
+    const projectName = document.getElementById("projectName");
+    const continueButton = document.getElementById("continueButton");
+
+    function showStartScreen() {
+      homeScreen.classList.add("hidden");
+      startScreen.classList.add("active");
+      startScreen.setAttribute("aria-hidden", "false");
+      history.pushState({ page: "start-project" }, "");
+      projectName.focus();
+    }
+
+    function showHomeScreen() {
+      startScreen.classList.remove("active");
+      startScreen.setAttribute("aria-hidden", "true");
+      homeScreen.classList.remove("hidden");
+    }
+
+    newProjectButton.addEventListener("click", showStartScreen);
+    projectName.addEventListener("input", () => {
+      continueButton.disabled = projectName.value.trim().length === 0;
+    });
+    window.addEventListener("popstate", showHomeScreen);
 
     function setMenuOpen(open) {
       document.body.classList.toggle("menu-open", open);
