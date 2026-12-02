@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/vazir-font@30.1.0/dist/font-face.css" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; background: #fff; }
@@ -26,6 +27,24 @@
     .menu-icon { left: 16px; }
     .support-icon { right: 16px; }
     .separator { width: 100%; margin-top: 4px; border-top: 2px solid #3478d4; }
+    .project-tile {
+      width: calc(100% - 32px);
+      max-width: 480px;
+      min-height: 78px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #3478d4;
+      border-radius: 13px;
+      background: #fff;
+      color: #3478d4;
+      font-family: "Vazir", Tahoma, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 3px 9px rgba(25, 73, 132, 0.10);
+    }
   </style>
 </head>
 <body>
@@ -43,5 +62,6 @@
     </svg>
   </div>
   <div class="separator" aria-hidden="true"></div>
+  <div class="project-tile">ساخت پروژه جدید</div>
 </body>
 </html>
