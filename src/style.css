@@ -424,3 +424,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* APP FLOW English 3D wordmark */
+.brand-title{
+  font-family:"Arial Black","Trebuchet MS",sans-serif;
+  font-size:clamp(27px,5vw,36px);
+  font-weight:900;
+  letter-spacing:2.5px;
+  line-height:1.25;
+  color:#f4fbff;
+  text-shadow:
+    1px 1px 0 #c6d8e8,
+    2px 2px 0 #9db6cc,
+    3px 3px 0 #6f91ae,
+    4px 4px 0 #426985,
+    0 7px 13px rgba(0,0,0,.38),
+    0 0 22px rgba(41,201,255,.22);
+}
+@media(max-width:740px){
+  .brand-title{font-size:clamp(24px,7vw,30px);letter-spacing:1.8px}
+}
