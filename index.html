@@ -26,6 +26,13 @@
       filter: drop-shadow(0 2px 1px rgba(25, 73, 132, 0.25)); cursor: pointer;
     }
     .menu-icon { display: block; width: 27px; height: 27px; }
+    .menu-icon path {
+      transform-box: fill-box; transform-origin: center;
+      transition: transform 300ms ease, opacity 200ms ease;
+    }
+    body.menu-open .menu-icon .line-top { transform: translateY(6px) rotate(45deg); }
+    body.menu-open .menu-icon .line-middle { opacity: 0; transform: scaleX(0.2); }
+    body.menu-open .menu-icon .line-bottom { transform: translateY(-6px) rotate(-45deg); }
     .support-icon {
       position: absolute; top: 4px; right: 16px; width: 27px; height: 27px;
       color: #3478d4; filter: drop-shadow(0 2px 1px rgba(25, 73, 132, 0.25));
@@ -63,7 +70,7 @@
     body.menu-open .menu-backdrop { opacity: 1; visibility: visible; }
     body.menu-open .menu-panel { transform: translateX(0); }
     @media (prefers-reduced-motion: reduce) {
-      .menu-backdrop, .menu-panel { transition-duration: 0.01ms; }
+      .menu-backdrop, .menu-panel, .menu-icon path { transition-duration: 0.01ms; }
     }
   </style>
 </head>
@@ -71,9 +78,9 @@
   <div class="heading">
     <button class="menu-button" id="menuButton" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="menuPanel">
       <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <path d="M4 6h16"/>
-        <path d="M4 12h16"/>
-        <path d="M4 18h16"/>
+        <path class="line-top" d="M4 6h16"/>
+        <path class="line-middle" d="M4 12h16"/>
+        <path class="line-bottom" d="M4 18h16"/>
       </svg>
     </button>
     <h1>App Flow</h1>
@@ -99,10 +106,13 @@
     function setMenuOpen(open) {
       document.body.classList.toggle("menu-open", open);
       menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "بستن منو" : "باز کردن منو");
       menuPanel.setAttribute("aria-hidden", String(!open));
     }
 
-    menuButton.addEventListener("click", () => setMenuOpen(true));
+    menuButton.addEventListener("click", () => {
+      setMenuOpen(!document.body.classList.contains("menu-open"));
+    });
     menuBackdrop.addEventListener("click", () => setMenuOpen(false));
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") setMenuOpen(false);
