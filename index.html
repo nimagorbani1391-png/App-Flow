@@ -59,19 +59,6 @@
     }
     .project-tile + .project-tile { margin-top: 12px; }
     .home-screen { width: 100%; }
-    .start-screen { position: relative; display: none; width: 100%; min-height: calc(100dvh - 70px); padding: 34px 16px 24px; flex-direction: column; align-items: center; font-family: "Vazir", Tahoma, sans-serif; }
-    .start-screen.active { display: flex; }
-    .start-heading { position: relative; width: 100%; max-width: 480px; min-height: 42px; display: flex; align-items: center; justify-content: center; margin: 0 0 30px; }
-    .back-button { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid #e2edfb; border-radius: 14px; background: linear-gradient(145deg,#fff,#f1f7ff); color: #3478d4; box-shadow: 0 3px 10px rgba(38,94,160,.12); cursor: pointer; }
-    .back-button svg { width: 23px; height: 23px; }
-    .back-button:active { transform: scale(.94); }
-    .start-title { margin: 0; color: #3478d4; font-size: 22px; font-weight: 800; text-align: center; }
-    .project-name { width: 100%; max-width: 480px; height: 54px; padding: 0 16px; border: 1.5px solid #d5e2f3; border-radius: 12px; outline: none; background: #fff; color: #26364a; font: 16px "Vazir", Tahoma, sans-serif; text-align: right; transition: border-color 180ms ease, box-shadow 180ms ease; }
-    .project-name::placeholder { color: #9aa9bb; }
-    .project-name:focus { border-color: #3478d4; box-shadow: 0 0 0 3px rgba(52,120,212,.10); }
-    .continue-button { width: 100%; max-width: 480px; min-height: 54px; margin-top: 18px; border: 0; border-radius: 12px; background: #3478d4; color: #fff; font: 700 17px "Vazir", Tahoma, sans-serif; box-shadow: 0 3px 9px rgba(25,73,132,.18); cursor: pointer; }
-    .continue-button:disabled { opacity: .48; cursor: default; box-shadow: none; }
-    .home-screen.hidden { display: none; }
     .workspace-screen { position: relative; display: none; width: 100%; margin-top: -11px; min-height: 100dvh; align-items: center; justify-content: center; padding: 78px 12px 24px; background: #fff; }
     .workspace-screen.active { display: flex; }
     .workspace-tabs { position: absolute; top: 0; right: 0; left: 0; width: 100%; height: 54px; background: #3478d4; }
@@ -233,22 +220,7 @@
   <div class="project-tile">پروژه های من</div>
   <div class="project-tile">آموزش ساخت اپلیکیشن</div>
   </main>
-
-  <main class="start-screen" id="startScreen" aria-hidden="true">
-    <div class="start-heading">
-      <h2 class="start-title">ساخت پروژه جدید</h2>
-    </div>
-    <button class="back-button" id="backButton" type="button" aria-label="بازگشت به مرحله قبل">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 12h14M13 6l6 6-6 6"/>
-      </svg>
-    </button>
-    <input class="project-name" id="projectName" type="text" maxlength="40" placeholder="نام پروژه را وارد کنید" autocomplete="off" aria-label="نام پروژه">
-    <button class="continue-button" id="continueButton" type="button" disabled>ادامه</button>
-  </main>
-
-
-  <main class="project-info-screen" id="projectInfoScreen" aria-hidden="true">
+<main class="project-info-screen" id="projectInfoScreen" aria-hidden="true">
     <div class="info-heading">
       <h2 class="info-title">اطلاعات پروژه</h2>
       <button class="back-button" id="infoBackButton" type="button" aria-label="بازگشت به مرحله قبل">
@@ -256,6 +228,9 @@
       </button>
     </div>
     <div class="info-fields">
+      <label class="info-field">نام پروژه
+        <input class="info-input" id="projectName" type="text" maxlength="40" placeholder="مثلاً پروژه من" autocomplete="off">
+      </label>
       <label class="info-field">نام برنامه
         <input class="info-input" id="appName" type="text" maxlength="40" placeholder="مثلاً اپ من" autocomplete="off">
       </label>
@@ -324,11 +299,8 @@
     const menuBackdrop = document.getElementById("menuBackdrop");
     const menuPanel = document.getElementById("menuPanel");
     const homeScreen = document.getElementById("homeScreen");
-    const startScreen = document.getElementById("startScreen");
     const newProjectButton = document.getElementById("newProjectButton");
     const projectName = document.getElementById("projectName");
-    const backButton = document.getElementById("backButton");
-    const continueButton = document.getElementById("continueButton");
     const projectInfoScreen = document.getElementById("projectInfoScreen");
     const infoBackButton = document.getElementById("infoBackButton");
     const appName = document.getElementById("appName");
@@ -337,48 +309,25 @@
     const versionCode = document.getElementById("versionCode");
     const saveProjectInfoButton = document.getElementById("saveProjectInfoButton");
 
-    function showStartScreen() {
-      homeScreen.classList.add("hidden");
-      startScreen.classList.add("active");
-      startScreen.setAttribute("aria-hidden", "false");
-      history.pushState({ page: "start-project" }, "");
-      projectName.focus();
-    }
     function showHomeScreen() {
       projectInfoScreen.classList.remove("active");
       projectInfoScreen.setAttribute("aria-hidden", "true");
-      startScreen.classList.remove("active");
-      startScreen.setAttribute("aria-hidden", "true");
       homeScreen.classList.remove("hidden");
     }
     function showProjectInfo() {
-      if (!projectName.value.trim()) return;
-      startScreen.classList.remove("active");
-      startScreen.setAttribute("aria-hidden", "true");
+      homeScreen.classList.add("hidden");
       projectInfoScreen.classList.add("active");
       projectInfoScreen.setAttribute("aria-hidden", "false");
       history.pushState({ page: "project-info" }, "");
+      projectName.focus();
     }
     function updateInfoButton() {
       saveProjectInfoButton.disabled = !appName.value.trim() || !packageName.value.trim() || !versionName.value.trim() || !/^\d+$/.test(versionCode.value) || Number(versionCode.value) < 1;
     }
-    newProjectButton.addEventListener("click", showStartScreen);
-    backButton.addEventListener("click", () => {
-      if (history.state && history.state.page === "start-project") history.back();
-      else showHomeScreen();
-    });
-    projectName.addEventListener("input", () => {
-      continueButton.disabled = projectName.value.trim().length === 0;
-    });
-    continueButton.addEventListener("click", showProjectInfo);
+    newProjectButton.addEventListener("click", showProjectInfo);
     infoBackButton.addEventListener("click", () => {
       if (history.state && history.state.page === "project-info") history.back();
-      else {
-        projectInfoScreen.classList.remove("active");
-        projectInfoScreen.setAttribute("aria-hidden", "true");
-        startScreen.classList.add("active");
-        startScreen.setAttribute("aria-hidden", "false");
-      }
+      else showHomeScreen();
     });
     [appName, packageName, versionName, versionCode].forEach(input => input.addEventListener("input", updateInfoButton));
     saveProjectInfoButton.addEventListener("click", () => {
@@ -389,16 +338,8 @@
     window.addEventListener("popstate", event => {
       if (event.state && event.state.page === "project-info") {
         homeScreen.classList.add("hidden");
-        startScreen.classList.remove("active");
-        startScreen.setAttribute("aria-hidden", "true");
         projectInfoScreen.classList.add("active");
         projectInfoScreen.setAttribute("aria-hidden", "false");
-      } else if (event.state && event.state.page === "start-project") {
-        homeScreen.classList.add("hidden");
-        projectInfoScreen.classList.remove("active");
-        projectInfoScreen.setAttribute("aria-hidden", "true");
-        startScreen.classList.add("active");
-        startScreen.setAttribute("aria-hidden", "false");
       } else {
         showHomeScreen();
       }
