@@ -323,7 +323,7 @@
       projectName.focus();
     }
     function updateInfoButton() {
-      saveProjectInfoButton.disabled = !appName.value.trim() || !packageName.value.trim() || !versionName.value.trim() || !/^\d+$/.test(versionCode.value) || Number(versionCode.value) < 1;
+      saveProjectInfoButton.disabled = !projectName.value.trim() || !appName.value.trim() || !packageName.value.trim() || !versionName.value.trim() || !/^\d+$/.test(versionCode.value) || Number(versionCode.value) < 1;
     }
     newProjectButton.addEventListener("click", showProjectInfo);
     infoBackButton.addEventListener("click", () => {
