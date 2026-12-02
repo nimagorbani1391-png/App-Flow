@@ -75,6 +75,7 @@
       text-align: right; cursor: pointer;
     }
     .menu-item-icon { width: 22px; height: 22px; flex: 0 0 22px; }
+    .menu-divider { width: calc(100% - 32px); margin: 0 16px; border-top: 1px solid #dce6f3; }
     body.menu-open .menu-backdrop { opacity: 1; visibility: visible; }
     body.menu-open .menu-panel { transform: translateX(0); }
     @media (prefers-reduced-motion: reduce) {
@@ -112,6 +113,7 @@
       </svg>
       <span>تنظیمات</span>
     </button>
+    <div class="menu-divider" aria-hidden="true"></div>
   </aside>
 
   <script>
