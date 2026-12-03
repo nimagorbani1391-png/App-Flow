@@ -251,6 +251,59 @@
       .builder-element-item { min-height:58px; }
     }
 
+
+    /* Smaller floating elements panel with clear space above and below */
+    .builder-elements-panel {
+      top:76px;
+      bottom:14px;
+      right:10px;
+      width:122px;
+      padding:8px 7px 10px;
+      border:1px solid #e8edf7;
+      border-radius:14px;
+      box-shadow:0 3px 14px rgba(28,55,95,.09);
+    }
+    .builder-elements-heading {
+      gap:4px;
+      margin:0 0 9px;
+      font-size:12px;
+    }
+    .builder-elements-plus {
+      width:25px;
+      height:25px;
+      flex-basis:25px;
+      font-size:20px;
+    }
+    .builder-element-item {
+      min-height:47px;
+      margin-bottom:6px;
+      padding:5px 6px;
+      gap:4px;
+      border-radius:10px;
+      font-size:12px;
+    }
+    .builder-element-icon {
+      width:30px;
+      height:30px;
+      flex-basis:30px;
+      border-radius:7px;
+    }
+    .builder-element-icon svg {
+      width:23px;
+      height:23px;
+    }
+    @media (max-width:380px) {
+      .builder-elements-panel {
+        top:76px;
+        bottom:14px;
+        right:10px;
+        width:122px;
+        padding:8px 7px 10px;
+      }
+      .builder-elements-heading { font-size:12px; }
+      .builder-element-item { min-height:47px; }
+    }
+
   </style>
 </head>
 <body>
