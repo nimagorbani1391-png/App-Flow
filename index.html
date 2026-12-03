@@ -162,6 +162,48 @@
     .sheet-backdrop { position:fixed; z-index:12; inset:0; border:0; background:#10213d55; opacity:0; visibility:hidden; transition:.25s; }
     .sheet-backdrop.open { opacity:1; visibility:visible; }
     @media (max-width:380px) { .workspace-brand{font-size:17px}.workspace-project{font-size:11px}.phone-frame{width:68vw} }
+
+    /* Unified theme surfaces and smooth color transitions */
+    html { min-height:100%; background:#fff; transition:background-color .38s ease; }
+    body { min-height:100dvh; background:#fff; transition:background-color .38s ease, color .38s ease; }
+    html.dark-theme, html.dark-theme body { background:#111827; color:#e5e7eb; }
+    body, body *:not(.menu-panel):not(.add-panel):not(.menu-backdrop):not(.editor-sheet):not(.sheet-backdrop):not(.my-files-type-panel) {
+      transition-property:background-color,color,border-color,box-shadow;
+      transition-duration:.38s;
+      transition-timing-function:ease;
+    }
+    body.dark-theme .home-screen,
+    body.dark-theme .project-info-screen,
+    body.dark-theme .blank-builder-screen,
+    body.dark-theme .workspace-screen,
+    body.dark-theme .my-files-screen { background:#111827; color:#e5e7eb; }
+    body.dark-theme .menu-panel,
+    body.dark-theme .add-panel,
+    body.dark-theme .editor-sheet,
+    body.dark-theme .mobile-editor-nav,
+    body.dark-theme .workspace-left-panel,
+    body.dark-theme .workspace-right-panel,
+    body.dark-theme .builder-elements-panel { background:#1f2937; color:#e5e7eb; border-color:#374151; }
+    body.dark-theme .add-panel-item,
+    body.dark-theme .menu-item,
+    body.dark-theme .sheet-tool,
+    body.dark-theme .sheet-title,
+    body.dark-theme .sheet-field,
+    body.dark-theme .info-field,
+    body.dark-theme .info-title,
+    body.dark-theme .property-label,
+    body.dark-theme .selected-element { background-color:transparent; color:#e5e7eb; }
+    body.dark-theme .sheet-tool,
+    body.dark-theme .selected-element,
+    body.dark-theme .property-input,
+    body.dark-theme .info-input,
+    body.dark-theme .sheet-input { background:#273449; color:#f9fafb; border-color:#4b5563; }
+    body.dark-theme .menu-divider,
+    body.dark-theme .add-panel-divider { border-color:#374151; }
+    @media (prefers-reduced-motion: reduce) {
+      html, body, body * { transition-duration:0.01ms !important; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .menu-backdrop, .menu-panel, .add-panel, .menu-icon path { transition-duration: 0.01ms; }
     }
@@ -616,6 +658,7 @@
     const themeToggleIcon = document.getElementById("themeToggleIcon");
     function applyTheme(isDark) {
       document.body.classList.toggle("dark-theme", isDark);
+      document.documentElement.classList.toggle("dark-theme", isDark);
       themeToggle.setAttribute("aria-label", isDark ? "فعال کردن حالت روز" : "فعال کردن حالت شب");
       themeToggle.title = isDark ? "حالت روز" : "حالت شب";
       themeToggleIcon.innerHTML = isDark
