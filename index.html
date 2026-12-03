@@ -217,6 +217,10 @@
     .about-content h3 { margin:0 0 16px; color:#2469c5; font-size:17px; line-height:1.9; }
     .about-content p { margin:0 0 17px; }
     .about-content .about-slogan { margin:24px 0 18px; }
+    .typewriter-line { min-height:1.9em; }
+    .typewriter-line.typing::after { content:""; display:inline-block; width:2px; height:1em; margin-right:4px; vertical-align:-.12em; background:#3478d4; animation:type-caret .75s steps(1,end) infinite; }
+    @keyframes type-caret { 50% { opacity:0; } }
+    @media (prefers-reduced-motion: reduce) { .typewriter-line.typing::after { animation:none; } }
     .about-brand { padding-top:16px; border-top:1px solid #e7edf6; color:#3478d4; font:800 20px Poppins,Arial,sans-serif; direction:ltr; text-align:center; }
     .about-brand span { color:#536789; font:600 13px Vazir,Tahoma,sans-serif; direction:rtl; }
     body.dark-theme .about-screen { background:#111827; color:#e5e7eb; }
@@ -586,11 +590,11 @@
     </button>
   </div>
   <section class="about-content">
-    <h3>🚀 ایده‌های بزرگ، از یک قدم ساده شروع می‌شوند!</h3>
-    <p>AppFlow بستری برای تبدیل ایده‌ها به اپلیکیشن‌های اندرویدی است؛ بدون نیاز به دانش برنامه‌نویسی و درگیر شدن با پیچیدگی‌های فنی.</p>
-    <p>🎯 هدف ما این است که ساخت اپلیکیشن را برای همه ساده‌تر کنیم؛ تا هر کسی بتواند ایده‌هایش را به واقعیت تبدیل کند.</p>
-    <p>🛠️ با ابزارهای کاربردی، محیطی ساده و تجربه‌ای روان، مسیر ساخت اپلیکیشن را برای شما هموار می‌کنیم.</p>
-    <h3 class="about-slogan">💡 ایده‌ات را بساز، خلاقیتت را به نمایش بگذار!</h3>
+    <h3 class="typewriter-line" data-type-text="🚀 ایده‌های بزرگ، از یک قدم ساده شروع می‌شوند!"></h3>
+    <p class="typewriter-line" data-type-text="AppFlow بستری برای تبدیل ایده‌ها به اپلیکیشن‌های اندرویدی است؛ بدون نیاز به دانش برنامه‌نویسی و درگیر شدن با پیچیدگی‌های فنی."></p>
+    <p class="typewriter-line" data-type-text="🎯 هدف ما این است که ساخت اپلیکیشن را برای همه ساده‌تر کنیم؛ تا هر کسی بتواند ایده‌هایش را به واقعیت تبدیل کند."></p>
+    <p class="typewriter-line" data-type-text="🛠️ با ابزارهای کاربردی، محیطی ساده و تجربه‌ای روان، مسیر ساخت اپلیکیشن را برای شما هموار می‌کنیم."></p>
+    <h3 class="about-slogan typewriter-line" data-type-text="💡 ایده‌ات را بساز، خلاقیتت را به نمایش بگذار!"></h3>
     <div class="about-brand">AppFlow <span>| از ایده تا اپلیکیشن</span></div>
   </section>
 </main>
@@ -752,6 +756,37 @@
       blankBuilderScreen.setAttribute("aria-hidden", "true");
       homeScreen.classList.remove("hidden");
     }
+    let aboutTypingRun = 0;
+    function runAboutTyping() {
+      const run = ++aboutTypingRun;
+      const lines = [...aboutScreen.querySelectorAll(".typewriter-line")];
+      lines.forEach(line => { line.textContent = ""; line.classList.remove("typing"); });
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        lines.forEach(line => { line.textContent = line.dataset.typeText; });
+        return;
+      }
+      let lineIndex = 0;
+      const typeNextLine = () => {
+        if (run !== aboutTypingRun || lineIndex >= lines.length) return;
+        const line = lines[lineIndex++];
+        const value = line.dataset.typeText;
+        let charIndex = 0;
+        line.classList.add("typing");
+        const typeCharacter = () => {
+          if (run !== aboutTypingRun) return;
+          line.textContent = value.slice(0, ++charIndex);
+          if (charIndex < value.length) {
+            window.setTimeout(typeCharacter,  thirtyFiveMs());
+          } else {
+            line.classList.remove("typing");
+            window.setTimeout(typeNextLine, 260);
+          }
+        };
+        typeCharacter();
+      };
+      typeNextLine();
+    }
+    function thirtyFiveMs() { return 34; }
     function showAboutScreen() {
       setMenuOpen(false);
       homeScreen.classList.add("hidden");
@@ -763,6 +798,7 @@
       blankBuilderScreen.setAttribute("aria-hidden", "true");
       aboutScreen.classList.add("active");
       aboutScreen.setAttribute("aria-hidden", "false");
+      runAboutTyping();
       history.pushState({ page: "about" }, "");
     }
     aboutMenuButton.addEventListener("click", showAboutScreen);
