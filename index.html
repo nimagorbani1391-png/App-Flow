@@ -201,6 +201,7 @@
     .info-submit:disabled { opacity:.48; cursor:default; box-shadow:none; }
     .blank-builder-screen { display:none; position:fixed; inset:0; z-index:20; width:100%; min-height:100dvh; background:#fff; }
     .blank-builder-screen.active { display:block; }
+    .blank-builder-topbar { position:absolute; top:0; right:0; left:0; height:64px; background:#3478d4; }
 
   </style>
 </head>
@@ -251,7 +252,7 @@
     </div>
     <button class="info-submit" id="saveProjectInfoButton" type="button" disabled>ثبت اطلاعات پروژه</button>
   </main>
-  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"></main>
+  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><div class="blank-builder-topbar" aria-hidden="true"></div></main>
 
   <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
   <aside class="menu-panel" id="menuPanel" aria-hidden="true">
