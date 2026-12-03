@@ -396,7 +396,39 @@
     }
     .builder-elements-panel {
       width:100px;
-      bottom:75px;
+      bottom:auto;
+      height:auto;
+      max-height:calc(100% - 90px);
+      overflow:visible;
+    }
+    .builder-elements-heading {
+      width:100%;
+      padding:0;
+      border:0;
+      background:transparent;
+      cursor:pointer;
+      font-family:Vazir,Tahoma,sans-serif;
+      text-align:right;
+    }
+    .builder-elements-plus { transition:transform .28s ease; }
+    .builder-elements-heading[aria-expanded="true"] .builder-elements-plus { transform:rotate(45deg); }
+    .builder-elements-list {
+      max-height:0;
+      opacity:0;
+      overflow:hidden;
+      visibility:hidden;
+      transform:translateY(-8px);
+      transition:max-height .38s cubic-bezier(.2,.7,.2,1), opacity .25s ease, transform .3s ease, visibility .38s;
+    }
+    .builder-elements-list.is-open {
+      max-height:min(440px, calc(100vh - 180px));
+      opacity:1;
+      visibility:visible;
+      overflow-y:auto;
+      transform:translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .builder-elements-plus,.builder-elements-list { transition:none; }
     }
     @media (max-width:380px) {
       .builder-elements-panel {
@@ -460,13 +492,15 @@
         </div>
       </div>
     </section><aside class="builder-elements-panel" aria-label="افزودن عناصر">
-      <h2 class="builder-elements-heading"><span>افزودن عناصر</span><span class="builder-elements-plus" aria-hidden="true">+</span></h2>
+      <button class="builder-elements-heading" id="builderElementsToggle" type="button" aria-expanded="false" aria-controls="builderElementsList"><span>افزودن عناصر</span><span class="builder-elements-plus" aria-hidden="true">+</span></button>
+      <div class="builder-elements-list" id="builderElementsList" aria-hidden="true">
       <div class="builder-element-item"><span>متن</span><span class="builder-element-icon" style="background:#edf4ff;color:#075cf0"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 12h40v10H37v32H27V22H12V12Z" fill="currentColor"/></svg></span></div>
       <div class="builder-element-item"><span>دکمه</span><span class="builder-element-icon" style="color:#075cf0"><svg viewBox="0 0 76 76" fill="none" aria-hidden="true"><rect x="7" y="12" width="56" height="43" rx="10" fill="currentColor"/><path d="m43 38 25 25-8 2-4 8-13-35Z" fill="#075cf0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span></div>
       <div class="builder-element-item"><span>تصویر</span><span class="builder-element-icon" style="background:#08b86b;color:#fff"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="5" y="8" width="54" height="48" rx="7" fill="currentColor"/><circle cx="45" cy="20" r="5" fill="#fff"/><path d="m10 49 15-19 10 12 7-9 12 16H10Z" fill="#fff"/></svg></span></div>
       <div class="builder-element-item"><span>آیکون</span><span class="builder-element-icon" style="background:#fff8ee;color:#f5a000"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="m32 5 8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L32 46.8 15.6 55.4l3.1-18.2L5.5 24.3l18.3-2.7L32 5Z"/></svg></span></div>
       <div class="builder-element-item"><span>کادر</span><span class="builder-element-icon" style="color:#873cff"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 9" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="5"/></svg></span></div>
       <div class="builder-element-item"><span>ورودی متن</span><span class="builder-element-icon" style="background:#08b86b;color:#fff"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="5" y="10" width="54" height="44" rx="7" fill="currentColor"/><g fill="#fff"><rect x="12" y="18" width="8" height="7" rx="1"/><rect x="24" y="18" width="8" height="7" rx="1"/><rect x="36" y="18" width="8" height="7" rx="1"/><rect x="48" y="18" width="5" height="7" rx="1"/><rect x="12" y="29" width="8" height="7" rx="1"/><rect x="24" y="29" width="8" height="7" rx="1"/><rect x="36" y="29" width="8" height="7" rx="1"/><rect x="48" y="29" width="5" height="7" rx="1"/><rect x="19" y="41" width="27" height="5" rx="2"/></g></svg></span></div>
+      </div>
     </aside><div class="blank-builder-bottom-bar" aria-hidden="true"></div></main>
 
   <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
@@ -583,6 +617,14 @@
       } else {
         showHomeScreen();
       }
+    });
+    const builderElementsToggle = document.getElementById("builderElementsToggle");
+    const builderElementsList = document.getElementById("builderElementsList");
+    builderElementsToggle.addEventListener("click", () => {
+      const open = builderElementsToggle.getAttribute("aria-expanded") !== "true";
+      builderElementsToggle.setAttribute("aria-expanded", String(open));
+      builderElementsList.classList.toggle("is-open", open);
+      builderElementsList.setAttribute("aria-hidden", String(!open));
     });
     function setMenuOpen(open) {
       document.body.classList.toggle("menu-open", open);
