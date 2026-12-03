@@ -60,6 +60,8 @@
     .project-tile + .project-tile { margin-top: 12px; }
     .home-screen { width: 100%; }
     .home-screen.hidden { display: none; }
+    .my-files-screen { display:none; position:fixed; inset:0; z-index:30; background:#fff; }
+    .my-files-screen.active { display:block; }
     .workspace-screen { position: relative; display: none; width: 100%; margin-top: -11px; min-height: 100dvh; align-items: center; justify-content: center; padding: 78px 12px 24px; background: #fff; }
     .workspace-screen.active { display: flex; }
     .workspace-tabs { position: absolute; top: 0; right: 0; left: 0; width: 100%; height: 54px; background: #3478d4; }
@@ -481,9 +483,10 @@
   <div class="separator" aria-hidden="true"></div>
   <button class="project-tile" id="newProjectButton" type="button">ساخت پروژه جدید</button>
   <div class="project-tile">پروژه های من</div>
-  <div class="project-tile">فایل های من</div>
+  <button class="project-tile" id="myFilesButton" type="button">فایل های من</button>
   <div class="project-tile">آموزش ساخت اپلیکیشن</div>
   </main>
+<main class="my-files-screen" id="myFilesScreen" aria-label="فایل‌های من" aria-hidden="true"></main>
 <main class="project-info-screen" id="projectInfoScreen" aria-hidden="true">
     <div class="info-heading">
       <h2 class="info-title">اطلاعات پروژه</h2>
@@ -579,6 +582,8 @@
     const menuBackdrop = document.getElementById("menuBackdrop");
     const menuPanel = document.getElementById("menuPanel");
     const homeScreen = document.getElementById("homeScreen");
+    const myFilesButton = document.getElementById("myFilesButton");
+    const myFilesScreen = document.getElementById("myFilesScreen");
     const newProjectButton = document.getElementById("newProjectButton");
     const projectName = document.getElementById("projectName");
     const builderProjectName = document.getElementById("builderProjectName");
@@ -594,6 +599,8 @@
     document.querySelector(".info-title").textContent = "اطلاعات پروژه";
 
     function showHomeScreen() {
+      myFilesScreen.classList.remove("active");
+      myFilesScreen.setAttribute("aria-hidden", "true");
       projectInfoScreen.classList.remove("active");
       projectInfoScreen.setAttribute("aria-hidden", "true");
       blankBuilderScreen.classList.remove("active");
@@ -611,6 +618,12 @@
       saveProjectInfoButton.disabled = !projectName.value.trim() || !packageName.value.trim() || !versionName.value.trim() || !/^\d+$/.test(versionCode.value) || Number(versionCode.value) < 1;
     }
     newProjectButton.addEventListener("click", showProjectInfo);
+    myFilesButton.addEventListener("click", () => {
+      homeScreen.classList.add("hidden");
+      myFilesScreen.classList.add("active");
+      myFilesScreen.setAttribute("aria-hidden", "false");
+      history.pushState({ page: "my-files" }, "");
+    });
     infoBackButton.addEventListener("click", () => {
       if (history.state && history.state.page === "project-info") history.back();
       else showHomeScreen();
@@ -629,7 +642,15 @@
       history.pushState({ page: "builder" }, "");
     });
     window.addEventListener("popstate", event => {
-      if (event.state && event.state.page === "builder") {
+      if (event.state && event.state.page === "my-files") {
+        homeScreen.classList.add("hidden");
+        myFilesScreen.classList.add("active");
+        myFilesScreen.setAttribute("aria-hidden", "false");
+        projectInfoScreen.classList.remove("active");
+        projectInfoScreen.setAttribute("aria-hidden", "true");
+        blankBuilderScreen.classList.remove("active");
+        blankBuilderScreen.setAttribute("aria-hidden", "true");
+      } else if (event.state && event.state.page === "builder") {
         homeScreen.classList.add("hidden");
         projectInfoScreen.classList.remove("active");
         projectInfoScreen.setAttribute("aria-hidden", "true");
