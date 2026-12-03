@@ -62,6 +62,8 @@
     .home-screen.hidden { display: none; }
     .my-files-screen { display:none; position:fixed; inset:0; z-index:30; background:#fff; }
     .my-files-screen.active { display:block; }
+    .my-files-add-button { position:absolute; top:16px; right:16px; width:124px; height:48px; display:flex; align-items:center; justify-content:center; gap:9px; border:0; border-radius:10px; background:#3478d4; color:#fff; font:700 16px "Vazir",Tahoma,sans-serif; box-shadow:0 3px 9px rgba(25,73,132,.18); cursor:pointer; }
+    .my-files-add-button svg { width:21px; height:21px; flex:0 0 21px; }
     .workspace-screen { position: relative; display: none; width: 100%; margin-top: -11px; min-height: 100dvh; align-items: center; justify-content: center; padding: 78px 12px 24px; background: #fff; }
     .workspace-screen.active { display: flex; }
     .workspace-tabs { position: absolute; top: 0; right: 0; left: 0; width: 100%; height: 54px; background: #3478d4; }
@@ -486,7 +488,7 @@
   <button class="project-tile" id="myFilesButton" type="button">فایل های من</button>
   <div class="project-tile">آموزش ساخت اپلیکیشن</div>
   </main>
-<main class="my-files-screen" id="myFilesScreen" aria-label="فایل‌های من" aria-hidden="true"></main>
+<main class="my-files-screen" id="myFilesScreen" aria-label="فایل‌های من" aria-hidden="true"><button class="my-files-add-button" id="myFilesAddButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button></main>
 <main class="project-info-screen" id="projectInfoScreen" aria-hidden="true">
     <div class="info-heading">
       <h2 class="info-title">اطلاعات پروژه</h2>
