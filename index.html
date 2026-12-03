@@ -543,7 +543,7 @@
     <h1>App Flow</h1>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="فعال کردن حالت شب" title="حالت شب">
       <svg class="theme-toggle-icon" id="themeToggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>
+        <path d="M16.8 3.2a8.8 8.8 0 1 0 4 14.8A9.7 9.7 0 0 1 16.8 3.2Z" fill="currentColor" stroke="none"/><path d="m18.7 2 .9 2.3 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.3Z" fill="currentColor" stroke="none"/><circle cx="7" cy="5" r=".8" fill="currentColor" stroke="none"/>
       </svg>
     </button>
   </div>
@@ -663,7 +663,7 @@
       themeToggle.title = isDark ? "حالت روز" : "حالت شب";
       themeToggleIcon.innerHTML = isDark
         ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
-        : '<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>';
+        : '<path d="M16.8 3.2a8.8 8.8 0 1 0 4 14.8A9.7 9.7 0 0 1 16.8 3.2Z" fill="currentColor" stroke="none"/><path d="m18.7 2 .9 2.3 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.3Z" fill="currentColor" stroke="none"/><circle cx="7" cy="5" r=".8" fill="currentColor" stroke="none"/>';
     }
     applyTheme(localStorage.getItem("appflow-theme") === "dark");
     themeToggle.addEventListener("click", () => {
