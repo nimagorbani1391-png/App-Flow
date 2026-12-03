@@ -204,6 +204,8 @@
     .blank-builder-topbar { position:absolute; top:0; right:0; left:0; height:64px; background:#3478d4; }
     .blank-builder-more { position:absolute; top:0; left:0; width:64px; height:64px; display:grid; place-items:center; padding:0; border:0; background:transparent; color:#fff; cursor:pointer; }
     .blank-builder-more svg { width:26px; height:26px; display:block; }
+    .blank-builder-preview { position:absolute; top:12px; left:76px; height:40px; min-width:112px; display:flex; align-items:center; justify-content:center; gap:7px; padding:0 12px; border:0; border-radius:7px; background:#fff; color:#3478d4; font:700 14px "Vazir",Tahoma,sans-serif; cursor:pointer; }
+    .blank-builder-preview svg { width:19px; height:19px; flex:0 0 19px; }
 
   </style>
 </head>
@@ -254,7 +256,7 @@
     </div>
     <button class="info-submit" id="saveProjectInfoButton" type="button" disabled>ثبت اطلاعات پروژه</button>
   </main>
-  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><div class="blank-builder-topbar"><button class="blank-builder-more" type="button" aria-label="گزینه‌های بیشتر"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div></main>
+  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><div class="blank-builder-topbar"><button class="blank-builder-more" type="button" aria-label="گزینه‌های بیشتر"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><button class="blank-builder-preview" type="button" aria-label="پیش نمایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>پیش نمایش</span></button></div></main>
 
   <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
   <aside class="menu-panel" id="menuPanel" aria-hidden="true">
