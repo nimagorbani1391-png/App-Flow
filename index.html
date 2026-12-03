@@ -244,9 +244,6 @@
       <label class="info-field">نام پروژه
         <input class="info-input" id="projectName" type="text" maxlength="40" placeholder="مثلاً پروژه من" autocomplete="off">
       </label>
-      <label class="info-field">نام برنامه
-        <input class="info-input" id="appName" type="text" maxlength="40" placeholder="مثلاً اپ من" autocomplete="off">
-      </label>
       <label class="info-field">نام بسته
         <input class="info-input" id="packageName" type="text" placeholder="مثلاً ir.my.app.flow" autocomplete="off" dir="ltr">
       </label>
@@ -319,7 +316,6 @@
     projectName.addEventListener("input", () => { builderProjectName.textContent = projectName.value.trim(); });
     const projectInfoScreen = document.getElementById("projectInfoScreen");
     const infoBackButton = document.getElementById("infoBackButton");
-    const appName = document.getElementById("appName");
     const packageName = document.getElementById("packageName");
     const versionName = document.getElementById("versionName");
     const versionCode = document.getElementById("versionCode");
@@ -342,14 +338,14 @@
       projectName.focus();
     }
     function updateInfoButton() {
-      saveProjectInfoButton.disabled = !projectName.value.trim() || !appName.value.trim() || !packageName.value.trim() || !versionName.value.trim() || !/^\d+$/.test(versionCode.value) || Number(versionCode.value) < 1;
+      saveProjectInfoButton.disabled = !projectName.value.trim() || !packageName.value.trim() || !versionName.value.trim() || !/^\d+$/.test(versionCode.value) || Number(versionCode.value) < 1;
     }
     newProjectButton.addEventListener("click", showProjectInfo);
     infoBackButton.addEventListener("click", () => {
       if (history.state && history.state.page === "project-info") history.back();
       else showHomeScreen();
     });
-    [appName, packageName, versionName, versionCode].forEach(input => input.addEventListener("input", updateInfoButton));
+    [packageName, versionName, versionCode].forEach(input => input.addEventListener("input", updateInfoButton));
     saveProjectInfoButton.addEventListener("click", () => {
       updateInfoButton();
       if (saveProjectInfoButton.disabled) return;
