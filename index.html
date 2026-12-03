@@ -207,6 +207,21 @@
     @media (prefers-reduced-motion: reduce) {
       .menu-backdrop, .menu-panel, .add-panel, .menu-icon path { transition-duration: 0.01ms; }
     }
+    .about-screen { display:none; position:fixed; inset:0; z-index:29; overflow-y:auto; padding:22px 18px 36px; background:#fff; color:#26364a; }
+    .about-screen.active { display:block; }
+    .about-heading { position:relative; display:flex; align-items:center; justify-content:center; min-height:48px; margin-bottom:28px; }
+    .about-heading h2 { margin:0; color:#3478d4; font:800 22px Vazir,Tahoma,sans-serif; }
+    .about-back-button { position:absolute; right:0; top:5px; width:38px; height:38px; display:grid; place-items:center; border:0; border-radius:11px; background:#edf4ff; color:#3478d4; }
+    .about-back-button svg { width:22px; height:22px; }
+    .about-content { max-width:620px; margin:0 auto; padding:24px 20px; border:1px solid #e4ecf8; border-radius:18px; background:#fff; box-shadow:0 8px 26px rgba(25,73,132,.07); font:500 15px/2.1 Vazir,Tahoma,sans-serif; }
+    .about-content h3 { margin:0 0 16px; color:#2469c5; font-size:17px; line-height:1.9; }
+    .about-content p { margin:0 0 17px; }
+    .about-content .about-slogan { margin:24px 0 18px; }
+    .about-brand { padding-top:16px; border-top:1px solid #e7edf6; color:#3478d4; font:800 20px Poppins,Arial,sans-serif; direction:ltr; text-align:center; }
+    .about-brand span { color:#536789; font:600 13px Vazir,Tahoma,sans-serif; direction:rtl; }
+    body.dark-theme .about-screen { background:#111827; color:#e5e7eb; }
+    body.dark-theme .about-content { background:#1f2937; border-color:#374151; }
+    body.dark-theme .about-brand span { color:#cbd5e1; }
     .workspace-screen.active { display:block; padding:84px 272px 100px 272px; }
     .workspace-topbar { height:84px; padding:0 28px; justify-content:flex-start; gap:0; }
     .workspace-brand { font-size:34px; }
@@ -563,6 +578,22 @@
   <button class="my-files-type-option" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>پی دی اف</span></button>
   <button class="my-files-type-option" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4m0 0h16M4 4l8 8m-8 0 8-8M12 20h8"/></svg><span>فونت</span></button>
 </div></main>
+<main class="about-screen" id="aboutScreen" aria-label="درباره AppFlow" aria-hidden="true">
+  <div class="about-heading">
+    <h2>درباره AppFlow</h2>
+    <button class="about-back-button" id="aboutBackButton" type="button" aria-label="بازگشت">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <section class="about-content">
+    <h3>🚀 ایده‌های بزرگ، از یک قدم ساده شروع می‌شوند!</h3>
+    <p>AppFlow بستری برای تبدیل ایده‌ها به اپلیکیشن‌های اندرویدی است؛ بدون نیاز به دانش برنامه‌نویسی و درگیر شدن با پیچیدگی‌های فنی.</p>
+    <p>🎯 هدف ما این است که ساخت اپلیکیشن را برای همه ساده‌تر کنیم؛ تا هر کسی بتواند ایده‌هایش را به واقعیت تبدیل کند.</p>
+    <p>🛠️ با ابزارهای کاربردی، محیطی ساده و تجربه‌ای روان، مسیر ساخت اپلیکیشن را برای شما هموار می‌کنیم.</p>
+    <h3 class="about-slogan">💡 ایده‌ات را بساز، خلاقیتت را به نمایش بگذار!</h3>
+    <div class="about-brand">AppFlow <span>| از ایده تا اپلیکیشن</span></div>
+  </section>
+</main>
 <main class="project-info-screen" id="projectInfoScreen" aria-hidden="true">
     <div class="info-heading">
       <h2 class="info-title">اطلاعات پروژه</h2>
@@ -633,7 +664,7 @@
       <span>پشتیبانی</span>
     </button>
     <div class="menu-divider" aria-hidden="true"></div>
-    <button class="menu-item" type="button">
+    <button class="menu-item" id="aboutMenuButton" type="button">
       <svg class="menu-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
         <path d="M12 11v5"/>
@@ -685,6 +716,9 @@
     const homeScreen = document.getElementById("homeScreen");
     const myFilesButton = document.getElementById("myFilesButton");
     const myFilesScreen = document.getElementById("myFilesScreen");
+    const aboutScreen = document.getElementById("aboutScreen");
+    const aboutMenuButton = document.getElementById("aboutMenuButton");
+    const aboutBackButton = document.getElementById("aboutBackButton");
     const myFilesContentTypeButton = document.getElementById("myFilesContentTypeButton");
     const myFilesTypePanel = document.getElementById("myFilesTypePanel");
     myFilesContentTypeButton.addEventListener("click", () => {
@@ -708,6 +742,8 @@
     document.querySelector(".info-title").textContent = "اطلاعات پروژه";
 
     function showHomeScreen() {
+      aboutScreen.classList.remove("active");
+      aboutScreen.setAttribute("aria-hidden", "true");
       myFilesScreen.classList.remove("active");
       myFilesScreen.setAttribute("aria-hidden", "true");
       projectInfoScreen.classList.remove("active");
@@ -716,6 +752,24 @@
       blankBuilderScreen.setAttribute("aria-hidden", "true");
       homeScreen.classList.remove("hidden");
     }
+    function showAboutScreen() {
+      setMenuOpen(false);
+      homeScreen.classList.add("hidden");
+      myFilesScreen.classList.remove("active");
+      myFilesScreen.setAttribute("aria-hidden", "true");
+      projectInfoScreen.classList.remove("active");
+      projectInfoScreen.setAttribute("aria-hidden", "true");
+      blankBuilderScreen.classList.remove("active");
+      blankBuilderScreen.setAttribute("aria-hidden", "true");
+      aboutScreen.classList.add("active");
+      aboutScreen.setAttribute("aria-hidden", "false");
+      history.pushState({ page: "about" }, "");
+    }
+    aboutMenuButton.addEventListener("click", showAboutScreen);
+    aboutBackButton.addEventListener("click", () => {
+      if (history.state && history.state.page === "about") history.back();
+      else showHomeScreen();
+    });
     function showProjectInfo() {
       homeScreen.classList.add("hidden");
       projectInfoScreen.classList.add("active");
@@ -751,7 +805,17 @@
       history.pushState({ page: "builder" }, "");
     });
     window.addEventListener("popstate", event => {
-      if (event.state && event.state.page === "my-files") {
+      if (event.state && event.state.page === "about") {
+        homeScreen.classList.add("hidden");
+        aboutScreen.classList.add("active");
+        aboutScreen.setAttribute("aria-hidden", "false");
+        myFilesScreen.classList.remove("active");
+        myFilesScreen.setAttribute("aria-hidden", "true");
+        projectInfoScreen.classList.remove("active");
+        projectInfoScreen.setAttribute("aria-hidden", "true");
+        blankBuilderScreen.classList.remove("active");
+        blankBuilderScreen.setAttribute("aria-hidden", "true");
+      } else if (event.state && event.state.page === "my-files") {
         homeScreen.classList.add("hidden");
         myFilesScreen.classList.add("active");
         myFilesScreen.setAttribute("aria-hidden", "false");
