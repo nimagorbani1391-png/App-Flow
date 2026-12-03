@@ -210,6 +210,19 @@
     .blank-builder-save svg { width:19px; height:19px; flex:0 0 19px; }
     .blank-builder-project-name { position:absolute; top:0; left:292px; right:12px; height:64px; display:flex; align-items:center; justify-content:flex-start; overflow:hidden; color:#fff; font:700 15px "Vazir",Tahoma,sans-serif; white-space:nowrap; text-overflow:ellipsis; direction:auto; }
 
+
+    .builder-elements-panel { position:absolute; top:64px; right:0; bottom:0; width:min(320px, 88vw); padding:22px 18px 28px; overflow-y:auto; background:#fff; border-left:1px solid #e8edf7; box-shadow:-5px 5px 18px rgba(28,55,95,.06); }
+    .builder-elements-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 2px 28px; color:#17233b; font:800 23px Vazir,Tahoma,sans-serif; white-space:nowrap; }
+    .builder-elements-plus { width:52px; height:52px; flex:0 0 52px; display:grid; place-items:center; border:0; border-radius:50%; background:#075cf0; color:#fff; font:400 42px Arial,sans-serif; line-height:1; }
+    .builder-element-item { width:100%; min-height:126px; margin:0 0 24px; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; border:2px solid #e8edf8; border-radius:30px; background:#fff; color:#17233b; font:700 25px Vazir,Tahoma,sans-serif; }
+    .builder-element-icon { width:88px; height:88px; flex:0 0 88px; display:grid; place-items:center; border-radius:18px; }
+    .builder-element-icon svg { width:66px; height:66px; display:block; }
+    @media (max-width:380px) {
+      .builder-elements-panel { width:100%; padding:18px 20px 24px; }
+      .builder-elements-heading { font-size:22px; }
+      .builder-element-item { min-height:126px; }
+    }
+
   </style>
 </head>
 <body>
@@ -256,7 +269,15 @@
     </div>
     <button class="info-submit" id="saveProjectInfoButton" type="button" disabled>ثبت اطلاعات پروژه</button>
   </main>
-  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><div class="blank-builder-topbar"><button class="blank-builder-more" type="button" aria-label="گزینه‌های بیشتر"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><button class="blank-builder-preview" type="button" aria-label="پیش نمایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>پیش نمایش</span></button><button class="blank-builder-save" type="button" aria-label="ذخیره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg><span>ذخیره</span></button><span class="blank-builder-project-name" id="builderProjectName" aria-live="polite"></span></div></main>
+  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><div class="blank-builder-topbar"><button class="blank-builder-more" type="button" aria-label="گزینه‌های بیشتر"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><button class="blank-builder-preview" type="button" aria-label="پیش نمایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>پیش نمایش</span></button><button class="blank-builder-save" type="button" aria-label="ذخیره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg><span>ذخیره</span></button><span class="blank-builder-project-name" id="builderProjectName" aria-live="polite"></span></div><aside class="builder-elements-panel" aria-label="افزودن عناصر">
+      <h2 class="builder-elements-heading"><span>افزودن عناصر</span><span class="builder-elements-plus" aria-hidden="true">+</span></h2>
+      <div class="builder-element-item"><span>متن</span><span class="builder-element-icon" style="background:#edf4ff;color:#075cf0"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 12h40v10H37v32H27V22H12V12Z" fill="currentColor"/></svg></span></div>
+      <div class="builder-element-item"><span>دکمه</span><span class="builder-element-icon" style="color:#075cf0"><svg viewBox="0 0 76 76" fill="none" aria-hidden="true"><rect x="7" y="12" width="56" height="43" rx="10" fill="currentColor"/><path d="m43 38 25 25-8 2-4 8-13-35Z" fill="#075cf0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span></div>
+      <div class="builder-element-item"><span>تصویر</span><span class="builder-element-icon" style="background:#08b86b;color:#fff"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="5" y="8" width="54" height="48" rx="7" fill="currentColor"/><circle cx="45" cy="20" r="5" fill="#fff"/><path d="m10 49 15-19 10 12 7-9 12 16H10Z" fill="#fff"/></svg></span></div>
+      <div class="builder-element-item"><span>آیکون</span><span class="builder-element-icon" style="background:#fff8ee;color:#f5a000"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="m32 5 8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L32 46.8 15.6 55.4l3.1-18.2L5.5 24.3l18.3-2.7L32 5Z"/></svg></span></div>
+      <div class="builder-element-item"><span>کادر</span><span class="builder-element-icon" style="color:#873cff"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 9" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="5"/></svg></span></div>
+      <div class="builder-element-item"><span>ورودی متن</span><span class="builder-element-icon" style="background:#08b86b;color:#fff"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="5" y="10" width="54" height="44" rx="7" fill="currentColor"/><g fill="#fff"><rect x="12" y="18" width="8" height="7" rx="1"/><rect x="24" y="18" width="8" height="7" rx="1"/><rect x="36" y="18" width="8" height="7" rx="1"/><rect x="48" y="18" width="5" height="7" rx="1"/><rect x="12" y="29" width="8" height="7" rx="1"/><rect x="24" y="29" width="8" height="7" rx="1"/><rect x="36" y="29" width="8" height="7" rx="1"/><rect x="48" y="29" width="5" height="7" rx="1"/><rect x="19" y="41" width="27" height="5" rx="2"/></g></svg></span></div>
+    </aside></main>
 
   <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
   <aside class="menu-panel" id="menuPanel" aria-hidden="true">
