@@ -199,6 +199,8 @@
     .info-input:focus { border-color:#3478d4; box-shadow:0 0 0 3px rgba(52,120,212,.10); }
     .info-submit { width:100%; max-width:480px; min-height:54px; margin-top:24px; border:0; border-radius:12px; background:#3478d4; color:#fff; font:700 17px "Vazir",Tahoma,sans-serif; box-shadow:0 3px 9px rgba(25,73,132,.18); cursor:pointer; }
     .info-submit:disabled { opacity:.48; cursor:default; box-shadow:none; }
+    .blank-builder-screen { display:none; position:fixed; inset:0; z-index:20; width:100%; min-height:100dvh; background:#fff; }
+    .blank-builder-screen.active { display:block; }
 
   </style>
 </head>
@@ -249,6 +251,7 @@
     </div>
     <button class="info-submit" id="saveProjectInfoButton" type="button" disabled>ثبت اطلاعات پروژه</button>
   </main>
+  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"></main>
 
   <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
   <aside class="menu-panel" id="menuPanel" aria-hidden="true">
@@ -311,11 +314,14 @@
     const versionName = document.getElementById("versionName");
     const versionCode = document.getElementById("versionCode");
     const saveProjectInfoButton = document.getElementById("saveProjectInfoButton");
+    const blankBuilderScreen = document.getElementById("blankBuilderScreen");
     document.querySelector(".info-title").textContent = "اطلاعات پروژه";
 
     function showHomeScreen() {
       projectInfoScreen.classList.remove("active");
       projectInfoScreen.setAttribute("aria-hidden", "true");
+      blankBuilderScreen.classList.remove("active");
+      blankBuilderScreen.setAttribute("aria-hidden", "true");
       homeScreen.classList.remove("hidden");
     }
     function showProjectInfo() {
@@ -337,11 +343,23 @@
     saveProjectInfoButton.addEventListener("click", () => {
       updateInfoButton();
       if (saveProjectInfoButton.disabled) return;
-      saveProjectInfoButton.textContent = "اطلاعات ثبت شد";
+      projectInfoScreen.classList.remove("active");
+      projectInfoScreen.setAttribute("aria-hidden", "true");
+      blankBuilderScreen.classList.add("active");
+      blankBuilderScreen.setAttribute("aria-hidden", "false");
+      history.pushState({ page: "builder" }, "");
     });
     window.addEventListener("popstate", event => {
-      if (event.state && event.state.page === "project-info") {
+      if (event.state && event.state.page === "builder") {
         homeScreen.classList.add("hidden");
+        projectInfoScreen.classList.remove("active");
+        projectInfoScreen.setAttribute("aria-hidden", "true");
+        blankBuilderScreen.classList.add("active");
+        blankBuilderScreen.setAttribute("aria-hidden", "false");
+      } else if (event.state && event.state.page === "project-info") {
+        homeScreen.classList.add("hidden");
+        blankBuilderScreen.classList.remove("active");
+        blankBuilderScreen.setAttribute("aria-hidden", "true");
         projectInfoScreen.classList.add("active");
         projectInfoScreen.setAttribute("aria-hidden", "false");
       } else {
