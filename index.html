@@ -306,6 +306,86 @@
 
 
     /* Fine-tune floating panel width and bottom spacing */
+    /* Android phone canvas in the empty builder workspace */
+    .android-preview-area {
+      position:absolute;
+      top:64px;
+      right:110px;
+      bottom:48px;
+      left:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      background:#fff;
+    }
+    .android-phone {
+      position:relative;
+      width:248px;
+      height:min(500px, calc(100% - 34px));
+      min-height:300px;
+      padding:7px;
+      border:2px solid #17191d;
+      border-radius:38px;
+      background:linear-gradient(145deg,#34383f,#08090b 35%,#25282d);
+      box-shadow:0 15px 34px rgba(20,35,60,.18), inset 0 0 0 1px #ffffff38;
+    }
+    .android-phone-screen {
+      position:relative;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      border-radius:29px;
+      background:#fff;
+      border:1px solid #dfe3e9;
+    }
+    .android-status-bar {
+      position:absolute;
+      top:0;
+      right:0;
+      left:0;
+      height:27px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 13px;
+      color:#252a32;
+      font:600 10px Arial,sans-serif;
+      direction:ltr;
+      background:#fff;
+    }
+    .android-camera {
+      position:absolute;
+      top:8px;
+      left:50%;
+      width:8px;
+      height:8px;
+      transform:translateX(-50%);
+      border-radius:50%;
+      background:#11151b;
+      box-shadow:inset 0 0 0 2px #303944;
+    }
+    .android-status-icons {
+      display:flex;
+      align-items:center;
+      gap:4px;
+      font-size:9px;
+    }
+    .android-gesture-bar {
+      position:absolute;
+      right:50%;
+      bottom:7px;
+      width:68px;
+      height:3px;
+      transform:translateX(50%);
+      border-radius:5px;
+      background:#202329;
+    }
+    @media (max-width:520px) {
+      .android-preview-area { right:110px; }
+      .android-phone { width:min(210px, calc(100% - 16px)); height:min(440px, calc(100% - 28px)); border-radius:32px; }
+      .android-phone-screen { border-radius:25px; }
+    }
     .blank-builder-bottom-bar {
       position:absolute;
       right:0;
@@ -371,7 +451,15 @@
     </div>
     <button class="info-submit" id="saveProjectInfoButton" type="button" disabled>ثبت اطلاعات پروژه</button>
   </main>
-  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><div class="blank-builder-topbar"><button class="blank-builder-more" type="button" aria-label="گزینه‌های بیشتر"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><button class="blank-builder-preview" type="button" aria-label="پیش نمایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>پیش نمایش</span></button><button class="blank-builder-save" type="button" aria-label="ذخیره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg><span>ذخیره</span></button><span class="blank-builder-project-name" id="builderProjectName" aria-live="polite"></span></div><aside class="builder-elements-panel" aria-label="افزودن عناصر">
+  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><div class="blank-builder-topbar"><button class="blank-builder-more" type="button" aria-label="گزینه‌های بیشتر"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><button class="blank-builder-preview" type="button" aria-label="پیش نمایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>پیش نمایش</span></button><button class="blank-builder-save" type="button" aria-label="ذخیره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg><span>ذخیره</span></button><span class="blank-builder-project-name" id="builderProjectName" aria-live="polite"></span></div><section class="android-preview-area" aria-label="پیش‌نمایش قالب موبایل اندروید">
+      <div class="android-phone">
+        <div class="android-phone-screen">
+          <div class="android-status-bar"><span>9:41</span><span class="android-status-icons"><span>▮▮</span><span>◉</span><span>▰</span></span></div>
+          <div class="android-camera" aria-hidden="true"></div>
+          <div class="android-gesture-bar" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section><aside class="builder-elements-panel" aria-label="افزودن عناصر">
       <h2 class="builder-elements-heading"><span>افزودن عناصر</span><span class="builder-elements-plus" aria-hidden="true">+</span></h2>
       <div class="builder-element-item"><span>متن</span><span class="builder-element-icon" style="background:#edf4ff;color:#075cf0"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 12h40v10H37v32H27V22H12V12Z" fill="currentColor"/></svg></span></div>
       <div class="builder-element-item"><span>دکمه</span><span class="builder-element-icon" style="color:#075cf0"><svg viewBox="0 0 76 76" fill="none" aria-hidden="true"><rect x="7" y="12" width="56" height="43" rx="10" fill="currentColor"/><path d="m43 38 25 25-8 2-4 8-13-35Z" fill="#075cf0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span></div>
