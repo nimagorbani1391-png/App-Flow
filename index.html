@@ -202,8 +202,7 @@
     .blank-builder-screen { display:none; position:fixed; inset:0; z-index:20; width:100%; min-height:100dvh; background:#fff; }
     .blank-builder-screen.active { display:block; }
     .blank-builder-topbar { position:absolute; top:0; right:0; left:0; height:64px; background:#3478d4; }
-    .blank-builder-more { position:absolute; top:0; left:0; width:64px; height:64px; display:grid; place-items:center; padding:0; border:0; background:transparent; color:#fff; cursor:pointer; }
-    .blank-builder-more svg { width:26px; height:26px; display:block; }
+    .blank-builder-more { position:absolute; top:0; left:0; min-width:112px; height:64px; display:flex; align-items:center; justify-content:center; padding:0 14px; border:0; background:transparent; color:#fff; font:700 14px "Vazir",Tahoma,sans-serif; white-space:nowrap; cursor:pointer; }
     .blank-builder-preview { position:absolute; top:12px; left:76px; height:40px; min-width:112px; display:flex; align-items:center; justify-content:center; gap:7px; padding:0 12px; border:0; border-radius:7px; background:#fff; color:#3478d4; font:700 14px "Vazir",Tahoma,sans-serif; cursor:pointer; }
     .blank-builder-preview svg { width:19px; height:19px; flex:0 0 19px; }
     .blank-builder-save { position:absolute; top:12px; left:196px; height:40px; min-width:88px; display:flex; align-items:center; justify-content:center; gap:7px; padding:0 12px; border:0; border-radius:7px; background:#fff; color:#3478d4; font:700 14px "Vazir",Tahoma,sans-serif; cursor:pointer; }
@@ -411,7 +410,7 @@
       text-align:right;
     }
     .builder-elements-plus { transition:transform .28s ease; }
-    .builder-elements-heading[aria-expanded="true"] .builder-elements-plus { transform:rotate(45deg); }
+    
     .builder-elements-list {
       max-height:0;
       opacity:0;
@@ -483,7 +482,7 @@
     </div>
     <button class="info-submit" id="saveProjectInfoButton" type="button" disabled>ثبت اطلاعات پروژه</button>
   </main>
-  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><div class="blank-builder-topbar"><button class="blank-builder-more" type="button" aria-label="گزینه‌های بیشتر"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><button class="blank-builder-preview" type="button" aria-label="پیش نمایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>پیش نمایش</span></button><button class="blank-builder-save" type="button" aria-label="ذخیره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg><span>ذخیره</span></button><span class="blank-builder-project-name" id="builderProjectName" aria-live="polite"></span></div><section class="android-preview-area" aria-label="پیش‌نمایش قالب موبایل اندروید">
+  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><div class="blank-builder-topbar"><button class="blank-builder-more" id="builderElementsToggle" type="button" aria-label="افزودن عناصر" aria-expanded="false" aria-controls="builderElementsList">افزودن عناصر</button><button class="blank-builder-preview" type="button" aria-label="پیش نمایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>پیش نمایش</span></button><button class="blank-builder-save" type="button" aria-label="ذخیره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg><span>ذخیره</span></button><span class="blank-builder-project-name" id="builderProjectName" aria-live="polite"></span></div><section class="android-preview-area" aria-label="پیش‌نمایش قالب موبایل اندروید">
       <div class="android-phone">
         <div class="android-phone-screen">
           <div class="android-status-bar"><span>9:41</span><span class="android-status-icons"><span>▮▮</span><span>◉</span><span>▰</span></span></div>
@@ -492,7 +491,6 @@
         </div>
       </div>
     </section><aside class="builder-elements-panel" aria-label="افزودن عناصر">
-      <button class="builder-elements-heading" id="builderElementsToggle" type="button" aria-expanded="false" aria-controls="builderElementsList"><span>افزودن عناصر</span><span class="builder-elements-plus" aria-hidden="true">+</span></button>
       <div class="builder-elements-list" id="builderElementsList" aria-hidden="true">
       <div class="builder-element-item"><span>متن</span><span class="builder-element-icon" style="background:#edf4ff;color:#075cf0"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 12h40v10H37v32H27V22H12V12Z" fill="currentColor"/></svg></span></div>
       <div class="builder-element-item"><span>دکمه</span><span class="builder-element-icon" style="color:#075cf0"><svg viewBox="0 0 76 76" fill="none" aria-hidden="true"><rect x="7" y="12" width="56" height="43" rx="10" fill="currentColor"/><path d="m43 38 25 25-8 2-4 8-13-35Z" fill="#075cf0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span></div>
