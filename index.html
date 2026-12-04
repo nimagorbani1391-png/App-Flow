@@ -690,6 +690,53 @@
       display:block; width:100%; text-align:center;
     }
 
+
+    /* Match the two shortcut cards to the glass style of the main home cards */
+    .home-shortcuts-row .project-tile {
+      position:relative;
+      min-height:140px;
+      padding:62px 12px 16px;
+      border:1px solid rgba(255,255,255,.92);
+      border-radius:20px;
+      outline:1px solid rgba(52,120,212,.13);
+      background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(210,229,255,.34));
+      color:#2868b9;
+      font-size:clamp(14px,4vw,17px);
+      font-weight:700;
+      line-height:1.7;
+      text-align:center;
+      box-shadow:0 14px 32px rgba(37,91,157,.12),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(52,120,212,.07);
+      -webkit-backdrop-filter:blur(22px) saturate(185%);
+      backdrop-filter:blur(22px) saturate(185%);
+      transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease,background .24s ease;
+    }
+    .home-shortcuts-row .project-tile:active {
+      transform:translateY(2px) scale(.985);
+      box-shadow:0 3px 10px rgba(37,91,157,.1),inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    .home-shortcuts-row .project-tile-icon {
+      position:absolute;top:13px;right:13px;left:auto;
+      width:42px;height:42px;transform:none;
+      border:1px solid rgba(52,120,212,.22);
+      border-radius:14px;
+      background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(207,228,255,.48));
+      color:#2868b9;
+      box-shadow:0 4px 12px rgba(37,91,157,.13),inset 0 1px 0 #fff;
+      -webkit-backdrop-filter:blur(14px) saturate(180%);
+      backdrop-filter:blur(14px) saturate(180%);
+    }
+    .home-shortcuts-row .project-tile-icon svg { width:23px;height:23px;stroke:currentColor; }
+    .home-shortcuts-row .project-tile > span:nth-child(2) { display:block;width:100%;text-align:center; }
+    .home-shortcuts-row .project-tile-corner {
+      top:13px;left:13px;width:30px;height:30px;
+      border:1px solid rgba(52,120,212,.22);
+      border-radius:11px;
+      background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(207,228,255,.48));
+      color:#2868b9;
+      box-shadow:0 4px 12px rgba(37,91,157,.1),inset 0 1px 0 #fff;
+    }
+    .home-shortcuts-row .project-tile-corner svg { width:17px;height:17px; }
+    .home-shortcuts-row .project-tile:focus-visible { outline:3px solid rgba(52,120,212,.3);outline-offset:3px; }
   </style>
 </head>
 <body>
