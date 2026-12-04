@@ -572,7 +572,18 @@
     @media (max-width:380px) {
       .builder-elements-panel { top:76px; bottom:62px; }
     }
-  </style>
+  
+    .blank-builder-bottom-bar { display:flex; align-items:flex-end; justify-content:flex-start; padding:0 14px; }
+    .blank-builder-tab-performance {
+      height:40px; min-width:104px; padding:0 20px 3px;
+      border:0; border-radius:12px 12px 0 0;
+      background:#fff; color:#3478d4;
+      font:700 15px Vazir,Tahoma,sans-serif;
+      cursor:pointer;
+      box-shadow:0 -2px 8px rgba(13,48,100,.12);
+    }
+    body.dark-theme .blank-builder-tab-performance { background:#1f2937; color:#7fb0ff; }
+</style>
 </head>
 <body>
   <main class="home-screen" id="homeScreen">
@@ -673,7 +684,7 @@
         <div class="builder-element-item"><span>سوئیچ</span><span class="builder-element-icon" style="background:#edf4ff;color:#3478d4"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="5" y="17" width="54" height="30" rx="15" fill="currentColor"/><circle cx="43" cy="32" r="11" fill="#fff"/></svg></span></div>
         <div class="builder-element-item"><span>نوار جست‌وجو</span><span class="builder-element-icon" style="background:#fff1f1;color:#e05252"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><circle cx="27" cy="27" r="16"/><path d="m39 39 15 15"/></svg></span></div>
       </div>
-    </aside><div class="blank-builder-bottom-bar" aria-hidden="true"></div></main>
+    </aside><div class="blank-builder-bottom-bar"><button class="blank-builder-tab-performance" id="builderPerformanceTab" type="button">عملکرد</button></div></main>
 
   <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
   <aside class="menu-panel" id="menuPanel" aria-hidden="true">
