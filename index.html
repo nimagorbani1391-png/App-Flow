@@ -574,6 +574,18 @@
     .blank-builder-screen.start-page-mode .start-page-lower-bg-square { display:flex; }
     .start-page-lower-bg-label { display:none; position:absolute; top:calc(688px + (100dvh - 688px - 64px)/2 + 21px); left:calc(40% - 126px); width:86px; color:#40516b; font:700 13px "Vazir",Tahoma,sans-serif; text-align:center; }
     .blank-builder-screen.start-page-mode .start-page-lower-bg-label { display:block; }
+    .start-page-color-modal { display:none; position:fixed; inset:0; z-index:100; align-items:center; justify-content:center; padding:20px; background:rgba(15,28,48,.48); }
+    .start-page-color-modal.is-open { display:flex; }
+    .start-page-color-dialog { width:min(320px,100%); padding:22px 18px 18px; border-radius:18px; background:#fff; box-shadow:0 12px 40px rgba(0,0,0,.2); text-align:center; direction:rtl; }
+    .start-page-color-dialog h3 { margin:0 0 16px; color:#26364d; font:700 17px "Vazir",Tahoma,sans-serif; }
+    .start-page-color-wheel { position:relative; width:220px; height:220px; max-width:100%; aspect-ratio:1; margin:0 auto 14px; border-radius:50%; background:radial-gradient(circle, #fff 0%, transparent 70%),conic-gradient(#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000); touch-action:none; cursor:crosshair; }
+    .start-page-color-wheel::after { content:""; position:absolute; inset:0; border:1px solid rgba(0,0,0,.12); border-radius:50%; pointer-events:none; }
+    .start-page-color-marker { position:absolute; left:50%; top:50%; width:16px; height:16px; border:3px solid #fff; border-radius:50%; background:#3478d4; box-shadow:0 1px 5px #333; transform:translate(-50%,-50%); pointer-events:none; }
+    .start-page-color-swatch { width:100%; height:30px; margin:0 auto 16px; border:1px solid #d6dce5; border-radius:8px; }
+    .start-page-color-actions { display:flex; gap:10px; }
+    .start-page-color-actions button { flex:1; height:42px; border:0; border-radius:9px; font:700 13px "Vazir",Tahoma,sans-serif; cursor:pointer; }
+    .start-page-color-cancel { background:#edf1f6; color:#40516b; }
+    .start-page-color-confirm { background:#3478d4; color:#fff; }
 
 
 </style>
@@ -646,7 +658,14 @@
     <button class="info-submit" id="saveProjectInfoButton" type="button" disabled>ثبت اطلاعات پروژه</button>
   </main>
   <div class="project-success-message" id="projectSuccessMessage" role="status" aria-live="polite">پروژه شما با موفقیت ساخته شد ✅</div>
-  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><button class="blank-builder-back-button" id="builderStartPageBackButton" type="button" aria-label="بازگشت به صفحه قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button><div class="start-page-image-card" aria-label="افزودن تصویر برای صفحه شروع"><span>افزودن تصویر برای صفحه شروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><hr class="start-page-divider" aria-hidden="true"><div class="start-page-text-card"><span class="start-page-text-card-title">متن صفحه</span><textarea id="startPageTextInput" class="start-page-text-input" placeholder="متن موردنظرت را وارد کن..." aria-label="متن صفحه"></textarea></div><div class="start-page-preview" id="startPageTextPreview" aria-live="polite">پیش‌نمایش متن اینجا نمایش داده می‌شود</div><div class="start-page-font-control"><label for="startPageFontSize">اندازه متن</label><input id="startPageFontSize" type="range" min="12" max="36" step="1" value="18"><output id="startPageFontSizeValue" for="startPageFontSize">18px</output></div><div class="start-page-duration-control"><label for="startPageDuration">مدت زمان نمایش</label><input id="startPageDuration" type="range" min="1" max="10" step="1" value="3"><output id="startPageDurationValue" for="startPageDuration">۳ ثانیه</output></div><hr class="start-page-lower-divider" aria-hidden="true"><div class="start-page-lower-square" aria-label="افزودن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></div><span class="start-page-lower-label">رنگ متن</span><div class="start-page-lower-bg-square" aria-label="افزودن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></div><span class="start-page-lower-bg-label">رنگ پس زمینه</span><div class="blank-builder-topbar"><button class="blank-builder-more" id="builderElementsToggle" type="button" aria-label="افزودن عناصر" aria-expanded="false" aria-controls="builderElementsList">افزودن عناصر</button><button class="blank-builder-preview" type="button" aria-label="پیش نمایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>پیش نمایش</span></button><button class="blank-builder-save" type="button" aria-label="ذخیره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg><span>ذخیره</span></button><span class="blank-builder-project-name" id="builderProjectName" aria-live="polite"></span></div><section class="android-preview-area" aria-label="پیش‌نمایش قالب موبایل اندروید">
+  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><button class="blank-builder-back-button" id="builderStartPageBackButton" type="button" aria-label="بازگشت به صفحه قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button><div class="start-page-image-card" aria-label="افزودن تصویر برای صفحه شروع"><span>افزودن تصویر برای صفحه شروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><hr class="start-page-divider" aria-hidden="true"><div class="start-page-text-card"><span class="start-page-text-card-title">متن صفحه</span><textarea id="startPageTextInput" class="start-page-text-input" placeholder="متن موردنظرت را وارد کن..." aria-label="متن صفحه"></textarea></div><div class="start-page-preview" id="startPageTextPreview" aria-live="polite">پیش‌نمایش متن اینجا نمایش داده می‌شود</div><div class="start-page-font-control"><label for="startPageFontSize">اندازه متن</label><input id="startPageFontSize" type="range" min="12" max="36" step="1" value="18"><output id="startPageFontSizeValue" for="startPageFontSize">18px</output></div><div class="start-page-duration-control"><label for="startPageDuration">مدت زمان نمایش</label><input id="startPageDuration" type="range" min="1" max="10" step="1" value="3"><output id="startPageDurationValue" for="startPageDuration">۳ ثانیه</output></div><hr class="start-page-lower-divider" aria-hidden="true"><div class="start-page-lower-square" aria-label="افزودن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></div><span class="start-page-lower-label">رنگ متن</span><div class="start-page-lower-bg-square" aria-label="افزودن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></div><span class="start-page-lower-bg-label">رنگ پس زمینه</span><div class="start-page-color-modal" id="startPageColorModal" aria-hidden="true">
+      <section class="start-page-color-dialog" role="dialog" aria-modal="true" aria-labelledby="startPageColorTitle">
+        <h3 id="startPageColorTitle">انتخاب رنگ</h3>
+        <div class="start-page-color-wheel" id="startPageColorWheel" role="slider" aria-label="چرخ انتخاب رنگ" aria-valuemin="0" aria-valuemax="360" tabindex="0"><span class="start-page-color-marker" id="startPageColorMarker"></span></div>
+        <div class="start-page-color-swatch" id="startPageColorSwatch"></div>
+        <div class="start-page-color-actions"><button type="button" class="start-page-color-cancel" id="startPageColorCancel">انصراف</button><button type="button" class="start-page-color-confirm" id="startPageColorConfirm">تأیید</button></div>
+      </section>
+    </div><div class="blank-builder-topbar"><button class="blank-builder-more" id="builderElementsToggle" type="button" aria-label="افزودن عناصر" aria-expanded="false" aria-controls="builderElementsList">افزودن عناصر</button><button class="blank-builder-preview" type="button" aria-label="پیش نمایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>پیش نمایش</span></button><button class="blank-builder-save" type="button" aria-label="ذخیره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg><span>ذخیره</span></button><span class="blank-builder-project-name" id="builderProjectName" aria-live="polite"></span></div><section class="android-preview-area" aria-label="پیش‌نمایش قالب موبایل اندروید">
       <div class="android-phone">
         <div class="android-phone-screen">
           <div class="android-status-bar"><span>9:41</span><span class="android-status-icons"><span>▮▮</span><span>◉</span><span>▰</span></span></div>
@@ -915,6 +934,57 @@
     startPageDuration.addEventListener("input", () => {
       startPageDurationValue.value = `${startPageDuration.value} ثانیه`;
       blankBuilderScreen.style.setProperty("--start-page-display-duration", `${startPageDuration.value}s`);
+    });
+    const startPageColorModal = document.getElementById("startPageColorModal");
+    const startPageColorWheel = document.getElementById("startPageColorWheel");
+    const startPageColorMarker = document.getElementById("startPageColorMarker");
+    const startPageColorSwatch = document.getElementById("startPageColorSwatch");
+    const startPageColorTitle = document.getElementById("startPageColorTitle");
+    let activeColorTarget = "text";
+    let selectedStartPageColor = "#3478d4";
+    let pendingStartPageColor = selectedStartPageColor;
+    function openStartPageColorPicker(target) {
+      activeColorTarget = target;
+      startPageColorTitle.textContent = target === "text" ? "انتخاب رنگ متن" : "انتخاب رنگ پس زمینه";
+      const current = target === "text" ? getComputedStyle(startPageTextPreview).color : getComputedStyle(blankBuilderScreen).backgroundColor;
+      const rgb = current.match(/\\d+/g);
+      pendingStartPageColor = rgb ? "#" + rgb.slice(0,3).map(v => Number(v).toString(16).padStart(2,"0")).join("") : "#3478d4";
+      selectedStartPageColor = pendingStartPageColor;
+      startPageColorSwatch.style.background = pendingStartPageColor;
+      startPageColorModal.classList.add("is-open");
+      startPageColorModal.setAttribute("aria-hidden","false");
+    }
+    function updateWheelColor(event) {
+      const rect = startPageColorWheel.getBoundingClientRect();
+      const dx = event.clientX - (rect.left + rect.width / 2);
+      const dy = event.clientY - (rect.top + rect.height / 2);
+      const radius = Math.min(rect.width,rect.height) / 2;
+      const distance = Math.min(Math.hypot(dx,dy),radius);
+      const hue = (Math.atan2(dy,dx) * 180 / Math.PI + 360) % 360;
+      const saturation = distance / radius * 100;
+      pendingStartPageColor = "hsl(" + hue + " " + saturation + "% 50%)";
+      startPageColorMarker.style.left = (50 + dx / radius * 50) + "%";
+      startPageColorMarker.style.top = (50 + dy / radius * 50) + "%";
+      startPageColorMarker.style.background = pendingStartPageColor;
+      startPageColorSwatch.style.background = pendingStartPageColor;
+      startPageColorWheel.setAttribute("aria-valuenow",String(Math.round(hue)));
+    }
+    let draggingColorWheel = false;
+    startPageColorWheel.addEventListener("pointerdown", event => { draggingColorWheel = true; startPageColorWheel.setPointerCapture(event.pointerId); updateWheelColor(event); });
+    startPageColorWheel.addEventListener("pointermove", event => { if (draggingColorWheel) updateWheelColor(event); });
+    startPageColorWheel.addEventListener("pointerup", () => { draggingColorWheel = false; });
+    startPageColorWheel.addEventListener("pointercancel", () => { draggingColorWheel = false; });
+    document.querySelector(".start-page-lower-square").addEventListener("click", () => openStartPageColorPicker("text"));
+    document.querySelector(".start-page-lower-bg-square").addEventListener("click", () => openStartPageColorPicker("background"));
+    document.getElementById("startPageColorCancel").addEventListener("click", () => { startPageColorModal.classList.remove("is-open"); startPageColorModal.setAttribute("aria-hidden","true"); });
+    document.getElementById("startPageColorConfirm").addEventListener("click", () => {
+      if (activeColorTarget === "text") startPageTextPreview.style.color = pendingStartPageColor;
+      else blankBuilderScreen.style.backgroundColor = pendingStartPageColor;
+      startPageColorModal.classList.remove("is-open");
+      startPageColorModal.setAttribute("aria-hidden","true");
+    });
+    startPageColorModal.addEventListener("click", event => {
+      if (event.target === startPageColorModal) { startPageColorModal.classList.remove("is-open"); startPageColorModal.setAttribute("aria-hidden","true"); }
     });
     const builderStartPageTab = document.getElementById("builderStartPageTab");
     const builderStartPageBackButton = document.getElementById("builderStartPageBackButton");
