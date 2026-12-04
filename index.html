@@ -946,7 +946,7 @@
     function openStartPageColorPicker(target) {
       activeColorTarget = target;
       startPageColorTitle.textContent = target === "text" ? "انتخاب رنگ متن" : "انتخاب رنگ پس زمینه";
-      const current = target === "text" ? getComputedStyle(startPageTextPreview).color : getComputedStyle(blankBuilderScreen).backgroundColor;
+      const current = target === "text" ? getComputedStyle(startPageTextPreview).color : getComputedStyle(startPageTextPreview).backgroundColor;
       const rgb = current.match(/\\d+/g);
       pendingStartPageColor = rgb ? "#" + rgb.slice(0,3).map(v => Number(v).toString(16).padStart(2,"0")).join("") : "#3478d4";
       selectedStartPageColor = pendingStartPageColor;
@@ -979,7 +979,7 @@
     document.getElementById("startPageColorCancel").addEventListener("click", () => { startPageColorModal.classList.remove("is-open"); startPageColorModal.setAttribute("aria-hidden","true"); });
     document.getElementById("startPageColorConfirm").addEventListener("click", () => {
       if (activeColorTarget === "text") startPageTextPreview.style.color = pendingStartPageColor;
-      else blankBuilderScreen.style.backgroundColor = pendingStartPageColor;
+      else { startPageTextPreview.style.backgroundColor = pendingStartPageColor; blankBuilderScreen.style.setProperty("--start-page-background-color", pendingStartPageColor); }
       startPageColorModal.classList.remove("is-open");
       startPageColorModal.setAttribute("aria-hidden","true");
     });
