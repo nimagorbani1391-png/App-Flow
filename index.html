@@ -1088,7 +1088,7 @@
       if (!projectName.value.trim()) return showProjectInfoError("نام پروژه را وارد نکرده‌اید.");
       if (packageError) return showProjectInfoError("خطا در نام بسته: " + packageError + " نمونه صحیح: ir.my.app.flow");
       if (!versionName.value.trim()) return showProjectInfoError("نام نسخه را وارد نکرده‌اید؛ مثلاً 1.0.");
-      if (!/^\\d+$/.test(versionCode.value) || Number(versionCode.value) < 1) return showProjectInfoError("کد نسخه باید یک عدد صحیح بزرگ‌تر از صفر باشد؛ مثلاً 1.");
+      if (!/^\d+$/.test(versionCode.value) || Number(versionCode.value) < 1) return showProjectInfoError("کد نسخه باید یک عدد صحیح بزرگ‌تر از صفر باشد؛ مثلاً 1.");
       builderProjectName.textContent = projectName.value.trim();
       projectInfoScreen.classList.remove("active");
       projectInfoScreen.setAttribute("aria-hidden", "true");
