@@ -692,6 +692,18 @@
 
 
     /* Match the two shortcut cards to the glass style of the main home cards */
+    /* Let the shortcut pair span both columns of the home dashboard */
+    .home-screen > .home-shortcuts-row {
+      grid-column:1 / -1;
+      width:100%;
+      max-width:none;
+      margin:8px 0 0;
+      padding:0;
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      box-sizing:border-box;
+    }
     .home-shortcuts-row .project-tile {
       position:relative;
       min-height:140px;
