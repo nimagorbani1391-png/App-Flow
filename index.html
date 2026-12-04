@@ -55,6 +55,9 @@
       box-shadow: 0 3px 9px rgba(25, 73, 132, 0.18);
     }
     .project-tile + .project-tile { margin-top: 12px; }
+    .project-tile { position:relative; gap:12px; padding:14px 62px 14px 18px; }
+    .project-tile-icon { position:absolute; top:50%; right:14px; width:36px; height:36px; display:grid; place-items:center; transform:translateY(-50%); border:1px solid rgba(255,255,255,.42); border-radius:12px; background:rgba(255,255,255,.17); color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(15,45,90,.12); }
+    .project-tile-icon svg { width:21px; height:21px; display:block; }
     .home-screen { width: 100%; }
     .home-screen.hidden { display: none; }
     .my-files-screen { display:none; position:fixed; inset:0; z-index:30; background:#fff; }
@@ -664,8 +667,14 @@
     <h1>App Flow</h1>
   </div>
   <div class="separator" aria-hidden="true"></div>
-  <button class="project-tile" id="newProjectButton" type="button">ساخت پروژه جدید</button>
-  <div class="project-tile">پروژه های من</div>
+  <button class="project-tile" id="newProjectButton" type="button">
+    <span class="project-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+    <span>ساخت پروژه جدید</span>
+  </button>
+  <div class="project-tile">
+    <span class="project-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4l2 2h6a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M3.5 10h17"/></svg></span>
+    <span>پروژه های من</span>
+  </div>
   <button class="project-tile" id="myFilesButton" type="button">فایل های من</button>
   <button class="project-tile" id="professionalCompressionButton" type="button">فشرده سازی حرفه ای</button>
   <a class="project-tile" href="https://rubika.ir/App_Flow" target="_blank" rel="noopener noreferrer">آموزش ساخت اپلیکیشن</a>
