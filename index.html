@@ -652,6 +652,25 @@
       .home-screen > .project-tile { min-height: 104px; padding: 10px 6px; font-size: 13px; }
     }
 
+    /* Visible corner icons for the two primary home cards */
+    .home-screen > .project-tile { position:relative; padding:62px 12px 16px; }
+    .home-screen > .project-tile .project-tile-icon {
+      position:absolute; top:13px; right:13px; left:auto;
+      width:42px; height:42px; transform:none;
+      display:grid; place-items:center;
+      border:1px solid rgba(52,120,212,.22);
+      border-radius:14px;
+      background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(218,234,255,.82));
+      color:#2868b9;
+      box-shadow:0 4px 12px rgba(37,91,157,.13),inset 0 1px 0 #fff;
+    }
+    .home-screen > .project-tile .project-tile-icon svg {
+      width:23px; height:23px; display:block; stroke:currentColor;
+    }
+    .home-screen > .project-tile > span:last-child {
+      display:block; width:100%; text-align:center;
+    }
+
   </style>
 </head>
 <body>
