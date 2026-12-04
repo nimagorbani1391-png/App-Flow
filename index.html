@@ -1042,13 +1042,13 @@
     function getPackageNameError(value) {
       if (!value.trim()) return "نام بسته را وارد نکرده‌اید.";
       if (value !== value.trim()) return "ابتدا و انتهای نام بسته نباید فاصله داشته باشد.";
-      if (/[^a-zA-Z0-9_.]/.test(value)) return "نام بسته فقط می‌تواند شامل حروف انگلیسی، عدد، نقطه و زیرخط (_) باشد.";
+      if (/[^a-zA-Z0-9.]/.test(value)) return "نام بسته فقط می‌تواند شامل حروف انگلیسی، عدد و نقطه باشد؛ زیرخط و فاصله مجاز نیستند.";
       if (value !== value.toLowerCase()) return "تمام حروف نام بسته باید انگلیسی و کوچک باشند؛ مثلاً ir.my.app.";
       const parts = value.split(".");
       if (parts.length < 2) return "نام بسته باید حداقل دو بخش داشته باشد که با نقطه جدا شوند؛ مثلاً ir.myapp.";
       if (parts.some(part => !part)) return "بین بخش‌های نام بسته نباید نقطه خالی یا پشت‌سرهم وجود داشته باشد.";
       if (parts.some(part => !/^[a-z]/.test(part))) return "هر بخش نام بسته باید با یک حرف انگلیسی شروع شود؛ بخش‌ها نمی‌توانند با عدد یا زیرخط شروع شوند.";
-      if (parts.some(part => !/^[a-z][a-z0-9_]*$/.test(part))) return "بعد از حرف اول هر بخش، فقط حروف انگلیسی، عدد یا زیرخط مجاز است.";
+      if (parts.some(part => !/^[a-z][a-z0-9]*$/.test(part))) return "بعد از حرف اول هر بخش، فقط حروف انگلیسی کوچک و عدد مجاز است.";
       return "";
     }
     function isValidPackageName(value) {
