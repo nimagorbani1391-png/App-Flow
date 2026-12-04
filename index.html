@@ -581,6 +581,8 @@
     .start-page-color-wheel { position:relative; width:min(220px, calc(100dvh - 250px)); height:auto; max-width:100%; aspect-ratio:1; margin:0 auto 14px; border-radius:50%; background:radial-gradient(circle, #fff 0%, transparent 70%),conic-gradient(#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000); touch-action:none; cursor:crosshair; }
     .start-page-color-wheel::after { content:""; position:absolute; inset:0; border:1px solid rgba(0,0,0,.12); border-radius:50%; pointer-events:none; }
     .start-page-color-marker { position:absolute; left:50%; top:50%; width:16px; height:16px; border:3px solid #fff; border-radius:50%; background:#3478d4; box-shadow:0 1px 5px #333; transform:translate(-50%,-50%); pointer-events:none; }
+    .start-page-lightness-label { display:flex; justify-content:space-between; margin:0 2px 6px; color:#40516b; font:700 12px "Vazir",Tahoma,sans-serif; }
+    .start-page-lightness { display:block; width:100%; height:22px; margin:0 0 12px; appearance:none; border-radius:20px; background:linear-gradient(to right,#000,#808080,#fff); accent-color:#3478d4; }
     .start-page-color-swatch { width:100%; height:30px; margin:0 auto 16px; border:1px solid #d6dce5; border-radius:8px; }
     .start-page-color-actions { display:flex; gap:10px; }
     .start-page-color-actions button { flex:1; height:42px; border:0; border-radius:9px; font:700 13px "Vazir",Tahoma,sans-serif; cursor:pointer; }
@@ -662,6 +664,8 @@
       <section class="start-page-color-dialog" role="dialog" aria-modal="true" aria-labelledby="startPageColorTitle">
         <h3 id="startPageColorTitle">انتخاب رنگ</h3>
         <div class="start-page-color-wheel" id="startPageColorWheel" role="slider" aria-label="چرخ انتخاب رنگ" aria-valuemin="0" aria-valuemax="360" tabindex="0"><span class="start-page-color-marker" id="startPageColorMarker"></span></div>
+        <label class="start-page-lightness-label" for="startPageColorLightness"><span>روشنایی رنگ</span><output id="startPageColorLightnessValue">50%</output></label>
+        <input class="start-page-lightness" id="startPageColorLightness" type="range" min="0" max="100" value="50" aria-label="روشنایی رنگ">
         <div class="start-page-color-swatch" id="startPageColorSwatch"></div>
         <div class="start-page-color-actions"><button type="button" class="start-page-color-cancel" id="startPageColorCancel">انصراف</button><button type="button" class="start-page-color-confirm" id="startPageColorConfirm">تأیید</button></div>
       </section>
@@ -943,6 +947,16 @@
     let activeColorTarget = "text";
     let selectedStartPageColor = "#3478d4";
     let pendingStartPageColor = selectedStartPageColor;
+    const startPageColorLightness = document.getElementById("startPageColorLightness");
+    const startPageColorLightnessValue = document.getElementById("startPageColorLightnessValue");
+    let currentWheelHue = 210;
+    let currentWheelSaturation = 70;
+    function renderPendingWheelColor() {
+      pendingStartPageColor = "hsl(" + currentWheelHue + " " + currentWheelSaturation + "% " + startPageColorLightness.value + "%)";
+      startPageColorMarker.style.background = pendingStartPageColor;
+      startPageColorSwatch.style.background = pendingStartPageColor;
+      startPageColorLightnessValue.value = startPageColorLightness.value + "%";
+    }
     function openStartPageColorPicker(target) {
       activeColorTarget = target;
       startPageColorTitle.textContent = target === "text" ? "انتخاب رنگ متن" : "انتخاب رنگ پس زمینه";
@@ -950,6 +964,10 @@
       const rgb = current.match(/\d+/g);
       pendingStartPageColor = rgb ? "#" + rgb.slice(0,3).map(v => Number(v).toString(16).padStart(2,"0")).join("") : "#3478d4";
       selectedStartPageColor = pendingStartPageColor;
+      currentWheelHue = 210;
+      currentWheelSaturation = 70;
+      startPageColorLightness.value = 50;
+      startPageColorLightnessValue.value = "50%";
       startPageColorSwatch.style.background = pendingStartPageColor;
       startPageColorModal.classList.add("is-open");
       startPageColorModal.setAttribute("aria-hidden","false");
@@ -962,16 +980,19 @@
       const distance = Math.min(Math.hypot(dx,dy),radius);
       const hue = (Math.atan2(dy,dx) * 180 / Math.PI + 90 + 360) % 360;
       const saturation = Math.min(100, distance / (radius * 0.7) * 100);
+      currentWheelHue = hue;
+      currentWheelSaturation = saturation;
       const markerScale = distance > radius ? radius / distance : 1;
       const markerX = dx * markerScale;
       const markerY = dy * markerScale;
-      pendingStartPageColor = "hsl(" + hue + " " + saturation + "% 50%)";
+      renderPendingWheelColor();
       startPageColorMarker.style.left = (50 + markerX / radius * 50) + "%";
       startPageColorMarker.style.top = (50 + markerY / radius * 50) + "%";
       startPageColorMarker.style.background = pendingStartPageColor;
       startPageColorSwatch.style.background = pendingStartPageColor;
       startPageColorWheel.setAttribute("aria-valuenow",String(Math.round(hue)));
     }
+    startPageColorLightness.addEventListener("input", renderPendingWheelColor);
     let draggingColorWheel = false;
     startPageColorWheel.addEventListener("pointerdown", event => { draggingColorWheel = true; startPageColorWheel.setPointerCapture(event.pointerId); updateWheelColor(event); });
     startPageColorWheel.addEventListener("pointermove", event => { if (draggingColorWheel) updateWheelColor(event); });
