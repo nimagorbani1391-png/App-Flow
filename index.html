@@ -977,12 +977,15 @@
       const dx = event.clientX - (rect.left + rect.width / 2);
       const dy = event.clientY - (rect.top + rect.height / 2);
       const radius = Math.min(rect.width,rect.height) / 2;
-      const distance = Math.min(Math.hypot(dx,dy),radius);
+      const markerRadius = 8;
+      const maxMarkerDistance = Math.max(0, radius - markerRadius);
+      const rawDistance = Math.hypot(dx,dy);
+      const distance = Math.min(rawDistance,maxMarkerDistance);
       const hue = (Math.atan2(dy,dx) * 180 / Math.PI + 90 + 360) % 360;
       const saturation = Math.min(100, distance / (radius * 0.7) * 100);
       currentWheelHue = hue;
       currentWheelSaturation = saturation;
-      const markerScale = distance > radius ? radius / distance : 1;
+      const markerScale = rawDistance > 0 ? distance / rawDistance : 0;
       const markerX = dx * markerScale;
       const markerY = dy * markerScale;
       renderPendingWheelColor();
@@ -1002,8 +1005,20 @@
     document.querySelector(".start-page-lower-bg-square").addEventListener("click", () => openStartPageColorPicker("background"));
     document.getElementById("startPageColorCancel").addEventListener("click", () => { startPageColorModal.classList.remove("is-open"); startPageColorModal.setAttribute("aria-hidden","true"); });
     document.getElementById("startPageColorConfirm").addEventListener("click", () => {
-      if (activeColorTarget === "text") startPageTextPreview.style.color = pendingStartPageColor;
-      else { startPageTextPreview.style.backgroundColor = pendingStartPageColor; blankBuilderScreen.style.setProperty("--start-page-background-color", pendingStartPageColor); }
+      if (activeColorTarget === "text") {
+        startPageTextPreview.style.color = pendingStartPageColor;
+        const textColorSquare = document.querySelector(".start-page-lower-square");
+        textColorSquare.style.backgroundColor = pendingStartPageColor;
+        textColorSquare.style.borderColor = pendingStartPageColor;
+        textColorSquare.style.color = "#fff";
+      } else {
+        startPageTextPreview.style.backgroundColor = pendingStartPageColor;
+        blankBuilderScreen.style.setProperty("--start-page-background-color", pendingStartPageColor);
+        const backgroundColorSquare = document.querySelector(".start-page-lower-bg-square");
+        backgroundColorSquare.style.backgroundColor = pendingStartPageColor;
+        backgroundColorSquare.style.borderColor = pendingStartPageColor;
+        backgroundColorSquare.style.color = "#fff";
+      }
       startPageColorModal.classList.remove("is-open");
       startPageColorModal.setAttribute("aria-hidden","true");
     });
