@@ -585,6 +585,11 @@
     body.dark-theme .blank-builder-tab-performance { background:#1f2937; color:#7fb0ff; }
 
     .blank-builder-tab-performance + .blank-builder-tab-performance { margin-right:8px; }
+    .blank-builder-screen.start-page-mode { background:#fff; }
+    .blank-builder-screen.start-page-mode .blank-builder-topbar,
+    .blank-builder-screen.start-page-mode .android-preview-area,
+    .blank-builder-screen.start-page-mode .builder-elements-panel { display:none !important; }
+
 </style>
 </head>
 <body>
@@ -929,6 +934,16 @@
       builderElementsToggle.setAttribute("aria-expanded", String(open));
       builderElementsList.classList.toggle("is-open", open);
       builderElementsList.setAttribute("aria-hidden", String(!open));
+    });
+    const builderStartPageTab = document.getElementById("builderStartPageTab");
+    builderStartPageTab.addEventListener("click", () => {
+      blankBuilderScreen.classList.add("start-page-mode");
+      builderElementsToggle.setAttribute("aria-expanded", "false");
+      builderElementsList.classList.remove("is-open");
+      builderElementsList.setAttribute("aria-hidden", "true");
+    });
+    [document.getElementById("builderPerformanceTab"), document.getElementById("builderCustomizationTab")].forEach(tab => {
+      tab.addEventListener("click", () => blankBuilderScreen.classList.remove("start-page-mode"));
     });
     function setMenuOpen(open) {
       document.body.classList.toggle("menu-open", open);
