@@ -10,8 +10,8 @@
   <link href="https://cdn.jsdelivr.net/npm/vazir-font@30.1.0/dist/font-face.css" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: #fff; }
-    body { display: flex; flex-direction: column; align-items: center; padding-top: 11px; }
+    html { min-height: 100%; background: linear-gradient(180deg, #ffffff 0%, #f7faff 48%, #edf4ff 100%); background-attachment: fixed; }
+    body { display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; padding-top: 11px; background: transparent; }
     .heading { position: relative; width: 100%; display: flex; justify-content: center; align-items: center; }
     h1 {
       margin: 0; padding: 0 16px 8px; color: #3478d4;
@@ -604,7 +604,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
       padding: 0 16px 28px;
-      background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+      background: transparent;
     }
     .home-screen > .heading,
     .home-screen > .separator {
