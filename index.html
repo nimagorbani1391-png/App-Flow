@@ -594,7 +594,62 @@
     .start-page-color-confirm { background:#3478d4; color:#fff; }
 
 
-</style>
+
+    /* Home dashboard: two-column glass cards */
+    .home-screen {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 0 16px 28px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+    }
+    .home-screen > .heading,
+    .home-screen > .separator {
+      grid-column: 1 / -1;
+    }
+    .home-screen > .project-tile {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 116px;
+      margin: 8px 0 0;
+      padding: 14px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(52, 120, 212, .25);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(226,239,255,.56));
+      color: #2868b9;
+      font-size: clamp(14px, 4vw, 17px);
+      font-weight: 700;
+      line-height: 1.7;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(37, 91, 157, .09), inset 0 1px 0 rgba(255,255,255,.95);
+      -webkit-backdrop-filter: blur(16px) saturate(155%);
+      backdrop-filter: blur(16px) saturate(155%);
+      transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease, background .24s ease;
+      cursor: pointer;
+    }
+    .home-screen > .project-tile + .project-tile { margin-top: 8px; }
+    .home-screen > .project-tile:active {
+      transform: translateY(2px) scale(.985);
+      box-shadow: 0 3px 10px rgba(37, 91, 157, .1), inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    .home-screen > .project-tile:focus-visible {
+      outline: 3px solid rgba(52,120,212,.3);
+      outline-offset: 3px;
+    }
+    @media (min-width: 700px) {
+      .home-screen { max-width: 760px; margin: 0 auto; column-gap: 20px; }
+      .home-screen > .project-tile { min-height: 140px; font-size: 18px; }
+    }
+    @media (max-width: 340px) {
+      .home-screen { padding-right: 12px; padding-left: 12px; gap: 10px; }
+      .home-screen > .project-tile { min-height: 104px; padding: 10px 6px; font-size: 13px; }
+    }
+
+  </style>
 </head>
 <body>
   <main class="home-screen" id="homeScreen">
