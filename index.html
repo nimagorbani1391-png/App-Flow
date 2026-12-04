@@ -574,11 +574,11 @@
     .blank-builder-screen.start-page-mode .start-page-lower-bg-square { display:flex; }
     .start-page-lower-bg-label { display:none; position:absolute; top:calc(688px + (100dvh - 688px - 64px)/2 + 21px); left:calc(40% - 126px); width:86px; color:#40516b; font:700 13px "Vazir",Tahoma,sans-serif; text-align:center; }
     .blank-builder-screen.start-page-mode .start-page-lower-bg-label { display:block; }
-    .start-page-color-modal { display:none; position:fixed; inset:0; z-index:100; align-items:center; justify-content:center; padding:20px; background:rgba(15,28,48,.48); }
+    .start-page-color-modal { display:none; position:fixed; inset:0; z-index:100; align-items:center; justify-content:center; overflow-y:auto; padding:12px; background:rgba(15,28,48,.48); }
     .start-page-color-modal.is-open { display:flex; }
-    .start-page-color-dialog { width:min(320px,100%); padding:22px 18px 18px; border-radius:18px; background:#fff; box-shadow:0 12px 40px rgba(0,0,0,.2); text-align:center; direction:rtl; }
+    .start-page-color-dialog { width:min(320px,100%); max-height:calc(100dvh - 24px); overflow-y:auto; padding:18px 16px 16px; border-radius:18px; background:#fff; box-shadow:0 12px 40px rgba(0,0,0,.2); text-align:center; direction:rtl; }
     .start-page-color-dialog h3 { margin:0 0 16px; color:#26364d; font:700 17px "Vazir",Tahoma,sans-serif; }
-    .start-page-color-wheel { position:relative; width:220px; height:220px; max-width:100%; aspect-ratio:1; margin:0 auto 14px; border-radius:50%; background:radial-gradient(circle, #fff 0%, transparent 70%),conic-gradient(#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000); touch-action:none; cursor:crosshair; }
+    .start-page-color-wheel { position:relative; width:min(220px, calc(100dvh - 250px)); height:auto; max-width:100%; aspect-ratio:1; margin:0 auto 14px; border-radius:50%; background:radial-gradient(circle, #fff 0%, transparent 70%),conic-gradient(#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000); touch-action:none; cursor:crosshair; }
     .start-page-color-wheel::after { content:""; position:absolute; inset:0; border:1px solid rgba(0,0,0,.12); border-radius:50%; pointer-events:none; }
     .start-page-color-marker { position:absolute; left:50%; top:50%; width:16px; height:16px; border:3px solid #fff; border-radius:50%; background:#3478d4; box-shadow:0 1px 5px #333; transform:translate(-50%,-50%); pointer-events:none; }
     .start-page-color-swatch { width:100%; height:30px; margin:0 auto 16px; border:1px solid #d6dce5; border-radius:8px; }
@@ -947,7 +947,7 @@
       activeColorTarget = target;
       startPageColorTitle.textContent = target === "text" ? "انتخاب رنگ متن" : "انتخاب رنگ پس زمینه";
       const current = target === "text" ? getComputedStyle(startPageTextPreview).color : getComputedStyle(startPageTextPreview).backgroundColor;
-      const rgb = current.match(/\\d+/g);
+      const rgb = current.match(/\d+/g);
       pendingStartPageColor = rgb ? "#" + rgb.slice(0,3).map(v => Number(v).toString(16).padStart(2,"0")).join("") : "#3478d4";
       selectedStartPageColor = pendingStartPageColor;
       startPageColorSwatch.style.background = pendingStartPageColor;
@@ -960,11 +960,14 @@
       const dy = event.clientY - (rect.top + rect.height / 2);
       const radius = Math.min(rect.width,rect.height) / 2;
       const distance = Math.min(Math.hypot(dx,dy),radius);
-      const hue = (Math.atan2(dy,dx) * 180 / Math.PI + 360) % 360;
-      const saturation = distance / radius * 100;
+      const hue = (Math.atan2(dy,dx) * 180 / Math.PI + 90 + 360) % 360;
+      const saturation = Math.min(100, distance / (radius * 0.7) * 100);
+      const markerScale = distance > radius ? radius / distance : 1;
+      const markerX = dx * markerScale;
+      const markerY = dy * markerScale;
       pendingStartPageColor = "hsl(" + hue + " " + saturation + "% 50%)";
-      startPageColorMarker.style.left = (50 + dx / radius * 50) + "%";
-      startPageColorMarker.style.top = (50 + dy / radius * 50) + "%";
+      startPageColorMarker.style.left = (50 + markerX / radius * 50) + "%";
+      startPageColorMarker.style.top = (50 + markerY / radius * 50) + "%";
       startPageColorMarker.style.background = pendingStartPageColor;
       startPageColorSwatch.style.background = pendingStartPageColor;
       startPageColorWheel.setAttribute("aria-valuenow",String(Math.round(hue)));
