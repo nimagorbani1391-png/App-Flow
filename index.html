@@ -660,29 +660,28 @@
       .home-screen > .project-tile { min-height: 104px; padding: 10px 6px; font-size: 13px; }
     }
 
-    /* Visible corner icons for the two primary home cards */
+    /* Lightweight glass surfaces for the primary home cards */
     .home-screen > .project-tile {
       position:relative;
       padding:62px 12px 16px;
-      background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(210,229,255,.34));
-      border:1px solid rgba(255,255,255,.92);
-      outline:1px solid rgba(52,120,212,.13);
-      box-shadow:0 14px 32px rgba(37,91,157,.12),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(52,120,212,.07);
-      -webkit-backdrop-filter:blur(22px) saturate(185%);
-      backdrop-filter:blur(22px) saturate(185%);
+      background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(229,240,255,.58));
+      border:1px solid rgba(145,181,226,.34);
+      outline:0;
+      box-shadow:0 9px 24px rgba(37,91,157,.09),inset 0 1px 0 rgba(255,255,255,.98);
+      -webkit-backdrop-filter:blur(10px) saturate(140%);
+      backdrop-filter:blur(10px) saturate(140%);
     }
     .home-screen > .project-tile .project-tile-icon {
       position:absolute; top:13px; right:13px; left:auto;
       width:42px; height:42px; transform:none;
       display:grid; place-items:center;
-      border:1px solid rgba(52,120,212,.22);
+      border:1px solid rgba(111,158,218,.28);
       border-radius:14px;
-      background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(207,228,255,.48));
-      -webkit-backdrop-filter:blur(14px) saturate(180%);
-      backdrop-filter:blur(14px) saturate(180%);
+      background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(224,238,255,.72));
       color:#2868b9;
-      box-shadow:0 4px 12px rgba(37,91,157,.13),inset 0 1px 0 #fff;
+      box-shadow:0 3px 9px rgba(37,91,157,.09),inset 0 1px 0 #fff;
     }
+    .home-screen > .project-tile .project-tile-corner { display:none; }
     .home-screen > .project-tile .project-tile-icon svg {
       width:23px; height:23px; display:block; stroke:currentColor;
     }
@@ -691,8 +690,7 @@
     }
 
 
-    /* Match the two shortcut cards to the glass style of the main home cards */
-    /* Let the shortcut pair span both columns of the home dashboard */
+    /* Keep the shortcut cards visually consistent with the glass dashboard */
     .home-screen > .home-shortcuts-row {
       grid-column:1 / -1;
       width:100%;
@@ -708,18 +706,18 @@
       position:relative;
       min-height:140px;
       padding:62px 12px 16px;
-      border:1px solid rgba(255,255,255,.92);
+      border:1px solid rgba(145,181,226,.34);
       border-radius:20px;
-      outline:1px solid rgba(52,120,212,.13);
-      background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(210,229,255,.34));
+      outline:0;
+      background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(229,240,255,.58));
       color:#2868b9;
       font-size:clamp(14px,4vw,17px);
       font-weight:700;
       line-height:1.7;
       text-align:center;
-      box-shadow:0 14px 32px rgba(37,91,157,.12),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(52,120,212,.07);
-      -webkit-backdrop-filter:blur(22px) saturate(185%);
-      backdrop-filter:blur(22px) saturate(185%);
+      box-shadow:0 9px 24px rgba(37,91,157,.09),inset 0 1px 0 rgba(255,255,255,.98);
+      -webkit-backdrop-filter:blur(10px) saturate(140%);
+      backdrop-filter:blur(10px) saturate(140%);
       transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease,background .24s ease;
     }
     .home-shortcuts-row .project-tile:active {
