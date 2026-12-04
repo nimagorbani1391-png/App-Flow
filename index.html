@@ -548,6 +548,30 @@
       }
     }
 
+
+    /* Scrollable element library: preserve the existing compact visual style */
+    .builder-elements-panel {
+      top:76px;
+      bottom:62px;
+      height:auto;
+      max-height:none;
+      overflow:hidden;
+    }
+    .builder-elements-list.is-open {
+      max-height:100%;
+      overflow-y:auto;
+      overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:thin;
+      scrollbar-color:#b7ccec transparent;
+    }
+    .builder-element-item {
+      line-height:1.45;
+      text-align:right;
+    }
+    @media (max-width:380px) {
+      .builder-elements-panel { top:76px; bottom:62px; }
+    }
   </style>
 </head>
 <body>
@@ -639,6 +663,15 @@
       <div class="builder-element-item"><span>آیکون</span><span class="builder-element-icon" style="background:#fff8ee;color:#f5a000"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="m32 5 8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L32 46.8 15.6 55.4l3.1-18.2L5.5 24.3l18.3-2.7L32 5Z"/></svg></span></div>
       <div class="builder-element-item"><span>کادر</span><span class="builder-element-icon" style="color:#873cff"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 9" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="5"/></svg></span></div>
       <div class="builder-element-item"><span>ورودی متن</span><span class="builder-element-icon" style="background:#08b86b;color:#fff"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="5" y="10" width="54" height="44" rx="7" fill="currentColor"/><g fill="#fff"><rect x="12" y="18" width="8" height="7" rx="1"/><rect x="24" y="18" width="8" height="7" rx="1"/><rect x="36" y="18" width="8" height="7" rx="1"/><rect x="48" y="18" width="5" height="7" rx="1"/><rect x="12" y="29" width="8" height="7" rx="1"/><rect x="24" y="29" width="8" height="7" rx="1"/><rect x="36" y="29" width="8" height="7" rx="1"/><rect x="48" y="29" width="5" height="7" rx="1"/><rect x="19" y="41" width="27" height="5" rx="2"/></g></svg></span></div>
+        <div class="builder-element-item"><span>خط و جداکننده</span><span class="builder-element-icon" style="background:#edf4ff;color:#3478d4"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M9 32h46"/></svg></span></div>
+        <div class="builder-element-item"><span>نوار پیشرفت</span><span class="builder-element-icon" style="background:#eafaf2;color:#08a866"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="6" y="19" width="52" height="26" rx="13" fill="currentColor" opacity=".2"/><rect x="6" y="19" width="34" height="26" rx="13" fill="currentColor"/></svg></span></div>
+        <div class="builder-element-item"><span>فاصله‌گذار</span><span class="builder-element-icon" style="background:#f3efff;color:#873cff"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 10v44M23 19l9-9 9 9M23 45l9 9 9-9"/></svg></span></div>
+        <div class="builder-element-item"><span>تب‌ها</span><span class="builder-element-icon" style="background:#edf4ff;color:#3478d4"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="13" width="54" height="39" rx="6"/><path d="M5 26h54M23 13v13M41 13v13"/></svg></span></div>
+        <div class="builder-element-item"><span>منوی کشویی</span><span class="builder-element-icon" style="background:#fff8ee;color:#e69a16"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="12" width="50" height="40" rx="7"/><path d="m23 28 9 9 9-9"/></svg></span></div>
+        <div class="builder-element-item"><span>چک‌باکس</span><span class="builder-element-icon" style="background:#eafaf2;color:#08a866"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="46" height="46" rx="9"/><path d="m19 32 9 9 18-20"/></svg></span></div>
+        <div class="builder-element-item"><span>دکمه انتخابی</span><span class="builder-element-icon" style="background:#f3efff;color:#873cff"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="11" fill="currentColor" stroke="none"/></svg></span></div>
+        <div class="builder-element-item"><span>سوئیچ</span><span class="builder-element-icon" style="background:#edf4ff;color:#3478d4"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="5" y="17" width="54" height="30" rx="15" fill="currentColor"/><circle cx="43" cy="32" r="11" fill="#fff"/></svg></span></div>
+        <div class="builder-element-item"><span>نوار جست‌وجو</span><span class="builder-element-icon" style="background:#fff1f1;color:#e05252"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><circle cx="27" cy="27" r="16"/><path d="m39 39 15 15"/></svg></span></div>
       </div>
     </aside><div class="blank-builder-bottom-bar" aria-hidden="true"></div></main>
 
