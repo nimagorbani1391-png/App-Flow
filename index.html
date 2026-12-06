@@ -133,6 +133,14 @@
     .my-files-type-option { width:100%; min-height:40px; display:flex; align-items:center; gap:11px; padding:7px 10px; border:0; border-radius:8px; background:transparent; color:#26364a; font:600 14px "Vazir",Tahoma,sans-serif; text-align:right; cursor:pointer; }
     .my-files-type-option:hover { background:#f1f6fd; }
     .my-files-type-option svg { width:19px; height:19px; flex:0 0 19px; color:#3478d4; }
+    .my-files-add-overlay { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(15,28,48,.42); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .2s ease,visibility .2s ease; }
+    .my-files-add-overlay.is-open { opacity:1; visibility:visible; pointer-events:auto; }
+    .my-files-add-panel { position:relative; width:min(100%,420px); min-height:190px; padding:20px; border:1px solid #e5ebf3; border-radius:16px; background:#fff; box-shadow:0 18px 55px rgba(13,38,72,.2); transform:translateY(12px) scale(.98); transition:transform .2s ease; }
+    .my-files-add-overlay.is-open .my-files-add-panel { transform:translateY(0) scale(1); }
+    .my-files-add-panel h2 { margin:2px 38px 0 0; color:#26364a; font:800 18px "Vazir",Tahoma,sans-serif; text-align:right; }
+    .my-files-add-close { position:absolute; top:14px; left:14px; width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:9px; background:#f1f5fa; color:#52647a; cursor:pointer; }
+    .my-files-add-close svg { width:19px; height:19px; }
+    @media (prefers-reduced-motion:reduce) { .my-files-add-overlay,.my-files-add-panel { transition:none; } }
 
     .workspace-screen { position: relative; display: none; width: 100%; margin-top: -11px; min-height: 100dvh; align-items: center; justify-content: center; padding: 78px 12px 24px; background: #fff; }
     .workspace-screen.active { display: flex; }
@@ -875,7 +883,7 @@
   <button class="my-files-type-option" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span>فایل</span></button>
   <button class="my-files-type-option" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>پی دی اف</span></button>
   <button class="my-files-type-option" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4m0 0h16M4 4l8 8m-8 0 8-8M12 20h8"/></svg><span>فونت</span></button>
-</div></main>
+</div><div class="my-files-add-overlay" id="myFilesAddOverlay" aria-hidden="true"><section class="my-files-add-panel" role="dialog" aria-modal="true" aria-labelledby="myFilesAddTitle"><button class="my-files-add-close" id="myFilesAddClose" type="button" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button><h2 id="myFilesAddTitle">افزودن فایل</h2></section></div></main>
 <main class="about-screen" id="aboutScreen" aria-label="درباره AppFlow" aria-hidden="true">
   <div class="about-heading">
     <h2>درباره AppFlow</h2>
@@ -1031,6 +1039,14 @@
     const aboutBackButton = document.getElementById("aboutBackButton");
     const myFilesContentTypeButton = document.getElementById("myFilesContentTypeButton");
     const myFilesTypePanel = document.getElementById("myFilesTypePanel");
+    const myFilesAddButton = document.getElementById("myFilesAddButton");
+    const myFilesAddOverlay = document.getElementById("myFilesAddOverlay");
+    const myFilesAddClose = document.getElementById("myFilesAddClose");
+    function closeMyFilesAddPanel() { myFilesAddOverlay.classList.remove("is-open"); myFilesAddOverlay.setAttribute("aria-hidden","true"); myFilesAddButton.focus(); }
+    myFilesAddButton.addEventListener("click", () => { myFilesAddOverlay.classList.add("is-open"); myFilesAddOverlay.setAttribute("aria-hidden","false"); myFilesAddClose.focus(); });
+    myFilesAddClose.addEventListener("click", closeMyFilesAddPanel);
+    myFilesAddOverlay.addEventListener("click", event => { if (event.target === myFilesAddOverlay) closeMyFilesAddPanel(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && myFilesAddOverlay.classList.contains("is-open")) closeMyFilesAddPanel(); });
     myFilesContentTypeButton.addEventListener("click", () => {
       const open = myFilesContentTypeButton.getAttribute("aria-expanded") !== "true";
       myFilesContentTypeButton.setAttribute("aria-expanded", String(open));
