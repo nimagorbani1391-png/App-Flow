@@ -841,6 +841,17 @@
     }
     .home-shortcuts-row .project-tile-corner svg { width:17px;height:17px; }
     .home-shortcuts-row .project-tile:focus-visible { outline:3px solid rgba(52,120,212,.3);outline-offset:3px; }
+    .builder-text-overlay { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(15,28,48,.42); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .2s ease,visibility .2s ease; }
+    .builder-text-overlay.is-open { opacity:1; visibility:visible; pointer-events:auto; }
+    .builder-text-panel { width:min(100%,380px); padding:22px 18px 18px; border:1px solid #e5ebf3; border-radius:15px; background:#fff; box-shadow:0 18px 55px rgba(13,38,72,.2); transform:translateY(10px) scale(.98); transition:transform .2s ease; }
+    .builder-text-overlay.is-open .builder-text-panel { transform:translateY(0) scale(1); }
+    .builder-text-panel h2 { margin:0 0 18px; color:#26364a; font:800 17px/1.8 "Vazir",Tahoma,sans-serif; text-align:center; }
+    .builder-text-input { display:block; width:100%; min-height:120px; padding:12px; resize:vertical; border:1.5px solid #cbd7e6; border-radius:10px; outline:none; background:#fff; color:#111; font:500 14px/1.9 "Vazir",Tahoma,sans-serif; text-align:right; }
+    .builder-text-input:focus { border-color:#3478d4; box-shadow:0 0 0 3px rgba(52,120,212,.12); }
+    .builder-text-actions { display:flex; gap:10px; margin-top:18px; }
+    .builder-text-actions button { flex:1; height:44px; border:0; border-radius:9px; font:700 14px "Vazir",Tahoma,sans-serif; cursor:pointer; }
+    .builder-text-cancel { background:#eef2f7; color:#52647a; }
+    .builder-text-continue { background:#3478d4; color:#fff; }
   </style>
 </head>
 <body>
@@ -1058,6 +1069,16 @@
     </button>
   </aside>
 
+  <div class="builder-text-overlay" id="builderTextOverlay" aria-hidden="true">
+    <section class="builder-text-panel" role="dialog" aria-modal="true" aria-labelledby="builderTextTitle">
+      <h2 id="builderTextTitle">متن مورد نظر را وارد کنید</h2>
+      <textarea id="builderTextInput" class="builder-text-input" placeholder="متن خود را اینجا بنویسید..." rows="5"></textarea>
+      <div class="builder-text-actions">
+        <button type="button" class="builder-text-cancel" id="builderTextCancel">انصراف</button>
+        <button type="button" class="builder-text-continue" id="builderTextContinue">ادامه</button>
+      </div>
+    </section>
+  </div>
   <script>
     const menuButton = document.getElementById("menuButton");
     const menuBackdrop = document.getElementById("menuBackdrop");
@@ -1601,16 +1622,39 @@
       phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => element.classList.remove("phone-element-selected"));
       if (insidePhone) selectedElement.classList.add("phone-element-selected");
     });
+    const builderTextOverlay = document.getElementById("builderTextOverlay");
+    const builderTextInput = document.getElementById("builderTextInput");
+    const builderTextCancel = document.getElementById("builderTextCancel");
+    const builderTextContinue = document.getElementById("builderTextContinue");
+    const closeBuilderTextDialog = () => {
+      builderTextOverlay.classList.remove("is-open");
+      builderTextOverlay.setAttribute("aria-hidden", "true");
+    };
     textElementItem.addEventListener("click", () => {
-      let sampleText = phoneScreen.querySelector(".phone-sample-text");
-      if (!sampleText) {
-        sampleText = document.createElement("div");
-        sampleText.className = "phone-sample-text";
-        sampleText.textContent = "نمونه";
-        phoneScreen.appendChild(sampleText);
+      builderTextInput.value = "";
+      builderTextOverlay.classList.add("is-open");
+      builderTextOverlay.setAttribute("aria-hidden", "false");
+      window.setTimeout(() => builderTextInput.focus(), 50);
+    });
+    builderTextCancel.addEventListener("click", closeBuilderTextDialog);
+    builderTextOverlay.addEventListener("click", event => {
+      if (event.target === builderTextOverlay) closeBuilderTextDialog();
+    });
+    builderTextContinue.addEventListener("click", () => {
+      const enteredText = builderTextInput.value.trim();
+      if (!enteredText) {
+        builderTextInput.focus();
+        return;
       }
+      const textElement = document.createElement("div");
+      textElement.className = "phone-sample-text phone-added-item";
+      textElement.textContent = enteredText;
+      const existingTextElements = phoneScreen.querySelectorAll(".phone-sample-text").length;
+      textElement.style.top = (50 + existingTextElements * 42) + "px";
+      phoneScreen.appendChild(textElement);
       phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => element.classList.remove("phone-element-selected"));
-      sampleText.classList.add("phone-element-selected");
+      textElement.classList.add("phone-element-selected");
+      closeBuilderTextDialog();
     });
     builderElementsToggle.addEventListener("click", () => {
       const open = builderElementsToggle.getAttribute("aria-expanded") !== "true";
