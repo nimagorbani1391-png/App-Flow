@@ -494,7 +494,8 @@
       background:linear-gradient(145deg,#34383f,#08090b 35%,#25282d);
       box-shadow:0 15px 34px rgba(20,35,60,.18), inset 0 0 0 1px #ffffff38;
     }
-    .phone-sample-text { position:absolute; top:50px; left:50%; right:auto; width:max-content; max-width:calc(100% - 24px); padding:2px 12px; transform:translateX(-50%); z-index:2; color:#000; font:700 18px "Vazir",Tahoma,sans-serif; text-align:center; pointer-events:auto; cursor:grab; touch-action:none; user-select:none; }\n    .phone-sample-text.is-dragging { cursor:grabbing; }
+    .phone-sample-text { position:absolute; top:50px; left:50%; right:auto; width:max-content; max-width:calc(100% - 24px); padding:2px 12px; transform:translateX(-50%); z-index:2; color:#000; font:700 18px "Vazir",Tahoma,sans-serif; text-align:center; pointer-events:auto; cursor:grab; touch-action:none; user-select:none; }
+    .phone-sample-text.is-dragging { cursor:grabbing; }
     .phone-element-selected { outline:2px dashed #3478d4; outline-offset:2px; }
     .android-phone-screen {
       position:relative;
@@ -852,6 +853,13 @@
     .builder-text-actions button { flex:1; height:44px; border:0; border-radius:9px; font:700 14px "Vazir",Tahoma,sans-serif; cursor:pointer; }
     .builder-text-cancel { background:#eef2f7; color:#52647a; }
     .builder-text-continue { background:#3478d4; color:#fff; }
+
+    .blank-builder-preview { left:6px; }
+    .blank-builder-save { left:126px; }
+    .blank-builder-delete { position:absolute; top:12px; left:222px; width:40px; height:40px; display:grid; place-items:center; padding:0; border:0; border-radius:7px; background:#fff; color:#e53935; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+    .blank-builder-delete svg { width:21px; height:21px; stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .blank-builder-delete:disabled { opacity:.45; cursor:default; }
+    .builder-elements-list.is-open { max-height:100%; opacity:1; visibility:visible; overflow-y:auto; transform:none; }
   </style>
 </head>
 <body>
@@ -978,7 +986,7 @@
         <div class="start-page-color-swatch" id="startPageColorSwatch"></div>
         <div class="start-page-color-actions"><button type="button" class="start-page-color-cancel" id="startPageColorCancel">انصراف</button><button type="button" class="start-page-color-confirm" id="startPageColorConfirm">تأیید</button></div>
       </section>
-    </div><div class="blank-builder-topbar"><button class="blank-builder-more" id="builderElementsToggle" type="button" aria-label="افزودن عناصر" aria-expanded="false" aria-controls="builderElementsList">افزودن عناصر</button><button class="blank-builder-preview" type="button" aria-label="پیش نمایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>پیش نمایش</span></button><button class="blank-builder-save" type="button" aria-label="ذخیره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg><span>ذخیره</span></button><span class="blank-builder-project-name" id="builderProjectName" aria-live="polite"></span></div><section class="android-preview-area" aria-label="پیش‌نمایش قالب موبایل اندروید">
+    </div><div class="blank-builder-topbar"><button class="blank-builder-preview" type="button" aria-label="پیش نمایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>پیش نمایش</span></button><button class="blank-builder-save" type="button" aria-label="ذخیره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg><span>ذخیره</span></button><button class="blank-builder-delete" id="builderDeleteElement" type="button" aria-label="حذف عنصر انتخاب‌شده" title="حذف عنصر انتخاب‌شده" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button><span class="blank-builder-project-name" id="builderProjectName" aria-live="polite"></span></div><section class="android-preview-area" aria-label="پیش‌نمایش قالب موبایل اندروید">
       <div class="android-phone">
         <div class="android-phone-screen">
           <div class="android-status-bar"><span>9:41</span><span class="android-status-icons"><span>▮▮</span><span>◉</span><span>▰</span></span></div>
@@ -987,7 +995,7 @@
         </div>
       </div>
     </section><aside class="builder-elements-panel" aria-label="افزودن عناصر">
-      <div class="builder-elements-list" id="builderElementsList" aria-hidden="true">
+      <div class="builder-elements-list is-open" id="builderElementsList" aria-hidden="false">
       <div class="builder-element-item"><span>متن</span><span class="builder-element-icon" style="background:#edf4ff;color:#075cf0"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 12h40v10H37v32H27V22H12V12Z" fill="currentColor"/></svg></span></div>
       <div class="builder-element-item"><span>دکمه</span><span class="builder-element-icon" style="color:#075cf0"><svg viewBox="0 0 76 76" fill="none" aria-hidden="true"><rect x="7" y="12" width="56" height="43" rx="10" fill="currentColor"/><path d="m43 38 25 25-8 2-4 8-13-35Z" fill="#075cf0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span></div>
       <div class="builder-element-item"><span>تصویر</span><span class="builder-element-icon" style="background:#08b86b;color:#fff"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="5" y="8" width="54" height="48" rx="7" fill="currentColor"/><circle cx="45" cy="20" r="5" fill="#fff"/><path d="m10 49 15-19 10 12 7-9 12 16H10Z" fill="#fff"/></svg></span></div>
@@ -1611,18 +1619,22 @@
         showHomeScreen();
       }
     });
-    const builderElementsToggle = document.getElementById("builderElementsToggle");
     const builderElementsList = document.getElementById("builderElementsList");
+    const builderDeleteElement = document.getElementById("builderDeleteElement");
     const textElementItem = builderElementsList.querySelector(".builder-element-item");
     const phoneScreen = document.querySelector(".android-phone-screen");
     const selectablePhoneElement = ".phone-added-item, .phone-sample-text, [data-builder-element]";
     let activePhoneDrag = null;
+    let selectedPhoneElement = null;
+    const updateDeleteButton = () => { builderDeleteElement.disabled = !selectedPhoneElement; };
     document.addEventListener("pointerdown", event => {
       const selectedElement = event.target.closest(selectablePhoneElement);
       const insidePhone = selectedElement && phoneScreen.contains(selectedElement);
       phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => element.classList.remove("phone-element-selected"));
-      if (!insidePhone) return;
+      if (!insidePhone) { selectedPhoneElement = null; updateDeleteButton(); return; }
+      selectedPhoneElement = selectedElement;
       selectedElement.classList.add("phone-element-selected");
+      updateDeleteButton();
       if (event.button !== undefined && event.button !== 0) return;
       const screenRect = phoneScreen.getBoundingClientRect();
       const elementRect = selectedElement.getBoundingClientRect();
@@ -1692,13 +1704,15 @@
       phoneScreen.appendChild(textElement);
       phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => element.classList.remove("phone-element-selected"));
       textElement.classList.add("phone-element-selected");
+      selectedPhoneElement = textElement;
+      updateDeleteButton();
       closeBuilderTextDialog();
     });
-    builderElementsToggle.addEventListener("click", () => {
-      const open = builderElementsToggle.getAttribute("aria-expanded") !== "true";
-      builderElementsToggle.setAttribute("aria-expanded", String(open));
-      builderElementsList.classList.toggle("is-open", open);
-      builderElementsList.setAttribute("aria-hidden", String(!open));
+    builderDeleteElement.addEventListener("click", () => {
+      if (!selectedPhoneElement || !phoneScreen.contains(selectedPhoneElement)) return;
+      selectedPhoneElement.remove();
+      selectedPhoneElement = null;
+      updateDeleteButton();
     });
     const startPageImageCard = document.getElementById("startPageImageCard");
     const startPageImageInput = document.getElementById("startPageImageInput");
@@ -1829,9 +1843,8 @@
     builderStartPageBackButton.addEventListener("click", () => blankBuilderScreen.classList.remove("start-page-mode"));
     builderStartPageTab.addEventListener("click", () => {
       blankBuilderScreen.classList.add("start-page-mode");
-      builderElementsToggle.setAttribute("aria-expanded", "false");
-      builderElementsList.classList.remove("is-open");
-      builderElementsList.setAttribute("aria-hidden", "true");
+      builderElementsList.classList.add("is-open");
+      builderElementsList.setAttribute("aria-hidden", "false");
     });
     [document.getElementById("builderPerformanceTab"), document.getElementById("builderCustomizationTab")].forEach(tab => {
       tab.addEventListener("click", () => blankBuilderScreen.classList.remove("start-page-mode"));
