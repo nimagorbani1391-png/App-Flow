@@ -153,6 +153,18 @@
     .my-files-upload-button svg { width:20px; height:20px; flex:0 0 20px; }
     .my-files-list { position:absolute; top:82px; right:16px; left:16px; display:grid; gap:10px; }
     .my-files-file-card { display:flex; flex-direction:column; gap:5px; padding:13px 15px; border:1px solid #e5ebf3; border-radius:11px; background:#fff; color:#26364a; }
+    .my-files-file-card { position:relative; padding-left:58px; }
+    .my-files-delete-button { position:absolute; left:14px; top:50%; width:34px; height:34px; display:grid; place-items:center; transform:translateY(-50%); border:0; border-radius:9px; background:#fff1f1; color:#e53935; cursor:pointer; }
+    .my-files-delete-button svg { width:19px; height:19px; stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .my-files-delete-overlay { position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(15,28,48,.42); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .2s ease,visibility .2s ease; }
+    .my-files-delete-overlay.is-open { opacity:1; visibility:visible; pointer-events:auto; }
+    .my-files-delete-panel { width:min(100%,340px); padding:22px 18px 18px; border:1px solid #e5ebf3; border-radius:15px; background:#fff; box-shadow:0 18px 55px rgba(13,38,72,.2); transform:translateY(10px) scale(.98); transition:transform .2s ease; }
+    .my-files-delete-overlay.is-open .my-files-delete-panel { transform:translateY(0) scale(1); }
+    .my-files-delete-panel h2 { margin:0; color:#26364a; font:700 16px/1.9 "Vazir",Tahoma,sans-serif; text-align:center; }
+    .my-files-delete-actions { display:flex; gap:10px; margin-top:22px; }
+    .my-files-delete-actions button { flex:1; height:42px; border:0; border-radius:9px; font:700 14px "Vazir",Tahoma,sans-serif; cursor:pointer; }
+    .my-files-delete-cancel { background:#eef2f7; color:#52647a; }
+    .my-files-delete-confirm { background:#e53935; color:#fff; }
     .my-files-file-card strong { overflow-wrap:anywhere; font:700 14px "Vazir",Tahoma,sans-serif; }
     .my-files-file-card span { color:#718198; font:500 12px "Vazir",Tahoma,sans-serif; }
     .my-files-empty { margin:18px 0; color:#8a98aa; font:500 13px "Vazir",Tahoma,sans-serif; text-align:center; }
@@ -900,7 +912,7 @@
   <button class="my-files-type-option" data-file-type="other" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span>فایل</span></button>
   <button class="my-files-type-option" data-file-type="pdf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>پی دی اف</span></button>
   <button class="my-files-type-option" data-file-type="font" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4m0 0h16M4 4l8 8m-8 0 8-8M12 20h8"/></svg><span>فونت</span></button>
-</div><section class="my-files-list" id="myFilesList" aria-live="polite"><p class="my-files-empty">هنوز فایلی آپلود نشده است.</p></section><div class="my-files-add-overlay" id="myFilesAddOverlay" aria-hidden="true"><section class="my-files-add-panel" role="dialog" aria-modal="true" aria-labelledby="myFilesAddTitle"><button class="my-files-add-close" id="myFilesAddClose" type="button" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button><h2 id="myFilesAddTitle">افزودن فایل</h2><label class="my-files-display-name-label" for="myFilesDisplayName">اسم نمایشی فایل</label><input class="my-files-display-name-input" id="myFilesDisplayName" type="text" placeholder="اسم موردنظر را وارد کن" autocomplete="off"><label class="my-files-file-type-label" for="myFilesFileType">نوع فایل</label><select class="my-files-file-type-select" id="myFilesFileType" required><option value="" selected disabled>نوع فایل را انتخاب کن</option><option value="font">فونت</option><option value="image">عکس</option><option value="video">ویدیو</option><option value="pdf">پی دی اف</option><option value="music">موسیقی</option><option value="other">غیره</option></select><input class="my-files-upload-input" id="myFilesUploadInput" type="file"><label class="my-files-upload-button" for="myFilesUploadInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg><span>آپلود فایل</span></label></section></div></main>
+</div><section class="my-files-list" id="myFilesList" aria-live="polite"><p class="my-files-empty">هنوز فایلی آپلود نشده است.</p></section><div class="my-files-delete-overlay" id="myFilesDeleteOverlay" aria-hidden="true"><section class="my-files-delete-panel" role="dialog" aria-modal="true" aria-labelledby="myFilesDeleteTitle"><h2 id="myFilesDeleteTitle">ایا میخواهید این فایل را حذف کنید؟</h2><div class="my-files-delete-actions"><button class="my-files-delete-cancel" id="myFilesDeleteCancel" type="button">انصراف</button><button class="my-files-delete-confirm" id="myFilesDeleteConfirm" type="button">حذف</button></div></section></div><div class="my-files-add-overlay" id="myFilesAddOverlay" aria-hidden="true"><section class="my-files-add-panel" role="dialog" aria-modal="true" aria-labelledby="myFilesAddTitle"><button class="my-files-add-close" id="myFilesAddClose" type="button" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button><h2 id="myFilesAddTitle">افزودن فایل</h2><label class="my-files-display-name-label" for="myFilesDisplayName">اسم نمایشی فایل</label><input class="my-files-display-name-input" id="myFilesDisplayName" type="text" placeholder="اسم موردنظر را وارد کن" autocomplete="off"><label class="my-files-file-type-label" for="myFilesFileType">نوع فایل</label><select class="my-files-file-type-select" id="myFilesFileType" required><option value="" selected disabled>نوع فایل را انتخاب کن</option><option value="font">فونت</option><option value="image">عکس</option><option value="video">ویدیو</option><option value="pdf">پی دی اف</option><option value="music">موسیقی</option><option value="other">غیره</option></select><input class="my-files-upload-input" id="myFilesUploadInput" type="file"><label class="my-files-upload-button" for="myFilesUploadInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg><span>آپلود فایل</span></label></section></div></main>
 <main class="about-screen" id="aboutScreen" aria-label="درباره AppFlow" aria-hidden="true">
   <div class="about-heading">
     <h2>درباره AppFlow</h2>
@@ -1108,7 +1120,13 @@
           title.textContent = record.displayName;
           const details = document.createElement("span");
           details.textContent = myFilesTypeNames[record.type] + " · " + (record.size / 1024).toFixed(1) + " کیلوبایت";
-          card.append(title, details);
+          const deleteButton = document.createElement("button");
+          deleteButton.className = "my-files-delete-button";
+          deleteButton.type = "button";
+          deleteButton.setAttribute("aria-label", "حذف " + record.displayName);
+          deleteButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>';
+          deleteButton.addEventListener("click", () => openMyFilesDeletePanel(record.id));
+          card.append(title, details, deleteButton);
           myFilesList.appendChild(card);
         });
       } catch (error) {
@@ -1161,6 +1179,46 @@
         myFilesContentTypeButton.setAttribute("aria-expanded", "false");
         renderMyFiles();
       });
+    });
+    const myFilesDeleteOverlay = document.getElementById("myFilesDeleteOverlay");
+    const myFilesDeleteCancel = document.getElementById("myFilesDeleteCancel");
+    const myFilesDeleteConfirm = document.getElementById("myFilesDeleteConfirm");
+    let myFilesPendingDeleteId = null;
+    function openMyFilesDeletePanel(fileId) {
+      myFilesPendingDeleteId = fileId;
+      myFilesDeleteOverlay.classList.add("is-open");
+      myFilesDeleteOverlay.setAttribute("aria-hidden", "false");
+      myFilesDeleteCancel.focus();
+    }
+    function closeMyFilesDeletePanel() {
+      myFilesDeleteOverlay.classList.remove("is-open");
+      myFilesDeleteOverlay.setAttribute("aria-hidden", "true");
+      myFilesPendingDeleteId = null;
+    }
+    myFilesDeleteCancel.addEventListener("click", closeMyFilesDeletePanel);
+    myFilesDeleteOverlay.addEventListener("click", event => {
+      if (event.target === myFilesDeleteOverlay) closeMyFilesDeletePanel();
+    });
+    myFilesDeleteConfirm.addEventListener("click", async () => {
+      if (myFilesPendingDeleteId === null) return;
+      const fileId = myFilesPendingDeleteId;
+      try {
+        const database = await openMyFilesDatabase();
+        await new Promise((resolve, reject) => {
+          const transaction = database.transaction("files", "readwrite");
+          transaction.objectStore("files").delete(fileId);
+          transaction.oncomplete = resolve;
+          transaction.onerror = () => reject(transaction.error);
+          transaction.onabort = () => reject(transaction.error || new Error("حذف فایل انجام نشد."));
+        });
+        closeMyFilesDeletePanel();
+        await renderMyFiles();
+      } catch (error) {
+        alert("حذف فایل انجام نشد. دوباره تلاش کنید.");
+      }
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && myFilesDeleteOverlay.classList.contains("is-open")) closeMyFilesDeletePanel();
     });
     renderMyFiles();
     function closeMyFilesAddPanel() { myFilesAddOverlay.classList.remove("is-open"); myFilesAddOverlay.setAttribute("aria-hidden","true"); myFilesAddButton.focus(); }
