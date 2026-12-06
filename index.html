@@ -1628,6 +1628,7 @@
     let selectedPhoneElement = null;
     const updateDeleteButton = () => { builderDeleteElement.disabled = !selectedPhoneElement; };
     document.addEventListener("pointerdown", event => {
+      if (event.target.closest("#builderDeleteElement")) return;
       const selectedElement = event.target.closest(selectablePhoneElement);
       const insidePhone = selectedElement && phoneScreen.contains(selectedElement);
       phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => element.classList.remove("phone-element-selected"));
