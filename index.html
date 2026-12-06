@@ -494,7 +494,7 @@
       background:linear-gradient(145deg,#34383f,#08090b 35%,#25282d);
       box-shadow:0 15px 34px rgba(20,35,60,.18), inset 0 0 0 1px #ffffff38;
     }
-    .phone-sample-text { position:absolute; top:50px; left:50%; right:auto; width:max-content; max-width:calc(100% - 24px); padding:2px 12px; transform:translateX(-50%); z-index:2; color:#000; font:700 18px "Vazir",Tahoma,sans-serif; text-align:center; pointer-events:auto; cursor:pointer; }
+    .phone-sample-text { position:absolute; top:50px; left:50%; right:auto; width:max-content; max-width:calc(100% - 24px); padding:2px 12px; transform:translateX(-50%); z-index:2; color:#000; font:700 18px "Vazir",Tahoma,sans-serif; text-align:center; pointer-events:auto; cursor:grab; touch-action:none; user-select:none; }\n    .phone-sample-text.is-dragging { cursor:grabbing; }
     .phone-element-selected { outline:2px dashed #3478d4; outline-offset:2px; }
     .android-phone-screen {
       position:relative;
@@ -1616,12 +1616,50 @@
     const textElementItem = builderElementsList.querySelector(".builder-element-item");
     const phoneScreen = document.querySelector(".android-phone-screen");
     const selectablePhoneElement = ".phone-added-item, .phone-sample-text, [data-builder-element]";
+    let activePhoneDrag = null;
     document.addEventListener("pointerdown", event => {
       const selectedElement = event.target.closest(selectablePhoneElement);
       const insidePhone = selectedElement && phoneScreen.contains(selectedElement);
       phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => element.classList.remove("phone-element-selected"));
-      if (insidePhone) selectedElement.classList.add("phone-element-selected");
+      if (!insidePhone) return;
+      selectedElement.classList.add("phone-element-selected");
+      if (event.button !== undefined && event.button !== 0) return;
+      const screenRect = phoneScreen.getBoundingClientRect();
+      const elementRect = selectedElement.getBoundingClientRect();
+      const startLeft = elementRect.left - screenRect.left;
+      const startTop = elementRect.top - screenRect.top;
+      selectedElement.style.left = startLeft + "px";
+      selectedElement.style.top = startTop + "px";
+      selectedElement.style.right = "auto";
+      selectedElement.style.transform = "none";
+      activePhoneDrag = {
+        element: selectedElement,
+        pointerId: event.pointerId,
+        offsetX: event.clientX - elementRect.left,
+        offsetY: event.clientY - elementRect.top
+      };
+      selectedElement.classList.add("is-dragging");
+      event.preventDefault();
     });
+    document.addEventListener("pointermove", event => {
+      if (!activePhoneDrag || event.pointerId !== activePhoneDrag.pointerId) return;
+      const element = activePhoneDrag.element;
+      const screenRect = phoneScreen.getBoundingClientRect();
+      const maxLeft = Math.max(0, phoneScreen.clientWidth - element.offsetWidth);
+      const maxTop = Math.max(0, phoneScreen.clientHeight - element.offsetHeight);
+      const left = Math.min(maxLeft, Math.max(0, event.clientX - screenRect.left - activePhoneDrag.offsetX));
+      const top = Math.min(maxTop, Math.max(0, event.clientY - screenRect.top - activePhoneDrag.offsetY));
+      element.style.left = left + "px";
+      element.style.top = top + "px";
+      event.preventDefault();
+    }, { passive:false });
+    const finishPhoneDrag = event => {
+      if (!activePhoneDrag || (event && event.pointerId !== activePhoneDrag.pointerId)) return;
+      activePhoneDrag.element.classList.remove("is-dragging");
+      activePhoneDrag = null;
+    };
+    document.addEventListener("pointerup", finishPhoneDrag);
+    document.addEventListener("pointercancel", finishPhoneDrag);
     const builderTextOverlay = document.getElementById("builderTextOverlay");
     const builderTextInput = document.getElementById("builderTextInput");
     const builderTextCancel = document.getElementById("builderTextCancel");
