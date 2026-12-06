@@ -1547,17 +1547,13 @@
     });
     const builderTextEditorScreen = document.getElementById("builderTextEditorScreen");
     window.addEventListener("popstate", event => {
+      builderTextEditorScreen.classList.toggle("active", !!(event.state && event.state.page === "text-element"));
+      builderTextEditorScreen.setAttribute("aria-hidden", String(!(event.state && event.state.page === "text-element")));
       if (event.state && event.state.page === "text-element") {
         homeScreen.classList.add("hidden");
         blankBuilderScreen.classList.add("active");
         blankBuilderScreen.setAttribute("aria-hidden", "false");
-        builderTextEditorScreen.classList.add("active");
-        builderTextEditorScreen.setAttribute("aria-hidden", "false");
-      } else {
-        builderTextEditorScreen.classList.remove("active");
-        builderTextEditorScreen.setAttribute("aria-hidden", "true");
-      }
-      if (event.state && event.state.page === "about") {
+      } else if (event.state && event.state.page === "about") {
         homeScreen.classList.add("hidden");
         aboutScreen.classList.add("active");
         aboutScreen.setAttribute("aria-hidden", "false");
