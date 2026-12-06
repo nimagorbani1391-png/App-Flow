@@ -90,9 +90,9 @@
     .compression-status { margin:12px 0 0; color:#52657e; font:500 12px/1.8 Vazir,Tahoma,sans-serif; text-align:right; }
     .compression-download { display:block; width:100%; margin-top:12px; padding:10px; border-radius:9px; background:#3478d4; color:#fff; font:700 13px Vazir,Tahoma,sans-serif; text-align:center; text-decoration:none; }
     .compression-download[hidden] { display:none; }
-    .compression-animation-overlay { position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(255,255,255,.88); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+    .compression-animation-overlay { position:absolute; inset:0; z-index:40; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(255,255,255,.96); }
     .compression-animation-overlay[hidden] { display:none; }
-    .compression-animation-overlay video { display:block; width:min(88vw,440px); max-height:70vh; aspect-ratio:16/9; object-fit:contain; border-radius:18px; }
+    .compression-animation-overlay video { display:block; width:min(92vw,480px); max-height:72vh; aspect-ratio:16/9; object-fit:contain; border:0; border-radius:18px; background:#fff; }
     .compression-about-content { z-index:2; }
     @media (max-width:380px) { .compression-upload-box { left:12px; right:12px; height:140px; gap:8px; padding:12px; font-size:13px; } .compression-upload-box svg { width:22px; height:22px; flex-basis:22px; } .compression-file-details { top:355px; left:12px; right:12px; min-height:250px; padding:13px; } .compression-file-details-title { font-size:14px; } }
     .compression-about-content { position:absolute; top:165px; left:16px; right:16px; max-width:620px; max-height:0; margin:0 auto; padding:0 16px; overflow:hidden; opacity:0; transform:translateY(-9px); border:1px solid transparent; border-radius:14px; background:#fff; color:#26364a; box-shadow:0 8px 24px rgba(25,73,132,0); font:500 14px/2 Vazir,Tahoma,sans-serif; transition:max-height .55s cubic-bezier(.22,1,.36,1),opacity .38s ease,transform .45s cubic-bezier(.22,1,.36,1),padding .4s ease,box-shadow .4s ease,border-color .4s ease; }
@@ -1184,27 +1184,39 @@
     const compressionAnimationOverlay = document.getElementById("compressionAnimationOverlay");
     const compressionAnimationVideo = document.getElementById("compressionAnimationVideo");
     let compressionAnimationTimer = null;
-    const playCompressionAnimation = async () => {
+    let compressionAnimationLoadTimer = null;
+    const finishCompressionAnimation = () => {
       if (compressionAnimationTimer) window.clearTimeout(compressionAnimationTimer);
+      if (compressionAnimationLoadTimer) window.clearTimeout(compressionAnimationLoadTimer);
+      compressionAnimationVideo.pause();
+      compressionAnimationOverlay.hidden = true;
+    };
+    const playCompressionAnimation = () => {
+      finishCompressionAnimation();
       compressionAnimationOverlay.hidden = false;
       compressionAnimationVideo.pause();
-      try {
-        if (compressionAnimationVideo.readyState < 1) {
-          await new Promise(resolve => compressionAnimationVideo.addEventListener("loadedmetadata", resolve, { once: true }));
+      compressionAnimationVideo.muted = true;
+      compressionAnimationVideo.playsInline = true;
+      compressionAnimationVideo.currentTime = 0;
+      const startPlayback = () => {
+        if (compressionAnimationTimer) window.clearTimeout(compressionAnimationTimer);
+        if (Number.isFinite(compressionAnimationVideo.duration) && compressionAnimationVideo.duration > 3) {
+          compressionAnimationVideo.playbackRate = compressionAnimationVideo.duration / 3;
+        } else {
+          compressionAnimationVideo.playbackRate = 1;
         }
-        compressionAnimationVideo.currentTime = 0;
-        compressionAnimationVideo.playbackRate = Number.isFinite(compressionAnimationVideo.duration) && compressionAnimationVideo.duration > 3
-          ? compressionAnimationVideo.duration / 3
-          : 1;
-        await compressionAnimationVideo.play();
-      } catch (error) {
-        compressionAnimationOverlay.hidden = true;
-        return;
+        compressionAnimationVideo.play().then(() => {
+          compressionAnimationTimer = window.setTimeout(finishCompressionAnimation, 3000);
+        }).catch(finishCompressionAnimation);
+      };
+      if (compressionAnimationVideo.readyState >= 2) {
+        startPlayback();
+      } else {
+        compressionAnimationVideo.addEventListener("canplay", startPlayback, { once: true });
+        compressionAnimationVideo.addEventListener("error", finishCompressionAnimation, { once: true });
+        compressionAnimationLoadTimer = window.setTimeout(finishCompressionAnimation, 3500);
+        compressionAnimationVideo.load();
       }
-      compressionAnimationTimer = window.setTimeout(() => {
-        compressionAnimationVideo.pause();
-        compressionAnimationOverlay.hidden = true;
-      }, 3000);
     };
     const formatCompressionBytes = bytes => {
       if (!Number.isFinite(bytes)) return "—";
