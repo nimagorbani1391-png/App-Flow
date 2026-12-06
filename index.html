@@ -494,7 +494,8 @@
       background:linear-gradient(145deg,#34383f,#08090b 35%,#25282d);
       box-shadow:0 15px 34px rgba(20,35,60,.18), inset 0 0 0 1px #ffffff38;
     }
-    .phone-sample-text { position:absolute; top:50px; right:0; left:0; z-index:2; color:#fff; font:700 18px "Vazir",Tahoma,sans-serif; text-align:center; text-shadow:0 1px 3px #000,0 0 5px #000; pointer-events:none; }
+    .phone-sample-text { position:absolute; top:50px; right:0; left:0; z-index:2; color:#000; font:700 18px "Vazir",Tahoma,sans-serif; text-align:center; pointer-events:auto; cursor:pointer; }
+    .phone-element-selected { outline:2px dashed #3478d4; outline-offset:2px; }
     .android-phone-screen {
       position:relative;
       width:100%;
@@ -1592,13 +1593,24 @@
     const builderElementsToggle = document.getElementById("builderElementsToggle");
     const builderElementsList = document.getElementById("builderElementsList");
     const textElementItem = builderElementsList.querySelector(".builder-element-item");
+    const phoneScreen = document.querySelector(".android-phone-screen");
+    const selectablePhoneElement = ".phone-added-item, .phone-sample-text, [data-builder-element]";
+    document.addEventListener("pointerdown", event => {
+      const selectedElement = event.target.closest(selectablePhoneElement);
+      const insidePhone = selectedElement && phoneScreen.contains(selectedElement);
+      phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => element.classList.remove("phone-element-selected"));
+      if (insidePhone) selectedElement.classList.add("phone-element-selected");
+    });
     textElementItem.addEventListener("click", () => {
-      const phoneScreen = document.querySelector(".android-phone-screen");
-      if (phoneScreen.querySelector(".phone-sample-text")) return;
-      const sampleText = document.createElement("div");
-      sampleText.className = "phone-sample-text";
-      sampleText.textContent = "نمونه";
-      phoneScreen.appendChild(sampleText);
+      let sampleText = phoneScreen.querySelector(".phone-sample-text");
+      if (!sampleText) {
+        sampleText = document.createElement("div");
+        sampleText.className = "phone-sample-text";
+        sampleText.textContent = "نمونه";
+        phoneScreen.appendChild(sampleText);
+      }
+      phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => element.classList.remove("phone-element-selected"));
+      sampleText.classList.add("phone-element-selected");
     });
     builderElementsToggle.addEventListener("click", () => {
       const open = builderElementsToggle.getAttribute("aria-expanded") !== "true";
