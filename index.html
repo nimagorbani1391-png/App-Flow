@@ -90,6 +90,9 @@
     .compression-status { margin:12px 0 0; color:#52657e; font:500 12px/1.8 Vazir,Tahoma,sans-serif; text-align:right; }
     .compression-download { display:block; width:100%; margin-top:12px; padding:10px; border-radius:9px; background:#3478d4; color:#fff; font:700 13px Vazir,Tahoma,sans-serif; text-align:center; text-decoration:none; }
     .compression-download[hidden] { display:none; }
+    .compression-animation-overlay { position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(255,255,255,.88); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+    .compression-animation-overlay[hidden] { display:none; }
+    .compression-animation-overlay video { display:block; width:min(88vw,440px); max-height:70vh; aspect-ratio:16/9; object-fit:contain; border-radius:18px; }
     .compression-about-content { z-index:2; }
     @media (max-width:380px) { .compression-upload-box { left:12px; right:12px; height:140px; gap:8px; padding:12px; font-size:13px; } .compression-upload-box svg { width:22px; height:22px; flex-basis:22px; } .compression-file-details { top:355px; left:12px; right:12px; min-height:250px; padding:13px; } .compression-file-details-title { font-size:14px; } }
     .compression-about-content { position:absolute; top:165px; left:16px; right:16px; max-width:620px; max-height:0; margin:0 auto; padding:0 16px; overflow:hidden; opacity:0; transform:translateY(-9px); border:1px solid transparent; border-radius:14px; background:#fff; color:#26364a; box-shadow:0 8px 24px rgba(25,73,132,0); font:500 14px/2 Vazir,Tahoma,sans-serif; transition:max-height .55s cubic-bezier(.22,1,.36,1),opacity .38s ease,transform .45s cubic-bezier(.22,1,.36,1),padding .4s ease,box-shadow .4s ease,border-color .4s ease; }
@@ -823,6 +826,11 @@
   </main>
 <main class="compression-screen" id="compressionScreen" aria-label="فشرده‌ساز حرفه‌ای" aria-hidden="true">
   <h1 class="compression-title">فشرده ساز حرفه ای</h1>
+  <div class="compression-animation-overlay" id="compressionAnimationOverlay" hidden aria-hidden="true">
+    <video id="compressionAnimationVideo" muted playsinline preload="auto">
+      <source src="./assets/animations/uri_ifs___V_k9PdAoc1rc2Q6FIm3YvkVAq9z4pBEFk0YB7YUfsRU30.mp4" type="video/mp4">
+    </video>
+  </div>
   <button class="compression-about-tool" id="compressionAboutButton" type="button" aria-expanded="false" aria-controls="compressionAboutContent"><span>درباره این ابزار</span><svg class="compression-button-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   <section class="compression-about-content" id="compressionAboutContent" aria-hidden="true">
     <p>🚀 با فشرده‌ساز حرفه‌ای، قدرت مدیریت حجم فایل‌ها را در دست بگیر!</p>
@@ -1173,6 +1181,31 @@
     const compressionStatus = document.getElementById("compressionStatus");
     const compressionDownload = document.getElementById("compressionDownload");
     let compressionOutputUrl = null;
+    const compressionAnimationOverlay = document.getElementById("compressionAnimationOverlay");
+    const compressionAnimationVideo = document.getElementById("compressionAnimationVideo");
+    let compressionAnimationTimer = null;
+    const playCompressionAnimation = async () => {
+      if (compressionAnimationTimer) window.clearTimeout(compressionAnimationTimer);
+      compressionAnimationOverlay.hidden = false;
+      compressionAnimationVideo.pause();
+      try {
+        if (compressionAnimationVideo.readyState < 1) {
+          await new Promise(resolve => compressionAnimationVideo.addEventListener("loadedmetadata", resolve, { once: true }));
+        }
+        compressionAnimationVideo.currentTime = 0;
+        compressionAnimationVideo.playbackRate = Number.isFinite(compressionAnimationVideo.duration) && compressionAnimationVideo.duration > 3
+          ? compressionAnimationVideo.duration / 3
+          : 1;
+        await compressionAnimationVideo.play();
+      } catch (error) {
+        compressionAnimationOverlay.hidden = true;
+        return;
+      }
+      compressionAnimationTimer = window.setTimeout(() => {
+        compressionAnimationVideo.pause();
+        compressionAnimationOverlay.hidden = true;
+      }, 3000);
+    };
     const formatCompressionBytes = bytes => {
       if (!Number.isFinite(bytes)) return "—";
       if (bytes < 1024) return bytes + " بایت";
@@ -1199,6 +1232,7 @@
       compressionSavedSize.textContent = "—";
       compressionUploadText.textContent = file.name;
       compressionStatus.textContent = "فشرده‌سازی محلی روی همین دستگاه در حال انجام است…";
+      playCompressionAnimation();
       if (!("CompressionStream" in window)) {
         compressionOutputSize.textContent = "—";
         compressionStatus.textContent = "این مرورگر از موتور فشرده‌سازی داخلی پشتیبانی نمی‌کند.";
