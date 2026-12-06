@@ -1197,8 +1197,8 @@
       compressionAnimationVideo.pause();
       compressionAnimationVideo.muted = true;
       compressionAnimationVideo.playsInline = true;
-      compressionAnimationVideo.currentTime = 0;
       const startPlayback = () => {
+        compressionAnimationVideo.currentTime = 0;
         if (compressionAnimationTimer) window.clearTimeout(compressionAnimationTimer);
         if (Number.isFinite(compressionAnimationVideo.duration) && compressionAnimationVideo.duration > 3) {
           compressionAnimationVideo.playbackRate = compressionAnimationVideo.duration / 3;
