@@ -151,6 +151,11 @@
     .my-files-upload-input { display:none; }
     .my-files-upload-button { display:flex; align-items:center; justify-content:center; gap:9px; width:100%; height:50px; margin-top:24px; border:0; border-radius:10px; background:#3478d4; color:#fff; font:700 15px "Vazir",Tahoma,sans-serif; cursor:pointer; }
     .my-files-upload-button svg { width:20px; height:20px; flex:0 0 20px; }
+    .my-files-list { position:absolute; top:82px; right:16px; left:16px; display:grid; gap:10px; }
+    .my-files-file-card { display:flex; flex-direction:column; gap:5px; padding:13px 15px; border:1px solid #e5ebf3; border-radius:11px; background:#fff; color:#26364a; }
+    .my-files-file-card strong { overflow-wrap:anywhere; font:700 14px "Vazir",Tahoma,sans-serif; }
+    .my-files-file-card span { color:#718198; font:500 12px "Vazir",Tahoma,sans-serif; }
+    .my-files-empty { margin:18px 0; color:#8a98aa; font:500 13px "Vazir",Tahoma,sans-serif; text-align:center; }
     @media (prefers-reduced-motion:reduce) { .my-files-add-overlay,.my-files-add-panel { transition:none; } }
 
     .workspace-screen { position: relative; display: none; width: 100%; margin-top: -11px; min-height: 100dvh; align-items: center; justify-content: center; padding: 78px 12px 24px; background: #fff; }
@@ -888,13 +893,13 @@
 </main>
 <main class="my-files-screen" id="myFilesScreen" aria-label="فایل‌های من" aria-hidden="true"><button class="my-files-add-button" id="myFilesAddButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button><button class="my-files-content-type-button" id="myFilesContentTypeButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg><span>نوع محتوا</span></button>
 <div class="my-files-type-panel" id="myFilesTypePanel" aria-hidden="true">
-  <button class="my-files-type-option" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>عکس</span></button>
-  <button class="my-files-type-option" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>موسیقی</span></button>
-  <button class="my-files-type-option" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span>ویدیو</span></button>
-  <button class="my-files-type-option" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span>فایل</span></button>
-  <button class="my-files-type-option" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>پی دی اف</span></button>
-  <button class="my-files-type-option" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4m0 0h16M4 4l8 8m-8 0 8-8M12 20h8"/></svg><span>فونت</span></button>
-</div><div class="my-files-add-overlay" id="myFilesAddOverlay" aria-hidden="true"><section class="my-files-add-panel" role="dialog" aria-modal="true" aria-labelledby="myFilesAddTitle"><button class="my-files-add-close" id="myFilesAddClose" type="button" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button><h2 id="myFilesAddTitle">افزودن فایل</h2><label class="my-files-display-name-label" for="myFilesDisplayName">اسم نمایشی فایل</label><input class="my-files-display-name-input" id="myFilesDisplayName" type="text" placeholder="اسم موردنظر را وارد کن" autocomplete="off"><label class="my-files-file-type-label" for="myFilesFileType">نوع فایل</label><select class="my-files-file-type-select" id="myFilesFileType" required><option value="" selected disabled>نوع فایل را انتخاب کن</option><option value="font">فونت</option><option value="image">عکس</option><option value="video">ویدیو</option><option value="pdf">پی دی اف</option><option value="music">موسیقی</option><option value="other">غیره</option></select><input class="my-files-upload-input" id="myFilesUploadInput" type="file"><label class="my-files-upload-button" for="myFilesUploadInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg><span>آپلود فایل</span></label></section></div></main>
+  <button class="my-files-type-option" data-file-type="image" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>عکس</span></button>
+  <button class="my-files-type-option" data-file-type="music" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>موسیقی</span></button>
+  <button class="my-files-type-option" data-file-type="video" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span>ویدیو</span></button>
+  <button class="my-files-type-option" data-file-type="other" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span>فایل</span></button>
+  <button class="my-files-type-option" data-file-type="pdf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>پی دی اف</span></button>
+  <button class="my-files-type-option" data-file-type="font" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4m0 0h16M4 4l8 8m-8 0 8-8M12 20h8"/></svg><span>فونت</span></button>
+</div><section class="my-files-list" id="myFilesList" aria-live="polite"><p class="my-files-empty">هنوز فایلی آپلود نشده است.</p></section><div class="my-files-add-overlay" id="myFilesAddOverlay" aria-hidden="true"><section class="my-files-add-panel" role="dialog" aria-modal="true" aria-labelledby="myFilesAddTitle"><button class="my-files-add-close" id="myFilesAddClose" type="button" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button><h2 id="myFilesAddTitle">افزودن فایل</h2><label class="my-files-display-name-label" for="myFilesDisplayName">اسم نمایشی فایل</label><input class="my-files-display-name-input" id="myFilesDisplayName" type="text" placeholder="اسم موردنظر را وارد کن" autocomplete="off"><label class="my-files-file-type-label" for="myFilesFileType">نوع فایل</label><select class="my-files-file-type-select" id="myFilesFileType" required><option value="" selected disabled>نوع فایل را انتخاب کن</option><option value="font">فونت</option><option value="image">عکس</option><option value="video">ویدیو</option><option value="pdf">پی دی اف</option><option value="music">موسیقی</option><option value="other">غیره</option></select><input class="my-files-upload-input" id="myFilesUploadInput" type="file"><label class="my-files-upload-button" for="myFilesUploadInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg><span>آپلود فایل</span></label></section></div></main>
 <main class="about-screen" id="aboutScreen" aria-label="درباره AppFlow" aria-hidden="true">
   <div class="about-heading">
     <h2>درباره AppFlow</h2>
@@ -1053,6 +1058,110 @@
     const myFilesAddButton = document.getElementById("myFilesAddButton");
     const myFilesAddOverlay = document.getElementById("myFilesAddOverlay");
     const myFilesAddClose = document.getElementById("myFilesAddClose");
+    const myFilesDisplayName = document.getElementById("myFilesDisplayName");
+    const myFilesFileType = document.getElementById("myFilesFileType");
+    const myFilesUploadInput = document.getElementById("myFilesUploadInput");
+    const myFilesList = document.getElementById("myFilesList");
+    const myFilesTypeOptions = document.querySelectorAll(".my-files-type-option");
+    const myFilesTypeNames = { font:"فونت", image:"عکس", video:"ویدیو", pdf:"پی دی اف", music:"موسیقی", other:"فایل" };
+    let myFilesCurrentFilter = "all";
+    let myFilesDatabasePromise;
+    function openMyFilesDatabase() {
+      if (myFilesDatabasePromise) return myFilesDatabasePromise;
+      myFilesDatabasePromise = new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return reject(new Error("ذخیره‌سازی محلی در این مرورگر پشتیبانی نمی‌شود."));
+        const request = indexedDB.open("AppFlowMyFiles", 1);
+        request.onupgradeneeded = () => {
+          const database = request.result;
+          if (!database.objectStoreNames.contains("files")) database.createObjectStore("files", { keyPath:"id", autoIncrement:true });
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error("بازکردن حافظه محلی ناموفق بود."));
+      });
+      return myFilesDatabasePromise;
+    }
+    async function getMyFilesRecords() {
+      const database = await openMyFilesDatabase();
+      return new Promise((resolve, reject) => {
+        const request = database.transaction("files", "readonly").objectStore("files").getAll();
+        request.onsuccess = () => resolve(request.result || []);
+        request.onerror = () => reject(request.error);
+      });
+    }
+    async function renderMyFiles() {
+      try {
+        const records = await getMyFilesRecords();
+        const visibleRecords = records.filter(record => myFilesCurrentFilter === "all" || record.type === myFilesCurrentFilter).sort((a,b) => b.createdAt - a.createdAt);
+        myFilesList.replaceChildren();
+        if (!visibleRecords.length) {
+          const empty = document.createElement("p");
+          empty.className = "my-files-empty";
+          empty.textContent = myFilesCurrentFilter === "all" ? "هنوز فایلی آپلود نشده است." : "فایلی از این نوع وجود ندارد.";
+          myFilesList.appendChild(empty);
+          return;
+        }
+        visibleRecords.forEach(record => {
+          const card = document.createElement("article");
+          card.className = "my-files-file-card";
+          const title = document.createElement("strong");
+          title.textContent = record.displayName;
+          const details = document.createElement("span");
+          details.textContent = myFilesTypeNames[record.type] + " · " + (record.size / 1024).toFixed(1) + " کیلوبایت";
+          card.append(title, details);
+          myFilesList.appendChild(card);
+        });
+      } catch (error) {
+        myFilesList.textContent = "خواندن فایل‌های ذخیره‌شده امکان‌پذیر نیست.";
+      }
+    }
+    myFilesUploadInput.addEventListener("change", async () => {
+      const file = myFilesUploadInput.files && myFilesUploadInput.files[0];
+      if (!file) return;
+      const type = myFilesFileType.value;
+      if (!type) {
+        alert("ابتدا نوع فایل را انتخاب کن.");
+        myFilesUploadInput.value = "";
+        return;
+      }
+      const record = {
+        displayName: myFilesDisplayName.value.trim() || file.name,
+        originalName: file.name,
+        type,
+        mimeType: file.type || "application/octet-stream",
+        size: file.size,
+        blob: file,
+        createdAt: Date.now()
+      };
+      try {
+        const database = await openMyFilesDatabase();
+        await new Promise((resolve, reject) => {
+          const transaction = database.transaction("files", "readwrite");
+          transaction.objectStore("files").add(record);
+          transaction.oncomplete = resolve;
+          transaction.onerror = () => reject(transaction.error);
+          transaction.onabort = () => reject(transaction.error || new Error("ذخیره فایل انجام نشد."));
+        });
+        myFilesCurrentFilter = "all";
+        await renderMyFiles();
+        myFilesDisplayName.value = "";
+        myFilesFileType.value = "";
+        myFilesUploadInput.value = "";
+        closeMyFilesAddPanel();
+      } catch (error) {
+        alert("ذخیره فایل در حافظه دستگاه انجام نشد. ممکن است فضای ذخیره‌سازی مرورگر کافی نباشد.");
+        myFilesUploadInput.value = "";
+      }
+    });
+    myFilesTypeOptions.forEach(option => {
+      option.addEventListener("click", () => {
+        myFilesCurrentFilter = option.dataset.fileType || "all";
+        myFilesTypePanel.classList.remove("is-open");
+        myFilesTypePanel.setAttribute("aria-hidden", "true");
+        myFilesContentTypeButton.setAttribute("aria-expanded", "false");
+        renderMyFiles();
+      });
+    });
+    renderMyFiles();
     function closeMyFilesAddPanel() { myFilesAddOverlay.classList.remove("is-open"); myFilesAddOverlay.setAttribute("aria-hidden","true"); myFilesAddButton.focus(); }
     myFilesAddButton.addEventListener("click", () => { myFilesAddOverlay.classList.add("is-open"); myFilesAddOverlay.setAttribute("aria-hidden","false"); myFilesAddClose.focus(); });
     myFilesAddClose.addEventListener("click", closeMyFilesAddPanel);
