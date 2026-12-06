@@ -375,6 +375,8 @@
     .blank-builder-project-name { position:absolute; top:0; left:292px; right:12px; height:64px; display:flex; align-items:center; justify-content:flex-start; overflow:hidden; color:#fff; font:700 15px "Vazir",Tahoma,sans-serif; white-space:nowrap; text-overflow:ellipsis; direction:auto; }
 
 
+    .builder-text-editor-screen { position:fixed; inset:0; z-index:1000; display:none; width:100%; min-height:100dvh; background:#fff; }
+    .builder-text-editor-screen.active { display:block; }
     .builder-elements-panel { position:absolute; top:64px; right:0; bottom:0; width:min(320px, 88vw); padding:22px 18px 28px; overflow-y:auto; background:#fff; border-left:1px solid #e8edf7; box-shadow:-5px 5px 18px rgba(28,55,95,.06); }
     .builder-elements-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 2px 28px; color:#17233b; font:800 23px Vazir,Tahoma,sans-serif; white-space:nowrap; }
     .builder-elements-plus { width:52px; height:52px; flex:0 0 52px; display:grid; place-items:center; border:0; border-radius:50%; background:#075cf0; color:#fff; font:400 42px Arial,sans-serif; line-height:1; }
@@ -956,7 +958,7 @@
     <div id="projectInfoError" role="alert" aria-live="polite" style="display:none;max-width:480px;width:100%;margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff1f1;border:1px solid #f3caca;color:#a52828;font-size:13px;line-height:1.9;text-align:right"></div>
   </main>
   <div class="project-success-message" id="projectSuccessMessage" role="status" aria-live="polite">پروژه شما با موفقیت ساخته شد ✅</div>
-  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><button class="blank-builder-back-button" id="builderStartPageBackButton" type="button" aria-label="بازگشت به صفحه قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button><input id="startPageImageInput" type="file" accept="image/*" hidden><button class="start-page-image-card" id="startPageImageCard" type="button" aria-label="انتخاب تصویر برای صفحه شروع"><span>افزودن تصویر برای صفحه شروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><img id="startPageImagePreview" alt="پیش‌نمایش تصویر انتخاب‌شده" hidden></button><hr class="start-page-divider" aria-hidden="true"><div class="start-page-text-card"><span class="start-page-text-card-title">متن صفحه</span><textarea id="startPageTextInput" class="start-page-text-input" placeholder="متن موردنظرت را وارد کن..." aria-label="متن صفحه"></textarea></div><div class="start-page-preview" id="startPageTextPreview" aria-live="polite">پیش‌نمایش متن اینجا نمایش داده می‌شود</div><div class="start-page-font-control"><label for="startPageFontSize">اندازه متن</label><input id="startPageFontSize" type="range" min="12" max="36" step="1" value="18"><output id="startPageFontSizeValue" for="startPageFontSize">18px</output></div><div class="start-page-duration-control"><label for="startPageDuration">مدت زمان نمایش</label><input id="startPageDuration" type="range" min="1" max="10" step="1" value="3"><output id="startPageDurationValue" for="startPageDuration">۳ ثانیه</output></div><hr class="start-page-lower-divider" aria-hidden="true"><div class="start-page-lower-square" aria-label="افزودن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></div><span class="start-page-lower-label">رنگ متن</span><div class="start-page-lower-bg-square" aria-label="افزودن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></div><span class="start-page-lower-bg-label">رنگ پس زمینه</span><div class="start-page-color-modal" id="startPageColorModal" aria-hidden="true">
+  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><section class="builder-text-editor-screen" id="builderTextEditorScreen" aria-label="پنل متن" aria-hidden="true"></section><button class="blank-builder-back-button" id="builderStartPageBackButton" type="button" aria-label="بازگشت به صفحه قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button><input id="startPageImageInput" type="file" accept="image/*" hidden><button class="start-page-image-card" id="startPageImageCard" type="button" aria-label="انتخاب تصویر برای صفحه شروع"><span>افزودن تصویر برای صفحه شروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><img id="startPageImagePreview" alt="پیش‌نمایش تصویر انتخاب‌شده" hidden></button><hr class="start-page-divider" aria-hidden="true"><div class="start-page-text-card"><span class="start-page-text-card-title">متن صفحه</span><textarea id="startPageTextInput" class="start-page-text-input" placeholder="متن موردنظرت را وارد کن..." aria-label="متن صفحه"></textarea></div><div class="start-page-preview" id="startPageTextPreview" aria-live="polite">پیش‌نمایش متن اینجا نمایش داده می‌شود</div><div class="start-page-font-control"><label for="startPageFontSize">اندازه متن</label><input id="startPageFontSize" type="range" min="12" max="36" step="1" value="18"><output id="startPageFontSizeValue" for="startPageFontSize">18px</output></div><div class="start-page-duration-control"><label for="startPageDuration">مدت زمان نمایش</label><input id="startPageDuration" type="range" min="1" max="10" step="1" value="3"><output id="startPageDurationValue" for="startPageDuration">۳ ثانیه</output></div><hr class="start-page-lower-divider" aria-hidden="true"><div class="start-page-lower-square" aria-label="افزودن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></div><span class="start-page-lower-label">رنگ متن</span><div class="start-page-lower-bg-square" aria-label="افزودن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></div><span class="start-page-lower-bg-label">رنگ پس زمینه</span><div class="start-page-color-modal" id="startPageColorModal" aria-hidden="true">
       <section class="start-page-color-dialog" role="dialog" aria-modal="true" aria-labelledby="startPageColorTitle">
         <h3 id="startPageColorTitle">انتخاب رنگ</h3>
         <div class="start-page-color-wheel" id="startPageColorWheel" role="slider" aria-label="چرخ انتخاب رنگ" aria-valuemin="0" aria-valuemax="360" tabindex="0"><span class="start-page-color-marker" id="startPageColorMarker"></span></div>
@@ -1543,7 +1545,18 @@
       window.setTimeout(() => projectSuccessMessage.classList.remove("show"), 1500);
       history.pushState({ page: "builder" }, "");
     });
+    const builderTextEditorScreen = document.getElementById("builderTextEditorScreen");
     window.addEventListener("popstate", event => {
+      if (event.state && event.state.page === "text-element") {
+        homeScreen.classList.add("hidden");
+        blankBuilderScreen.classList.add("active");
+        blankBuilderScreen.setAttribute("aria-hidden", "false");
+        builderTextEditorScreen.classList.add("active");
+        builderTextEditorScreen.setAttribute("aria-hidden", "false");
+      } else {
+        builderTextEditorScreen.classList.remove("active");
+        builderTextEditorScreen.setAttribute("aria-hidden", "true");
+      }
       if (event.state && event.state.page === "about") {
         homeScreen.classList.add("hidden");
         aboutScreen.classList.add("active");
@@ -1590,6 +1603,12 @@
     });
     const builderElementsToggle = document.getElementById("builderElementsToggle");
     const builderElementsList = document.getElementById("builderElementsList");
+    const textElementItem = builderElementsList.querySelector(".builder-element-item");
+    textElementItem.addEventListener("click", () => {
+      builderTextEditorScreen.classList.add("active");
+      builderTextEditorScreen.setAttribute("aria-hidden", "false");
+      history.pushState({ page: "text-element" }, "");
+    });
     builderElementsToggle.addEventListener("click", () => {
       const open = builderElementsToggle.getAttribute("aria-expanded") !== "true";
       builderElementsToggle.setAttribute("aria-expanded", String(open));
