@@ -154,6 +154,8 @@
     .my-files-list { position:absolute; top:82px; right:16px; left:16px; display:grid; gap:10px; }
     .my-files-file-card { display:flex; flex-direction:column; gap:5px; padding:13px 15px; border:1px solid #e5ebf3; border-radius:11px; background:#fff; color:#26364a; }
     .my-files-file-card { position:relative; padding-left:58px; }
+    .my-files-file-card { cursor:pointer; }
+    .my-files-delete-button { cursor:pointer; }
     .my-files-delete-button { position:absolute; left:14px; top:50%; width:34px; height:34px; display:grid; place-items:center; transform:translateY(-50%); border:0; border-radius:9px; background:#fff1f1; color:#e53935; cursor:pointer; }
     .my-files-delete-button svg { width:19px; height:19px; stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
     .my-files-delete-overlay { position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(15,28,48,.42); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .2s ease,visibility .2s ease; }
@@ -1116,6 +1118,34 @@
         visibleRecords.forEach(record => {
           const card = document.createElement("article");
           card.className = "my-files-file-card";
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("aria-label", "باز کردن فایل " + record.displayName);
+          const openMyFilesRecord = () => {
+            if (record.type === "font") {
+              alert("فونت قابلیت باز شدن ندارد!");
+              return;
+            }
+            const fileUrl = URL.createObjectURL(record.blob);
+            const openedWindow = window.open(fileUrl, "_blank");
+            if (!openedWindow) {
+              const link = document.createElement("a");
+              link.href = fileUrl;
+              link.target = "_blank";
+              link.rel = "noopener";
+              link.click();
+            }
+            window.setTimeout(() => URL.revokeObjectURL(fileUrl), 60000);
+          };
+          card.addEventListener("click", event => {
+            if (!event.target.closest(".my-files-delete-button")) openMyFilesRecord();
+          });
+          card.addEventListener("keydown", event => {
+            if ((event.key === "Enter" || event.key === " ") && event.target === card) {
+              event.preventDefault();
+              openMyFilesRecord();
+            }
+          });
           const title = document.createElement("strong");
           title.textContent = record.displayName;
           const details = document.createElement("span");
