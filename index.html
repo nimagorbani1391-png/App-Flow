@@ -553,6 +553,7 @@
     .builder-live-preview.is-open { display:block; }
     .builder-live-preview-back { position:fixed; top:calc(12px + env(safe-area-inset-top,0px)); right:12px; z-index:4; width:42px; height:42px; display:grid; place-items:center; border:1px solid #e5e7eb; border-radius:11px; background:#fff; color:#3478d4; font-size:27px; box-shadow:0 2px 8px rgba(20,40,70,.12); cursor:pointer; }
     .builder-live-preview-screen { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; background:#fff; }
+    .builder-live-preview-canvas { position:absolute; left:50%; top:50%; width:286px; height:586px; overflow:hidden; background:#fff; border:1px solid #dfe3e9; transform-origin:center center; }
     .builder-live-preview-screen .phone-added-item { cursor:default; pointer-events:none; user-select:none; }
     .builder-live-preview-screen .phone-element-selected,.builder-live-preview-screen .is-dragging { outline:0 !important; }
     .builder-live-preview-splash { position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; padding:76px 22px 28px; background:#fff; color:#26364a; text-align:center; }
@@ -1081,7 +1082,7 @@
     <div class="blank-builder-bottom-bar"><button class="blank-builder-tab-performance" id="builderPerformanceTab" type="button">عملکرد</button><button class="blank-builder-tab-performance" id="builderCustomizationTab" type="button">شخصی سازی</button><button class="blank-builder-tab-performance" id="builderStartPageTab" type="button">صفحه شروع</button></div>
     <section class="builder-live-preview" id="builderLivePreview" aria-hidden="true" aria-label="پیش‌نمایش زنده اپلیکیشن">
       <button class="builder-live-preview-back" id="builderPreviewBack" type="button" aria-label="بازگشت">‹</button>
-      <div class="builder-live-preview-screen" id="builderLivePreviewScreen"></div>
+      <div class="builder-live-preview-screen" id="builderLivePreviewScreen"><div class="builder-live-preview-canvas" id="builderLivePreviewCanvas"></div></div>
       <div class="builder-live-preview-splash" id="builderLivePreviewSplash" hidden>
         <img id="builderLivePreviewSplashImage" alt="">
         <div class="builder-live-preview-splash-text" id="builderLivePreviewSplashText"></div>
@@ -2002,8 +2003,19 @@
     const builderLivePreview = document.getElementById("builderLivePreview");
     const builderLivePreviewScreen = document.getElementById("builderLivePreviewScreen");
     const builderPreviewBack = document.getElementById("builderPreviewBack");
+    const builderLivePreviewCanvas = document.getElementById("builderLivePreviewCanvas");
     const builderLivePreviewSplash = document.getElementById("builderLivePreviewSplash");
     const builderLivePreviewSplashImage = document.getElementById("builderLivePreviewSplashImage");
+    function fitBuilderPreviewCanvas() {
+      const sourceWidth = phoneScreen.clientWidth;
+      const sourceHeight = phoneScreen.clientHeight;
+      if (!sourceWidth || !sourceHeight) return;
+      const scale = Math.min(window.innerWidth / sourceWidth, window.innerHeight / sourceHeight);
+      builderLivePreviewCanvas.style.width = sourceWidth + "px";
+      builderLivePreviewCanvas.style.height = sourceHeight + "px";
+      builderLivePreviewCanvas.style.transform = "translate(-50%,-50%) scale(" + scale + ")";
+    }
+    window.addEventListener("resize", fitBuilderPreviewCanvas);
     const builderLivePreviewSplashText = document.getElementById("builderLivePreviewSplashText");
     let builderPreviewSplashTimer = null;
     function closeBuilderLivePreview() {
@@ -2015,14 +2027,15 @@
     }
     builderPreviewButton.addEventListener("click", () => {
       saveBuilderElements();
-      builderLivePreviewScreen.replaceChildren(...Array.from(phoneScreen.children).map(child => {
+      builderLivePreviewCanvas.replaceChildren(...Array.from(phoneScreen.children).map(child => {
         const copy = child.cloneNode(true);
         copy.classList?.remove("phone-element-selected", "is-dragging");
         copy.querySelectorAll?.(".phone-element-selected, .is-dragging").forEach(element => element.classList.remove("phone-element-selected", "is-dragging"));
         return copy;
       }));
-      builderLivePreviewScreen.style.cssText = "background:#fff;";
-      builderLivePreviewScreen.querySelectorAll("*").forEach(element => {
+      builderLivePreviewCanvas.style.background = getComputedStyle(phoneScreen).backgroundColor || "#fff";
+      fitBuilderPreviewCanvas();
+      builderLivePreviewCanvas.querySelectorAll("*").forEach(element => {
         element.style.pointerEvents = "none";
       });
       const splashImageAvailable = !startPageImagePreview.hidden && Boolean(startPageImagePreview.src);
