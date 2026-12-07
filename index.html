@@ -967,11 +967,11 @@
   </div>
   <button class="compression-about-tool" id="compressionAboutButton" type="button" aria-expanded="false" aria-controls="compressionAboutContent"><span>درباره این ابزار</span><svg class="compression-button-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   <section class="compression-about-content" id="compressionAboutContent" aria-hidden="true">
-    <p>🚀 با فشرده‌ساز حرفه‌ای، قدرت مدیریت حجم فایل‌ها را در دست بگیر!</p>
-    <p>📦 از APK و ZIP گرفته تا تصاویر، ویدئوها و فایل‌های PDF را به‌راحتی فشرده کن.</p>
-    <p>✨ حجم فایل‌ها را بدون افت کیفیت محسوس کاهش بده و فضای بیشتری در اختیار داشته باش!</p>
-    <p>🔒 تمام عملیات با سرعت و امنیت، مستقیماً روی دستگاه خودت انجام می‌شود؛ بدون نیاز به سرور یا اینترنت.</p>
-    <p>📊 در پایان، حجم قبل و بعد را مقایسه کن و فایل فشرده‌شده را مستقیماً در حافظه گوشی ذخیره کن!</p>
+    <p>🚀 با فشرده‌ساز حرفه‌ای، حجم فایل‌هایت را مستقیماً روی دستگاه خودت کاهش بده!</p>
+    <p>📦 این ابزار از فایل‌هایی مانند تصاویر، ویدئوها، اسناد و فایل‌های ZIP پشتیبانی می‌کند.</p>
+    <p>⛔ فایل‌های APK در این ابزار پشتیبانی نمی‌شوند و امکان فشرده‌سازی آن‌ها وجود ندارد.</p>
+    <p>🔒 تمام پردازش‌ها به‌صورت محلی روی دستگاه انجام می‌شوند و فایل‌ها به سرور ارسال نمی‌شوند.</p>
+    <p>📊 پس از پردازش، می‌توانی حجم اولیه و خروجی را مقایسه و فایل فشرده‌شده را ذخیره کنی.</p>
   </section>
   <input id="compressionFileInput" type="file" hidden><button class="compression-upload-box" id="compressionUploadBox" type="button" aria-label="انتخاب فایل برای فشرده‌سازی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg><span id="compressionUploadText">فایل خود را برای فشرده سازی آپلود کنید</span></button>
   <section class="compression-file-details" aria-label="مشخصات فایل آپلود شده"><h2 class="compression-file-details-title">مشخصات فایل آپلود شده</h2><p class="compression-compressed-size">نوع فایل : <span id="compressionFileType">—</span></p><p class="compression-initial-size">حجم اولیه : <span id="compressionOriginalSize">—</span></p><p class="compression-compressed-size">حجم فشرده سازی شده : <span id="compressionOutputSize">—</span></p><p class="compression-compressed-size">مقدار فشرده شده : <span id="compressionSavedSize">—</span></p><p id="compressionStatus" class="compression-status" role="status">برای شروع، یک فایل انتخاب کنید.</p><a id="compressionDownload" class="compression-download" hidden>دریافت فایل فشرده‌شده</a></section>
@@ -1569,13 +1569,26 @@
     };
     const getCompressionFileType = file => {
       const ext = (file.name.split(".").pop() || "").toLowerCase();
-      const known = { apk:"APK", png:"PNG", jpg:"JPG", jpeg:"JPEG", webp:"WebP", gif:"GIF", mp4:"MP4", mkv:"MKV", mov:"MOV", pdf:"PDF", docx:"DOCX", doc:"DOC", zip:"ZIP", "7z":"7Z", rar:"RAR", mp3:"MP3", wav:"WAV", flac:"FLAC", txt:"TXT", json:"JSON" };
+      const known = { png:"PNG", jpg:"JPG", jpeg:"JPEG", webp:"WebP", gif:"GIF", mp4:"MP4", mkv:"MKV", mov:"MOV", pdf:"PDF", docx:"DOCX", doc:"DOC", zip:"ZIP", "7z":"7Z", rar:"RAR", mp3:"MP3", wav:"WAV", flac:"FLAC", txt:"TXT", json:"JSON" };
       return known[ext] || (file.type || "ناشناخته");
     };
     compressionUploadBox.addEventListener("click", () => compressionFileInput.click());
     compressionFileInput.addEventListener("change", async () => {
       const file = compressionFileInput.files && compressionFileInput.files[0];
       if (!file) return;
+      const fileExtension = (file.name.split(".").pop() || "").toLowerCase();
+      const isApk = fileExtension === "apk" || file.type === "application/vnd.android.package-archive";
+      if (isApk) {
+        compressionFileInput.value = "";
+        compressionFileType.textContent = "APK";
+        compressionOriginalSize.textContent = formatCompressionBytes(file.size);
+        compressionOutputSize.textContent = "—";
+        compressionSavedSize.textContent = "—";
+        compressionUploadText.textContent = "فایل خود را برای فشرده سازی آپلود کنید";
+        compressionDownload.hidden = true;
+        compressionStatus.textContent = "فایل‌های APK در این فشرده‌ساز پشتیبانی نمی‌شوند. لطفاً فایل دیگری انتخاب کنید.";
+        return;
+      }
       if (compressionOutputUrl) URL.revokeObjectURL(compressionOutputUrl);
       compressionOutputUrl = null;
       compressionDownload.hidden = true;
