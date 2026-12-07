@@ -1851,9 +1851,9 @@
       const reader = new FileReader();
       reader.onload = () => {
         startPageImagePreview.src = reader.result;
-        saveStartPageSettings();
         startPageImagePreview.hidden = false;
         startPageImageCard.querySelector("span").hidden = true;
+        saveStartPageSettings();
         startPageImageCard.querySelector("svg").hidden = true;
         startPageImageCard.setAttribute("aria-label", "تغییر تصویر صفحه شروع");
       };
