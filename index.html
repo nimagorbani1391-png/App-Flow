@@ -640,6 +640,32 @@
     }
 
     .blank-builder-tab-performance + .blank-builder-tab-performance { margin-right:8px; }
+
+    .builder-customization-backdrop {
+      position:absolute; inset:64px 0 48px; z-index:10;
+      background:rgba(18,35,58,.18); opacity:0; visibility:hidden;
+      pointer-events:none; transition:opacity .28s ease,visibility .28s ease;
+    }
+    .builder-customization-backdrop.is-open { opacity:1; visibility:visible; pointer-events:auto; }
+    .builder-customization-panel {
+      position:absolute; right:0; bottom:48px; left:0; z-index:11;
+      height:min(76dvh,680px); min-height:300px; padding:0 18px 24px;
+      overflow-y:auto; overscroll-behavior:contain;
+      border:1px solid #e3ebf6; border-bottom:0; border-radius:22px 22px 0 0;
+      background:#fff; box-shadow:0 -12px 38px rgba(23,58,102,.16);
+      transform:translateY(calc(100% + 50px)); visibility:hidden;
+      transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility .38s;
+    }
+    .builder-customization-panel.is-open { transform:translateY(0); visibility:visible; }
+    .builder-customization-handle { width:42px; height:4px; margin:11px auto 16px; border-radius:8px; background:#c8d6e8; }
+    .builder-customization-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:15px; border-bottom:1px solid #edf1f7; }
+    .builder-customization-title { margin:0; color:#26364a; font:800 17px Vazir,Tahoma,sans-serif; }
+    .builder-customization-close { width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:9px; background:#f1f5fa; color:#52647a; font-size:22px; cursor:pointer; }
+    .blank-builder-bottom-bar { z-index:12; }
+    @media (prefers-reduced-motion:reduce) {
+      .builder-customization-backdrop,.builder-customization-panel { transition:none; }
+    }
+
     .blank-builder-back-button { display:none; position:absolute; top:16px; right:16px; z-index:4; width:42px; height:42px; place-items:center; border:1px solid #e5e7eb; border-radius:13px; background:#fff; color:#3478d4; box-shadow:0 3px 12px rgba(25,73,132,.12); cursor:pointer; }
     .blank-builder-back-button svg { width:23px; height:23px; }
     .blank-builder-screen.start-page-mode .blank-builder-back-button { display:grid; }
@@ -1012,7 +1038,16 @@
         <div class="builder-element-item"><span>سوئیچ</span><span class="builder-element-icon" style="background:#edf4ff;color:#3478d4"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="5" y="17" width="54" height="30" rx="15" fill="currentColor"/><circle cx="43" cy="32" r="11" fill="#fff"/></svg></span></div>
         <div class="builder-element-item"><span>نوار جست‌وجو</span><span class="builder-element-icon" style="background:#fff1f1;color:#e05252"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><circle cx="27" cy="27" r="16"/><path d="m39 39 15 15"/></svg></span></div>
       </div>
-    </aside><div class="blank-builder-bottom-bar"><button class="blank-builder-tab-performance" id="builderPerformanceTab" type="button">عملکرد</button><button class="blank-builder-tab-performance" id="builderCustomizationTab" type="button">شخصی سازی</button><button class="blank-builder-tab-performance" id="builderStartPageTab" type="button">صفحه شروع</button></div></main>
+    </aside>
+    <div class="builder-customization-backdrop" id="builderCustomizationBackdrop" aria-hidden="true"></div>
+    <section class="builder-customization-panel" id="builderCustomizationPanel" aria-hidden="true" aria-label="شخصی سازی">
+      <div class="builder-customization-handle" aria-hidden="true"></div>
+      <header class="builder-customization-header">
+        <h2 class="builder-customization-title">شخصی سازی</h2>
+        <button class="builder-customization-close" id="builderCustomizationClose" type="button" aria-label="بستن پنل">×</button>
+      </header>
+    </section>
+    <div class="blank-builder-bottom-bar"><button class="blank-builder-tab-performance" id="builderPerformanceTab" type="button">عملکرد</button><button class="blank-builder-tab-performance" id="builderCustomizationTab" type="button">شخصی سازی</button><button class="blank-builder-tab-performance" id="builderStartPageTab" type="button">صفحه شروع</button></div></main>
 
   <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
   <aside class="menu-panel" id="menuPanel" aria-hidden="true">
@@ -1847,9 +1882,31 @@
       builderElementsList.classList.add("is-open");
       builderElementsList.setAttribute("aria-hidden", "false");
     });
-    [document.getElementById("builderPerformanceTab"), document.getElementById("builderCustomizationTab")].forEach(tab => {
-      tab.addEventListener("click", () => blankBuilderScreen.classList.remove("start-page-mode"));
+    [document.getElementById("builderPerformanceTab")].forEach(tab => {
+      tab.addEventListener("click", () => {
+        blankBuilderScreen.classList.remove("start-page-mode");
+        setBuilderCustomizationOpen(false);
+      });
     });
+    const builderCustomizationTab = document.getElementById("builderCustomizationTab");
+    const builderCustomizationPanel = document.getElementById("builderCustomizationPanel");
+    const builderCustomizationBackdrop = document.getElementById("builderCustomizationBackdrop");
+    const builderCustomizationClose = document.getElementById("builderCustomizationClose");
+    function setBuilderCustomizationOpen(open) {
+      builderCustomizationPanel.classList.toggle("is-open", open);
+      builderCustomizationBackdrop.classList.toggle("is-open", open);
+      builderCustomizationPanel.setAttribute("aria-hidden", String(!open));
+      builderCustomizationBackdrop.setAttribute("aria-hidden", String(!open));
+      builderCustomizationTab.setAttribute("aria-expanded", String(open));
+    }
+    builderCustomizationTab.setAttribute("aria-expanded", "false");
+    builderCustomizationTab.addEventListener("click", () => {
+      blankBuilderScreen.classList.remove("start-page-mode");
+      setBuilderCustomizationOpen(!builderCustomizationPanel.classList.contains("is-open"));
+    });
+    builderCustomizationClose.addEventListener("click", () => setBuilderCustomizationOpen(false));
+    builderCustomizationBackdrop.addEventListener("click", () => setBuilderCustomizationOpen(false));
+    document.getElementById("builderStartPageTab").addEventListener("click", () => setBuilderCustomizationOpen(false));
     function setMenuOpen(open) {
       document.body.classList.toggle("menu-open", open);
       menuButton.setAttribute("aria-expanded", String(open));
