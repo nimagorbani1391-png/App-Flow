@@ -653,10 +653,13 @@
       overflow-y:auto; overscroll-behavior:contain;
       border:1px solid #e3ebf6; border-bottom:0; border-radius:22px 22px 0 0;
       background:#fff; box-shadow:0 -12px 38px rgba(23,58,102,.16);
-      transform:translateY(calc(100% + 50px)); visibility:hidden;
-      transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility .38s;
+      transform:translate3d(0,calc(100% + 50px),0); opacity:.98; visibility:hidden;
+      will-change:transform;
+      transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s ease,visibility .55s;
     }
-    .builder-customization-panel.is-open { transform:translateY(0); visibility:visible; }
+    .builder-customization-panel.is-open {
+      transform:translate3d(0,0,0); opacity:1; visibility:visible;
+    }
     .builder-customization-handle { width:42px; height:4px; margin:11px auto 16px; border-radius:8px; background:#c8d6e8; }
     .builder-customization-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:15px; border-bottom:1px solid #edf1f7; }
     .builder-customization-title { margin:0; color:#26364a; font:800 17px Vazir,Tahoma,sans-serif; }
