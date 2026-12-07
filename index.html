@@ -124,6 +124,7 @@
     @media (max-width:380px) { .compression-about-content { left:12px; right:12px; padding-inline:12px; font-size:13px; } .compression-about-content.is-open { padding:10px 12px; } }
     .my-projects-screen { display:none; position:fixed; inset:0; z-index:32; background:#fff; }
     .my-projects-screen.active { display:block; }
+    .my-projects-title { position:absolute; top:18px; left:12px; right:12px; margin:0; color:#3478d4; font-family:"Vazir",Tahoma,sans-serif; font-size:clamp(20px,5.5vw,27px); font-weight:800; line-height:1.5; text-align:center; direction:rtl; text-shadow:0 1px 0 #2866b8, 0 2px 0 #245da9, 0 3px 0 #1f5295, 0 4px 0 #194783, 0 5px 8px rgba(30,85,155,.28); }
     .my-files-screen { display:none; position:fixed; inset:0; z-index:30; background:#fff; }
     .my-files-screen.active { display:block; }
     .my-files-add-button { position:absolute; top:16px; right:16px; width:160px; height:48px; display:flex; align-items:center; justify-content:center; gap:9px; border:0; border-radius:10px; background:#3478d4; color:#fff; font:700 16px "Vazir",Tahoma,sans-serif; box-shadow:0 3px 9px rgba(25,73,132,.18); cursor:pointer; }
@@ -954,7 +955,7 @@
     </div>
   </div>
   </main>
-<main class="my-projects-screen" id="myProjectsScreen" aria-label="پروژه‌های من" aria-hidden="true"></main>
+<main class="my-projects-screen" id="myProjectsScreen" aria-label="پروژه‌های من" aria-hidden="true"><h1 class="my-projects-title">پروژه های من | My Project</h1></main>
 <main class="compression-screen" id="compressionScreen" aria-label="فشرده‌ساز حرفه‌ای" aria-hidden="true">
   <h1 class="compression-title">فشرده ساز حرفه ای</h1>
   <div class="compression-animation-overlay" id="compressionAnimationOverlay" hidden aria-hidden="true">
