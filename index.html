@@ -122,6 +122,8 @@
     @keyframes compression-type-caret { 50% { opacity:0; } }
     @media (prefers-reduced-motion: reduce) { .compression-about-content, .compression-about-content.is-open { transition:none; transform:none; } .compression-about-content p.typing::after { animation:none; } }
     @media (max-width:380px) { .compression-about-content { left:12px; right:12px; padding-inline:12px; font-size:13px; } .compression-about-content.is-open { padding:10px 12px; } }
+    .my-projects-screen { display:none; position:fixed; inset:0; z-index:32; background:#fff; }
+    .my-projects-screen.active { display:block; }
     .my-files-screen { display:none; position:fixed; inset:0; z-index:30; background:#fff; }
     .my-files-screen.active { display:block; }
     .my-files-add-button { position:absolute; top:16px; right:16px; width:160px; height:48px; display:flex; align-items:center; justify-content:center; gap:9px; border:0; border-radius:10px; background:#3478d4; color:#fff; font:700 16px "Vazir",Tahoma,sans-serif; box-shadow:0 3px 9px rgba(25,73,132,.18); cursor:pointer; }
@@ -929,10 +931,10 @@
     <span class="project-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
     <span>ساخت پروژه جدید</span>
   </button>
-  <div class="project-tile">
+  <button class="project-tile" id="myProjectsButton" type="button">
     <span class="project-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4l2 2h6a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M3.5 10h17"/></svg></span>
     <span>پروژه های من</span>
-  </div>
+  </button>
   <button class="project-tile" id="myFilesButton" type="button">
     <span class="project-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4l2 2h6a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M3.5 10h17"/></svg></span>
     <span>فایل های من</span>
@@ -952,6 +954,7 @@
     </div>
   </div>
   </main>
+<main class="my-projects-screen" id="myProjectsScreen" aria-label="پروژه‌های من" aria-hidden="true"></main>
 <main class="compression-screen" id="compressionScreen" aria-label="فشرده‌ساز حرفه‌ای" aria-hidden="true">
   <h1 class="compression-title">فشرده ساز حرفه ای</h1>
   <div class="compression-animation-overlay" id="compressionAnimationOverlay" hidden aria-hidden="true">
@@ -1168,6 +1171,8 @@
     const menuBackdrop = document.getElementById("menuBackdrop");
     const menuPanel = document.getElementById("menuPanel");
     const homeScreen = document.getElementById("homeScreen");
+    const myProjectsButton = document.getElementById("myProjectsButton");
+    const myProjectsScreen = document.getElementById("myProjectsScreen");
     const myFilesButton = document.getElementById("myFilesButton");
     const myFilesScreen = document.getElementById("myFilesScreen");
     const professionalCompressionButton = document.getElementById("professionalCompressionButton");
@@ -1388,6 +1393,8 @@
       sessionStorage.removeItem(builderSessionKey);
       aboutScreen.classList.remove("active");
       aboutScreen.setAttribute("aria-hidden", "true");
+      myProjectsScreen.classList.remove("active");
+      myProjectsScreen.setAttribute("aria-hidden", "true");
       myFilesScreen.classList.remove("active");
       compressionScreen.classList.remove("active");
       compressionScreen.setAttribute("aria-hidden", "true");
@@ -1739,6 +1746,18 @@
       compressionScreen.setAttribute("aria-hidden", "false");
       history.pushState({ page: "compression" }, "");
     });
+    myProjectsButton.addEventListener("click", () => {
+      sessionStorage.removeItem(builderSessionKey);
+      setMenuOpen(false);
+      homeScreen.classList.add("hidden");
+      myFilesScreen.classList.remove("active");
+      myFilesScreen.setAttribute("aria-hidden", "true");
+      compressionScreen.classList.remove("active");
+      compressionScreen.setAttribute("aria-hidden", "true");
+      myProjectsScreen.classList.add("active");
+      myProjectsScreen.setAttribute("aria-hidden", "false");
+      history.pushState({ page: "my-projects" }, "");
+    });
     myFilesButton.addEventListener("click", () => {
       sessionStorage.removeItem(builderSessionKey);
       homeScreen.classList.add("hidden");
@@ -1772,6 +1791,8 @@
       history.pushState({ page: "builder" }, "");
     });
     window.addEventListener("popstate", event => {
+      myProjectsScreen.classList.remove("active");
+      myProjectsScreen.setAttribute("aria-hidden", "true");
       if (!event.state || event.state.page !== "builder") sessionStorage.removeItem(builderSessionKey);
       if (event.state && event.state.page === "about") {
         homeScreen.classList.add("hidden");
