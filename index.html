@@ -1342,10 +1342,12 @@
     const versionCode = document.getElementById("versionCode");
     const saveProjectInfoButton = document.getElementById("saveProjectInfoButton");
     const blankBuilderScreen = document.getElementById("blankBuilderScreen");
+    const builderSessionKey = "appFlowActiveBuilder";
     const projectSuccessMessage = document.getElementById("projectSuccessMessage");
     document.querySelector(".info-title").textContent = "اطلاعات پروژه";
 
     function showHomeScreen() {
+      sessionStorage.removeItem(builderSessionKey);
       aboutScreen.classList.remove("active");
       aboutScreen.setAttribute("aria-hidden", "true");
       myFilesScreen.classList.remove("active");
@@ -1390,6 +1392,7 @@
     }
     function thirtyFiveMs() { return 34; }
     function showAboutScreen() {
+      sessionStorage.removeItem(builderSessionKey);
       setMenuOpen(false);
       homeScreen.classList.add("hidden");
       myFilesScreen.classList.remove("active");
@@ -1409,6 +1412,7 @@
       else showHomeScreen();
     });
     function showProjectInfo() {
+      sessionStorage.removeItem(builderSessionKey);
       homeScreen.classList.add("hidden");
       projectInfoScreen.classList.add("active");
       projectInfoScreen.setAttribute("aria-hidden", "false");
@@ -1575,6 +1579,7 @@
       if (compressionOutputUrl) URL.revokeObjectURL(compressionOutputUrl);
     });
     professionalCompressionButton.addEventListener("click", () => {
+      sessionStorage.removeItem(builderSessionKey);
       homeScreen.classList.add("hidden");
       myFilesScreen.classList.remove("active");
       myFilesScreen.setAttribute("aria-hidden", "true");
@@ -1583,6 +1588,7 @@
       history.pushState({ page: "compression" }, "");
     });
     myFilesButton.addEventListener("click", () => {
+      sessionStorage.removeItem(builderSessionKey);
       homeScreen.classList.add("hidden");
       myFilesScreen.classList.add("active");
       myFilesScreen.setAttribute("aria-hidden", "false");
@@ -1608,11 +1614,13 @@
       projectInfoScreen.setAttribute("aria-hidden", "true");
       blankBuilderScreen.classList.add("active");
       blankBuilderScreen.setAttribute("aria-hidden", "false");
+      sessionStorage.setItem(builderSessionKey, "true");
       projectSuccessMessage.classList.add("show");
       window.setTimeout(() => projectSuccessMessage.classList.remove("show"), 1500);
       history.pushState({ page: "builder" }, "");
     });
     window.addEventListener("popstate", event => {
+      if (!event.state || event.state.page !== "builder") sessionStorage.removeItem(builderSessionKey);
       if (event.state && event.state.page === "about") {
         homeScreen.classList.add("hidden");
         aboutScreen.classList.add("active");
@@ -1657,6 +1665,14 @@
         showHomeScreen();
       }
     });
+    if (sessionStorage.getItem(builderSessionKey) === "true") {
+      homeScreen.classList.add("hidden");
+      projectInfoScreen.classList.remove("active");
+      projectInfoScreen.setAttribute("aria-hidden", "true");
+      blankBuilderScreen.classList.add("active");
+      blankBuilderScreen.setAttribute("aria-hidden", "false");
+      history.replaceState({ page: "builder" }, "");
+    }
     const builderElementsList = document.getElementById("builderElementsList");
     const builderDeleteElement = document.getElementById("builderDeleteElement");
     const textElementItem = builderElementsList.querySelector(".builder-element-item");
