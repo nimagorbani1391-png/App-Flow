@@ -1699,6 +1699,33 @@
     let activePhoneDrag = null;
     let selectedPhoneElement = null;
     const updateDeleteButton = () => { builderDeleteElement.disabled = !selectedPhoneElement; };
+    const builderElementsStorageKey = "appFlowBuilderElements_v1";
+    const saveBuilderElements = () => {
+      try {
+        const elements = Array.from(phoneScreen.querySelectorAll(".phone-added-item")).map(element => ({
+          className: element.className.replace(/\s*phone-element-selected\s*/g, " ").replace(/\s*is-dragging\s*/g, " ").trim(),
+          text: element.textContent,
+          style: element.style.cssText
+        }));
+        localStorage.setItem(builderElementsStorageKey, JSON.stringify(elements));
+      } catch (error) {}
+    };
+    const restoreBuilderElements = () => {
+      try {
+        const savedElements = JSON.parse(localStorage.getItem(builderElementsStorageKey) || "[]");
+        if (!Array.isArray(savedElements)) return;
+        savedElements.forEach(saved => {
+          if (!saved || typeof saved.text !== "string" || typeof saved.className !== "string") return;
+          const element = document.createElement("div");
+          element.className = saved.className;
+          if (!element.classList.contains("phone-added-item")) return;
+          element.textContent = saved.text;
+          if (typeof saved.style === "string") element.style.cssText = saved.style;
+          phoneScreen.appendChild(element);
+        });
+      } catch (error) {}
+    };
+    restoreBuilderElements();
     document.addEventListener("pointerdown", event => {
       if (event.target.closest("#builderDeleteElement, #builderCustomizationTab")) return;
       const selectedElement = event.target.closest(selectablePhoneElement);
@@ -1742,6 +1769,7 @@
       if (!activePhoneDrag || (event && event.pointerId !== activePhoneDrag.pointerId)) return;
       activePhoneDrag.element.classList.remove("is-dragging");
       activePhoneDrag = null;
+      saveBuilderElements();
     };
     document.addEventListener("pointerup", finishPhoneDrag);
     document.addEventListener("pointercancel", finishPhoneDrag);
@@ -1775,6 +1803,7 @@
       const existingTextElements = phoneScreen.querySelectorAll(".phone-sample-text").length;
       textElement.style.top = (50 + existingTextElements * 42) + "px";
       phoneScreen.appendChild(textElement);
+      saveBuilderElements();
       phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => element.classList.remove("phone-element-selected"));
       textElement.classList.add("phone-element-selected");
       selectedPhoneElement = textElement;
@@ -1784,6 +1813,7 @@
     builderDeleteElement.addEventListener("click", () => {
       if (!selectedPhoneElement || !phoneScreen.contains(selectedPhoneElement)) return;
       selectedPhoneElement.remove();
+      saveBuilderElements();
       selectedPhoneElement = null;
       updateDeleteButton();
     });
