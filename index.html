@@ -1666,7 +1666,7 @@
     let selectedPhoneElement = null;
     const updateDeleteButton = () => { builderDeleteElement.disabled = !selectedPhoneElement; };
     document.addEventListener("pointerdown", event => {
-      if (event.target.closest("#builderDeleteElement")) return;
+      if (event.target.closest("#builderDeleteElement, #builderCustomizationTab")) return;
       const selectedElement = event.target.closest(selectablePhoneElement);
       const insidePhone = selectedElement && phoneScreen.contains(selectedElement);
       phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => element.classList.remove("phone-element-selected"));
@@ -1904,6 +1904,11 @@
     }
     builderCustomizationTab.setAttribute("aria-expanded", "false");
     builderCustomizationTab.addEventListener("click", () => {
+      if (!selectedPhoneElement || !phoneScreen.contains(selectedPhoneElement)) {
+        setBuilderCustomizationOpen(false);
+        window.alert("اول یک عنصر را انتخاب کن!");
+        return;
+      }
       blankBuilderScreen.classList.remove("start-page-mode");
       setBuilderCustomizationOpen(!builderCustomizationPanel.classList.contains("is-open"));
     });
