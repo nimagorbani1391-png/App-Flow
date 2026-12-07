@@ -1575,8 +1575,25 @@
     compressionUploadBox.addEventListener("click", () => compressionFileInput.click());
     let compressionFflatePromise = null;
     let compressionOxipngPromise = null;
+    let compressionQpdfPromise = null;
     const loadCompressionFflate = () => compressionFflatePromise ||= import("https://esm.sh/fflate@0.8.3");
     const loadCompressionOxipng = () => compressionOxipngPromise ||= import("https://esm.sh/oxipng-ts@0.1.1");
+    const loadCompressionQpdf = () => compressionQpdfPromise ||= (async () => {
+      const module = await import("https://esm.sh/@neslinesli93/qpdf-wasm@0.3.1");
+      const createModule = module.default || module;
+      return createModule({
+        noInitialRun: true,
+        locateFile: () => "https://cdn.jsdelivr.net/npm/@neslinesli93/qpdf-wasm@0.3.1/dist/qpdf.wasm"
+      });
+    })();
+    const hasPdfDigitalSignature = bytes => {
+      const marker = new TextEncoder().encode("/ByteRange");
+      outer: for (let i = 0; i <= bytes.length - marker.length; i++) {
+        for (let j = 0; j < marker.length; j++) if (bytes[i + j] !== marker[j]) continue outer;
+        return true;
+      }
+      return false;
+    };
     const compressionArchiveExtensions = new Set(["zip","docx","xlsx","pptx","odt","ods","epub"]);
     const compressionAlreadyPackedExtensions = new Set(["jpg","jpeg","webp","gif","avif","mp4","m4v","mov","mkv","webm","mp3","aac","ogg","opus","flac","7z","rar","gz","bz2","xz","zst"]);
     const compressionTextExtensions = new Set(["txt","csv","json","xml","html","htm","css","js","mjs","ts","md","log","svg","yaml","yml"]);
@@ -1647,10 +1664,43 @@
           }
           optimizedBytes = fflate.zipSync(rebuiltEntries, { level: 9, mem: 12 });
           engineStatus = "محتوای داخلی آرشیو بدون تغییر داده‌ها، با تنظیمات فشرده‌سازی حداکثری بازسازی شد.";
-        } else if (compressionAlreadyPackedExtensions.has(fileExtension) || ["pdf","doc"].includes(fileExtension)) {
+        } else if (fileExtension === "pdf") {
+          if (hasPdfDigitalSignature(inputBytes)) {
+            optimizedBytes = inputBytes;
+            engineStatus = "این PDF دارای امضای دیجیتال است؛ برای جلوگیری از باطل‌شدن امضا، فایل اصلی بدون تغییر نگه داشته شد.";
+          } else {
+            compressionStatus.textContent = "موتور QPDF در حال بازفشرده‌سازی Lossless ساختار PDF است…";
+            const qpdf = await loadCompressionQpdf();
+            const inputPath = "/appflow-input.pdf";
+            const outputPath = "/appflow-output.pdf";
+            try {
+              qpdf.FS.writeFile(inputPath, inputBytes);
+              qpdf.callMain([
+                inputPath,
+                "--compress-streams=y",
+                "--decode-level=generalized",
+                "--recompress-flate",
+                "--compression-level=9",
+                "--object-streams=generate",
+                outputPath
+              ]);
+              const pdfOutput = qpdf.FS.readFile(outputPath);
+              if (!pdfOutput || pdfOutput.length < 5 ||
+                  pdfOutput[0] !== 37 || pdfOutput[1] !== 80 || pdfOutput[2] !== 68 ||
+                  pdfOutput[3] !== 70 || pdfOutput[4] !== 45) {
+                throw new Error("خروجی PDF معتبر تولید نشد.");
+              }
+              optimizedBytes = new Uint8Array(pdfOutput);
+              engineStatus = "ساختار و جریان‌های PDF با QPDF و فشرده‌سازی سطح ۹ بازسازی شدند؛ داده‌های تصویری بدون تبدیل افت‌دار حفظ شدند.";
+            } finally {
+              try { qpdf.FS.unlink(inputPath); } catch (error) {}
+              try { qpdf.FS.unlink(outputPath); } catch (error) {}
+            }
+          }
+        } else if (compressionAlreadyPackedExtensions.has(fileExtension) || fileExtension === "doc") {
           optimizedBytes = inputBytes;
-          engineStatus = ["pdf","doc"].includes(fileExtension)
-            ? "برای حفظ کامل ساختار و محتوای این سند، نسخه اصلی بدون تغییر نگه داشته شد؛ موتور بهینه‌سازی تخصصی Lossless این قالب هنوز فعال نیست."
+          engineStatus = fileExtension === "doc"
+            ? "برای حفظ کامل ساختار سند، نسخه اصلی بدون تغییر نگه داشته شد؛ موتور تخصصی این قالب هنوز فعال نیست."
             : "این قالب معمولاً از قبل فشرده است؛ برای جلوگیری از افزایش حجم یا تغییر کیفیت، فایل اصلی بدون تغییر نگه داشته شد.";
         } else {
           const fflate = await loadCompressionFflate();
