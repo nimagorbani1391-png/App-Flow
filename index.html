@@ -1851,6 +1851,7 @@
       const reader = new FileReader();
       reader.onload = () => {
         startPageImagePreview.src = reader.result;
+        saveStartPageSettings();
         startPageImagePreview.hidden = false;
         startPageImageCard.querySelector("span").hidden = true;
         startPageImageCard.querySelector("svg").hidden = true;
@@ -1864,16 +1865,67 @@
     const startPageFontSizeValue = document.getElementById("startPageFontSizeValue");
     startPageTextInput.addEventListener("input", () => {
       startPageTextPreview.textContent = startPageTextInput.value || "پیش‌نمایش متن اینجا نمایش داده می‌شود";
+      saveStartPageSettings();
     });
     startPageFontSize.addEventListener("input", () => {
       startPageFontSizeValue.value = `${startPageFontSize.value}px`;
       blankBuilderScreen.style.setProperty("--start-page-font-size", `${startPageFontSize.value}px`);
+      saveStartPageSettings();
     });
     const startPageDuration = document.getElementById("startPageDuration");
     const startPageDurationValue = document.getElementById("startPageDurationValue");
+    const startPageStorageKey = "appFlowStartPage_v1";
+    const saveStartPageSettings = () => {
+      try {
+        localStorage.setItem(startPageStorageKey, JSON.stringify({
+          image: startPageImagePreview.hidden ? "" : startPageImagePreview.src,
+          text: startPageTextInput.value,
+          fontSize: startPageFontSize.value,
+          duration: startPageDuration.value,
+          textColor: startPageTextPreview.style.color,
+          backgroundColor: startPageTextPreview.style.backgroundColor
+        }));
+      } catch (error) {}
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(startPageStorageKey) || "null");
+      if (saved && typeof saved === "object") {
+        if (typeof saved.text === "string") startPageTextInput.value = saved.text;
+        startPageTextPreview.textContent = startPageTextInput.value || "پیش‌نمایش متن اینجا نمایش داده می‌شود";
+        if (saved.fontSize) startPageFontSize.value = saved.fontSize;
+        startPageFontSizeValue.value = startPageFontSize.value + "px";
+        blankBuilderScreen.style.setProperty("--start-page-font-size", startPageFontSize.value + "px");
+        if (saved.duration) startPageDuration.value = saved.duration;
+        startPageDurationValue.value = startPageDuration.value + " ثانیه";
+        blankBuilderScreen.style.setProperty("--start-page-display-duration", startPageDuration.value + "s");
+        if (saved.textColor) {
+          startPageTextPreview.style.color = saved.textColor;
+          const square = document.querySelector(".start-page-lower-square");
+          square.style.backgroundColor = saved.textColor;
+          square.style.borderColor = saved.textColor;
+          square.style.color = "#fff";
+        }
+        if (saved.backgroundColor) {
+          startPageTextPreview.style.backgroundColor = saved.backgroundColor;
+          blankBuilderScreen.style.setProperty("--start-page-background-color", saved.backgroundColor);
+          const square = document.querySelector(".start-page-lower-bg-square");
+          square.style.backgroundColor = saved.backgroundColor;
+          square.style.borderColor = saved.backgroundColor;
+          square.style.color = "#fff";
+        }
+        if (typeof saved.image === "string" && saved.image.startsWith("data:image/")) {
+          startPageImagePreview.src = saved.image;
+          startPageImagePreview.hidden = false;
+          startPageImageCard.querySelector("span").hidden = true;
+          startPageImageCard.querySelector("svg").hidden = true;
+          startPageImageCard.setAttribute("aria-label", "تغییر تصویر صفحه شروع");
+        }
+      }
+    } catch (error) {}
     startPageDuration.addEventListener("input", () => {
       startPageDurationValue.value = `${startPageDuration.value} ثانیه`;
       blankBuilderScreen.style.setProperty("--start-page-display-duration", `${startPageDuration.value}s`);
+      saveStartPageSettings();
     });
     const startPageColorModal = document.getElementById("startPageColorModal");
     const startPageColorWheel = document.getElementById("startPageColorWheel");
@@ -1955,6 +2007,7 @@
         backgroundColorSquare.style.borderColor = pendingStartPageColor;
         backgroundColorSquare.style.color = "#fff";
       }
+      saveStartPageSettings();
       startPageColorModal.classList.remove("is-open");
       startPageColorModal.setAttribute("aria-hidden","true");
     });
