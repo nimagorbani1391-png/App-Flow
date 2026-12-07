@@ -1647,6 +1647,11 @@
           }
           optimizedBytes = fflate.zipSync(rebuiltEntries, { level: 9, mem: 12 });
           engineStatus = "محتوای داخلی آرشیو بدون تغییر داده‌ها، با تنظیمات فشرده‌سازی حداکثری بازسازی شد.";
+        } else if (compressionAlreadyPackedExtensions.has(fileExtension) || ["pdf","doc"].includes(fileExtension)) {
+          optimizedBytes = inputBytes;
+          engineStatus = ["pdf","doc"].includes(fileExtension)
+            ? "برای حفظ کامل ساختار و محتوای این سند، نسخه اصلی بدون تغییر نگه داشته شد؛ موتور بهینه‌سازی تخصصی Lossless این قالب هنوز فعال نیست."
+            : "این قالب معمولاً از قبل فشرده است؛ برای جلوگیری از افزایش حجم یا تغییر کیفیت، فایل اصلی بدون تغییر نگه داشته شد.";
         } else {
           const fflate = await loadCompressionFflate();
           compressionStatus.textContent = "در حال فشرده‌سازی بدون افت اطلاعات با سطح ۹…";
