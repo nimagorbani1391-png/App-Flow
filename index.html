@@ -1719,20 +1719,62 @@
     let activePhoneDrag = null;
     let selectedPhoneElement = null;
     const updateDeleteButton = () => { builderDeleteElement.disabled = !selectedPhoneElement; };
+    const builderDataDatabaseName = "AppFlowBuilderData";
+    let builderDataDatabasePromise;
+    function openBuilderDataDatabase() {
+      if (builderDataDatabasePromise) return builderDataDatabasePromise;
+      builderDataDatabasePromise = new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return reject(new Error("IndexedDB پشتیبانی نمی‌شود."));
+        const request = indexedDB.open(builderDataDatabaseName, 1);
+        request.onupgradeneeded = () => {
+          const database = request.result;
+          if (!database.objectStoreNames.contains("data")) database.createObjectStore("data", { keyPath: "key" });
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error("بازکردن حافظه پروژه ناموفق بود."));
+      });
+      return builderDataDatabasePromise;
+    }
+    async function readBuilderData(key) {
+      const database = await openBuilderDataDatabase();
+      return new Promise((resolve, reject) => {
+        const request = database.transaction("data", "readonly").objectStore("data").get(key);
+        request.onsuccess = () => resolve(request.result ? request.result.value : null);
+        request.onerror = () => reject(request.error);
+      });
+    }
+    async function writeBuilderData(key, value) {
+      const database = await openBuilderDataDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction("data", "readwrite");
+        transaction.objectStore("data").put({ key, value });
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error || new Error("ذخیره‌سازی ناموفق بود."));
+      });
+    }
     const builderElementsStorageKey = "appFlowBuilderElements_v1";
-    const saveBuilderElements = () => {
+    const saveBuilderElements = async () => {
+      const elements = Array.from(phoneScreen.querySelectorAll(".phone-added-item")).map(element => ({
+        className: element.className.replace(/\s*phone-element-selected\s*/g, " ").replace(/\s*is-dragging\s*/g, " ").trim(),
+        text: element.textContent,
+        style: element.style.cssText
+      }));
       try {
-        const elements = Array.from(phoneScreen.querySelectorAll(".phone-added-item")).map(element => ({
-          className: element.className.replace(/\s*phone-element-selected\s*/g, " ").replace(/\s*is-dragging\s*/g, " ").trim(),
-          text: element.textContent,
-          style: element.style.cssText
-        }));
-        localStorage.setItem(builderElementsStorageKey, JSON.stringify(elements));
+        await writeBuilderData("builderElements", elements);
+        localStorage.removeItem(builderElementsStorageKey);
       } catch (error) {}
     };
-    const restoreBuilderElements = () => {
+    const restoreBuilderElements = async () => {
       try {
-        const savedElements = JSON.parse(localStorage.getItem(builderElementsStorageKey) || "[]");
+        let savedElements = await readBuilderData("builderElements");
+        if (!Array.isArray(savedElements)) {
+          savedElements = JSON.parse(localStorage.getItem(builderElementsStorageKey) || "[]");
+          if (Array.isArray(savedElements) && savedElements.length) {
+            await writeBuilderData("builderElements", savedElements);
+            localStorage.removeItem(builderElementsStorageKey);
+          }
+        }
         if (!Array.isArray(savedElements)) return;
         savedElements.forEach(saved => {
           if (!saved || typeof saved.text !== "string" || typeof saved.className !== "string") return;
@@ -1848,16 +1890,15 @@
         startPageImageInput.value = "";
         return;
       }
-      const reader = new FileReader();
-      reader.onload = () => {
-        startPageImagePreview.src = reader.result;
-        startPageImagePreview.hidden = false;
-        startPageImageCard.querySelector("span").hidden = true;
-        saveStartPageSettings();
-        startPageImageCard.querySelector("svg").hidden = true;
-        startPageImageCard.setAttribute("aria-label", "تغییر تصویر صفحه شروع");
-      };
-      reader.readAsDataURL(file);
+      startPageImageBlob = file;
+      if (startPageImageObjectUrl) URL.revokeObjectURL(startPageImageObjectUrl);
+      startPageImageObjectUrl = URL.createObjectURL(file);
+      startPageImagePreview.src = startPageImageObjectUrl;
+      startPageImagePreview.hidden = false;
+      startPageImageCard.querySelector("span").hidden = true;
+      startPageImageCard.querySelector("svg").hidden = true;
+      startPageImageCard.setAttribute("aria-label", "تغییر تصویر صفحه شروع");
+      saveStartPageSettings();
     });
     const startPageTextInput = document.getElementById("startPageTextInput");
     const startPageTextPreview = document.getElementById("startPageTextPreview");
@@ -1875,21 +1916,37 @@
     const startPageDuration = document.getElementById("startPageDuration");
     const startPageDurationValue = document.getElementById("startPageDurationValue");
     const startPageStorageKey = "appFlowStartPage_v1";
-    const saveStartPageSettings = () => {
+    let startPageImageBlob = null;
+    let startPageImageObjectUrl = null;
+    const saveStartPageSettings = async () => {
       try {
-        localStorage.setItem(startPageStorageKey, JSON.stringify({
-          image: startPageImagePreview.hidden ? "" : startPageImagePreview.src,
+        await writeBuilderData("startPageSettings", {
+          imageBlob: startPageImagePreview.hidden ? null : startPageImageBlob,
           text: startPageTextInput.value,
           fontSize: startPageFontSize.value,
           duration: startPageDuration.value,
           textColor: startPageTextPreview.style.color,
           backgroundColor: startPageTextPreview.style.backgroundColor
-        }));
+        });
+        localStorage.removeItem(startPageStorageKey);
       } catch (error) {}
     };
-    try {
-      const saved = JSON.parse(localStorage.getItem(startPageStorageKey) || "null");
-      if (saved && typeof saved === "object") {
+    (async () => {
+      try {
+        let saved = await readBuilderData("startPageSettings");
+        if (!saved) {
+          const legacy = JSON.parse(localStorage.getItem(startPageStorageKey) || "null");
+          if (legacy && typeof legacy === "object") {
+            saved = { ...legacy, imageBlob: null };
+            if (typeof legacy.image === "string" && legacy.image.startsWith("data:image/")) {
+              const response = await fetch(legacy.image);
+              saved.imageBlob = await response.blob();
+            }
+            await writeBuilderData("startPageSettings", saved);
+            localStorage.removeItem(startPageStorageKey);
+          }
+        }
+        if (!saved || typeof saved !== "object") return;
         if (typeof saved.text === "string") startPageTextInput.value = saved.text;
         startPageTextPreview.textContent = startPageTextInput.value || "پیش‌نمایش متن اینجا نمایش داده می‌شود";
         if (saved.fontSize) startPageFontSize.value = saved.fontSize;
@@ -1913,15 +1970,18 @@
           square.style.borderColor = saved.backgroundColor;
           square.style.color = "#fff";
         }
-        if (typeof saved.image === "string" && saved.image.startsWith("data:image/")) {
-          startPageImagePreview.src = saved.image;
+        if (saved.imageBlob instanceof Blob) {
+          startPageImageBlob = saved.imageBlob;
+          if (startPageImageObjectUrl) URL.revokeObjectURL(startPageImageObjectUrl);
+          startPageImageObjectUrl = URL.createObjectURL(saved.imageBlob);
+          startPageImagePreview.src = startPageImageObjectUrl;
           startPageImagePreview.hidden = false;
           startPageImageCard.querySelector("span").hidden = true;
           startPageImageCard.querySelector("svg").hidden = true;
           startPageImageCard.setAttribute("aria-label", "تغییر تصویر صفحه شروع");
         }
-      }
-    } catch (error) {}
+      } catch (error) {}
+    })();
     startPageDuration.addEventListener("input", () => {
       startPageDurationValue.value = `${startPageDuration.value} ثانیه`;
       blankBuilderScreen.style.setProperty("--start-page-display-duration", `${startPageDuration.value}s`);
