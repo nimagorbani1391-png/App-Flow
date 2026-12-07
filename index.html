@@ -665,6 +665,8 @@
     .builder-customization-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:15px; border-bottom:2px solid #3478d4; }
     .builder-customization-title { margin:0; color:#26364a; font:800 17px Vazir,Tahoma,sans-serif; }
     .builder-customization-close { width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:9px; background:#f1f5fa; color:#52647a; font-size:22px; cursor:pointer; }
+    .builder-customization-actions { display:flex; gap:12px; width:100%; margin:18px auto 0; }
+    .builder-customization-action { flex:1; min-width:0; min-height:46px; border:1.5px solid #3478d4; border-radius:10px; background:#3478d4; color:#fff; font:700 14px Vazir,Tahoma,sans-serif; cursor:pointer; }
     .builder-customization-size-control { width:min(100%,360px); margin:24px auto 0; }
     .builder-customization-size-label { display:block; margin-bottom:13px; color:#26364a; font:700 14px Vazir,Tahoma,sans-serif; text-align:center; }
     .builder-customization-size-slider { display:block; width:100%; height:6px; margin:0; accent-color:#3478d4; cursor:pointer; }
@@ -1057,6 +1059,10 @@
         <h2 class="builder-customization-title">شخصی سازی</h2>
         <button class="builder-customization-close" id="builderCustomizationClose" type="button" aria-label="بستن پنل">×</button>
       </header>
+      <div class="builder-customization-actions">
+        <button class="builder-customization-action" type="button">رنگ ها</button>
+        <button class="builder-customization-action" type="button">اندازه ها</button>
+      </div>
     </section>
     <div class="blank-builder-bottom-bar"><button class="blank-builder-tab-performance" id="builderPerformanceTab" type="button">عملکرد</button><button class="blank-builder-tab-performance" id="builderCustomizationTab" type="button">شخصی سازی</button><button class="blank-builder-tab-performance" id="builderStartPageTab" type="button">صفحه شروع</button></div></main>
 
