@@ -643,28 +643,33 @@
     .blank-builder-tab-performance + .blank-builder-tab-performance { margin-right:8px; }
 
     .builder-customization-backdrop {
-      position:absolute; inset:64px 0 48px; z-index:10;
-      background:rgba(18,35,58,.18); opacity:0; visibility:hidden;
+      position:fixed; inset:0; z-index:40;
+      background:rgba(18,35,58,.24); opacity:0; visibility:hidden;
       pointer-events:none; transition:opacity .28s ease,visibility .28s ease;
     }
     .builder-customization-backdrop.is-open { opacity:1; visibility:visible; pointer-events:auto; }
     .builder-customization-panel {
-      position:absolute; right:0; bottom:48px; left:0; z-index:11;
-      height:min(76dvh,680px); min-height:300px; padding:0 18px 24px;
+      position:fixed; inset:0; z-index:41;
+      width:100%; height:100dvh; min-height:0; padding:env(safe-area-inset-top,0px) 20px calc(24px + env(safe-area-inset-bottom,0px));
       overflow-y:auto; overscroll-behavior:contain;
-      border:1px solid #e3ebf6; border-bottom:0; border-radius:22px 22px 0 0;
-      background:#fff; box-shadow:0 -12px 38px rgba(23,58,102,.16);
-      transform:translate3d(0,calc(100% + 50px),0); opacity:.98; visibility:hidden;
+      border:0; border-radius:0;
+      background:#fff; box-shadow:none;
+      transform:translate3d(0,100%,0); opacity:.98; visibility:hidden;
       will-change:transform;
       transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s ease,visibility .55s;
     }
     .builder-customization-panel.is-open {
       transform:translate3d(0,0,0); opacity:1; visibility:visible;
     }
-    .builder-customization-handle { width:42px; height:4px; margin:11px auto 16px; border-radius:8px; background:#c8d6e8; }
-    .builder-customization-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:15px; border-bottom:1px solid #edf1f7; }
+    .builder-customization-handle { width:42px; height:4px; margin:13px auto 18px; border-radius:8px; background:#c8d6e8; }
+    .builder-customization-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:15px; border-bottom:2px solid #3478d4; }
     .builder-customization-title { margin:0; color:#26364a; font:800 17px Vazir,Tahoma,sans-serif; }
     .builder-customization-close { width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:9px; background:#f1f5fa; color:#52647a; font-size:22px; cursor:pointer; }
+    .builder-customization-size-control { width:min(100%,360px); margin:24px auto 0; }
+    .builder-customization-size-label { display:block; margin-bottom:13px; color:#26364a; font:700 14px Vazir,Tahoma,sans-serif; text-align:center; }
+    .builder-customization-size-slider { display:block; width:100%; height:6px; margin:0; accent-color:#3478d4; cursor:pointer; }
+    .builder-customization-divider { width:100%; height:0; margin:25px 0 20px; border:0; border-top:1.5px solid #9bb8dc; }
+    .builder-customization-color-button { display:block; width:min(100%,360px); min-height:46px; margin:0 auto; border:1.5px solid #3478d4; border-radius:9px; background:#3478d4; color:#fff; font:700 14px Vazir,Tahoma,sans-serif; cursor:pointer; }
     .blank-builder-bottom-bar { z-index:12; }
     @media (prefers-reduced-motion:reduce) {
       .builder-customization-backdrop,.builder-customization-panel { transition:none; }
@@ -1052,6 +1057,12 @@
         <h2 class="builder-customization-title">شخصی سازی</h2>
         <button class="builder-customization-close" id="builderCustomizationClose" type="button" aria-label="بستن پنل">×</button>
       </header>
+      <div class="builder-customization-size-control">
+        <label class="builder-customization-size-label" for="builderCustomizationSize">اندازه</label>
+        <input class="builder-customization-size-slider" id="builderCustomizationSize" type="range" min="1" max="100" value="50" aria-label="اندازه">
+      </div>
+      <hr class="builder-customization-divider">
+      <button class="builder-customization-color-button" id="builderCustomizationColor" type="button">انتخاب رنگ</button>
     </section>
     <div class="blank-builder-bottom-bar"><button class="blank-builder-tab-performance" id="builderPerformanceTab" type="button">عملکرد</button><button class="blank-builder-tab-performance" id="builderCustomizationTab" type="button">شخصی سازی</button><button class="blank-builder-tab-performance" id="builderStartPageTab" type="button">صفحه شروع</button></div></main>
 
