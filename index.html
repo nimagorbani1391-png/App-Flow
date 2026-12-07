@@ -549,6 +549,15 @@
       border-radius:5px;
       background:#202329;
     }
+    .builder-live-preview { position:fixed; inset:0; z-index:100; display:none; flex-direction:column; align-items:center; background:#f3f6fb; }
+    .builder-live-preview.is-open { display:flex; }
+    .builder-live-preview-header { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; width:100%; min-height:58px; padding:8px 16px; background:#3478d4; color:#fff; box-shadow:0 2px 10px rgba(20,40,70,.12); }
+    .builder-live-preview-title { margin:0; font:700 16px Vazir,Tahoma,sans-serif; }
+    .builder-live-preview-back { position:absolute; right:14px; top:9px; width:40px; height:40px; display:grid; place-items:center; border:0; border-radius:9px; background:#fff; color:#3478d4; font-size:25px; cursor:pointer; }
+    .builder-live-preview-stage { flex:1; width:100%; min-height:0; display:flex; align-items:center; justify-content:center; overflow:auto; padding:12px; }
+    .builder-live-preview-phone { position:relative; width:min(300px,calc(100vw - 32px)); height:min(600px,calc(100dvh - 94px)); min-height:280px; padding:5px; border:2px solid #17191d; border-radius:0; background:linear-gradient(90deg,#34383f,#08090b 12%,#25282d 88%,#34383f); box-shadow:0 15px 34px rgba(20,35,60,.18),inset 0 0 0 1px #ffffff38; }
+    .builder-live-preview-phone .android-phone-screen { width:100%; height:100%; }
+    .builder-live-preview-phone .phone-added-item { cursor:default; pointer-events:none; user-select:none; }
     @media (max-width:520px) {
       .android-preview-area { right:110px; }
       .android-phone { width:min(300px, calc(100% - 10px)); height:min(600px, calc(100% - 16px)); border-radius:0; }
@@ -1068,7 +1077,19 @@
         <button class="builder-customization-action" type="button">انیمیشن ها</button>
       </div>
     </section>
-    <div class="blank-builder-bottom-bar"><button class="blank-builder-tab-performance" id="builderPerformanceTab" type="button">عملکرد</button><button class="blank-builder-tab-performance" id="builderCustomizationTab" type="button">شخصی سازی</button><button class="blank-builder-tab-performance" id="builderStartPageTab" type="button">صفحه شروع</button></div></main>
+    <div class="blank-builder-bottom-bar"><button class="blank-builder-tab-performance" id="builderPerformanceTab" type="button">عملکرد</button><button class="blank-builder-tab-performance" id="builderCustomizationTab" type="button">شخصی سازی</button><button class="blank-builder-tab-performance" id="builderStartPageTab" type="button">صفحه شروع</button></div>
+    <section class="builder-live-preview" id="builderLivePreview" aria-hidden="true" aria-label="پیش‌نمایش زنده اپلیکیشن">
+      <header class="builder-live-preview-header">
+        <button class="builder-live-preview-back" id="builderPreviewBack" type="button" aria-label="بازگشت به ساخت">‹</button>
+        <h2 class="builder-live-preview-title">پیش‌نمایش اپلیکیشن</h2>
+      </header>
+      <div class="builder-live-preview-stage">
+        <div class="builder-live-preview-phone">
+          <div class="android-phone-screen" id="builderLivePreviewScreen"></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
   <aside class="menu-panel" id="menuPanel" aria-hidden="true">
@@ -1979,6 +2000,29 @@
     builderCustomizationClose.addEventListener("click", () => setBuilderCustomizationOpen(false));
     builderCustomizationBackdrop.addEventListener("click", () => setBuilderCustomizationOpen(false));
     document.getElementById("builderStartPageTab").addEventListener("click", () => setBuilderCustomizationOpen(false));
+    const builderPreviewButton = document.querySelector(".blank-builder-preview");
+    const builderLivePreview = document.getElementById("builderLivePreview");
+    const builderLivePreviewScreen = document.getElementById("builderLivePreviewScreen");
+    const builderPreviewBack = document.getElementById("builderPreviewBack");
+    function closeBuilderLivePreview() {
+      builderLivePreview.classList.remove("is-open");
+      builderLivePreview.setAttribute("aria-hidden", "true");
+    }
+    builderPreviewButton.addEventListener("click", () => {
+      saveBuilderElements();
+      builderLivePreviewScreen.replaceChildren(...Array.from(phoneScreen.children).map(child => {
+        const copy = child.cloneNode(true);
+        copy.classList?.remove("phone-element-selected", "is-dragging");
+        copy.querySelectorAll?.(".phone-element-selected, .is-dragging").forEach(element => element.classList.remove("phone-element-selected", "is-dragging"));
+        return copy;
+      }));
+      builderLivePreviewScreen.style.cssText = phoneScreen.style.cssText;
+      blankBuilderScreen.classList.remove("start-page-mode");
+      setBuilderCustomizationOpen(false);
+      builderLivePreview.classList.add("is-open");
+      builderLivePreview.setAttribute("aria-hidden", "false");
+    });
+    builderPreviewBack.addEventListener("click", closeBuilderLivePreview);
     function setMenuOpen(open) {
       document.body.classList.toggle("menu-open", open);
       menuButton.setAttribute("aria-expanded", String(open));
@@ -1990,7 +2034,10 @@
     });
     menuBackdrop.addEventListener("click", () => setMenuOpen(false));
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        closeBuilderLivePreview();
+      }
     });
   </script>
 </body>
