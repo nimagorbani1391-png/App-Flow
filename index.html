@@ -1573,6 +1573,29 @@
       return known[ext] || (file.type || "ناشناخته");
     };
     compressionUploadBox.addEventListener("click", () => compressionFileInput.click());
+    let compressionFflatePromise = null;
+    let compressionOxipngPromise = null;
+    const loadCompressionFflate = () => compressionFflatePromise ||= import("https://esm.sh/fflate@0.8.3");
+    const loadCompressionOxipng = () => compressionOxipngPromise ||= import("https://esm.sh/oxipng-ts@0.1.1");
+    const compressionArchiveExtensions = new Set(["zip","docx","xlsx","pptx","odt","ods","epub"]);
+    const compressionAlreadyPackedExtensions = new Set(["jpg","jpeg","webp","gif","avif","mp4","m4v","mov","mkv","webm","mp3","aac","ogg","opus","flac","7z","rar","gz","bz2","xz","zst"]);
+    const compressionTextExtensions = new Set(["txt","csv","json","xml","html","htm","css","js","mjs","ts","md","log","svg","yaml","yml"]);
+    const makeCompressionResult = (blob, fileName, originalSize, status) => {
+      if (compressionOutputUrl) URL.revokeObjectURL(compressionOutputUrl);
+      compressionOutputUrl = URL.createObjectURL(blob);
+      compressionDownload.href = compressionOutputUrl;
+      compressionDownload.download = fileName;
+      compressionDownload.hidden = false;
+      compressionOutputSize.textContent = formatCompressionBytes(blob.size);
+      const difference = originalSize - blob.size;
+      compressionSavedSize.textContent = difference > 0
+        ? formatCompressionBytes(difference) + " کاهش حجم"
+        : difference < 0
+          ? formatCompressionBytes(Math.abs(difference)) + " افزایش حجم"
+          : "بدون تغییر";
+      compressionStatus.textContent = status;
+    };
+    compressionUploadBox.addEventListener("click", () => compressionFileInput.click());
     compressionFileInput.addEventListener("change", async () => {
       const file = compressionFileInput.files && compressionFileInput.files[0];
       if (!file) return;
@@ -1597,33 +1620,56 @@
       compressionOutputSize.textContent = "در حال پردازش…";
       compressionSavedSize.textContent = "—";
       compressionUploadText.textContent = file.name;
-      compressionStatus.textContent = "فشرده‌سازی محلی روی همین دستگاه در حال انجام است…";
+      compressionStatus.textContent = "در حال انتخاب موتور تخصصی و فشرده‌سازی با بالاترین سطح بدون افت اطلاعات…";
       playCompressionAnimation();
-      if (!("CompressionStream" in window)) {
-        compressionOutputSize.textContent = "—";
-        compressionStatus.textContent = "این مرورگر از موتور فشرده‌سازی داخلی پشتیبانی نمی‌کند.";
-        return;
-      }
       try {
-        const gzipStream = file.stream().pipeThrough(new CompressionStream("gzip"));
-        const compressedBlob = await new Response(gzipStream).blob();
-        const outputName = file.name + ".gz";
-        compressionOutputSize.textContent = formatCompressionBytes(compressedBlob.size);
-        const difference = file.size - compressedBlob.size;
-        compressionSavedSize.textContent = difference >= 0
-          ? formatCompressionBytes(difference) + " کاهش حجم"
-          : formatCompressionBytes(Math.abs(difference)) + " افزایش حجم";
-        compressionOutputUrl = URL.createObjectURL(compressedBlob);
-        compressionDownload.href = compressionOutputUrl;
-        compressionDownload.download = outputName;
-        compressionDownload.hidden = false;
-        compressionStatus.textContent = compressedBlob.size < file.size
-          ? "فشرده‌سازی بدون افت اطلاعات انجام شد. خروجی با قالب GZIP ذخیره می‌شود."
-          : "این فایل از قبل فشرده یا کم‌حجم است؛ خروجی GZIP بزرگ‌تر شده است.";
+        let optimizedBytes = null;
+        let outputName = file.name;
+        let outputType = file.type || "application/octet-stream";
+        let engineStatus = "";
+        const inputBytes = new Uint8Array(await file.arrayBuffer());
+
+        if (fileExtension === "png") {
+          compressionStatus.textContent = "موتور Lossless PNG در حال اجرای بهینه‌سازی حداکثری است…";
+          const oxipng = await loadCompressionOxipng();
+          const options = oxipng.Options.maxCompression();
+          optimizedBytes = await oxipng.oxipng(inputBytes, options);
+          engineStatus = "PNG با موتور OxiPNG و بدون تغییر پیکسل‌ها بهینه شد.";
+        } else if (compressionArchiveExtensions.has(fileExtension)) {
+          compressionStatus.textContent = "در حال بازفشرده‌سازی محتوای آرشیو با سطح ۹…";
+          const fflate = await loadCompressionFflate();
+          const entries = fflate.unzipSync(inputBytes);
+          const rebuiltEntries = {};
+          for (const [entryName, entryData] of Object.entries(entries)) {
+            const innerExt = (entryName.split(".").pop() || "").toLowerCase();
+            const storeOnly = compressionAlreadyPackedExtensions.has(innerExt);
+            rebuiltEntries[entryName] = [entryData, { level: storeOnly ? 0 : 9, mem: 12 }];
+          }
+          optimizedBytes = fflate.zipSync(rebuiltEntries, { level: 9, mem: 12 });
+          engineStatus = "محتوای داخلی آرشیو بدون تغییر داده‌ها، با تنظیمات فشرده‌سازی حداکثری بازسازی شد.";
+        } else {
+          const fflate = await loadCompressionFflate();
+          compressionStatus.textContent = "در حال فشرده‌سازی بدون افت اطلاعات با سطح ۹…";
+          optimizedBytes = fflate.gzipSync(inputBytes, { level: 9, mem: 12 });
+          outputName = file.name + ".gz";
+          outputType = "application/gzip";
+          engineStatus = compressionTextExtensions.has(fileExtension)
+            ? "فایل متنی با GZIP سطح ۹ و بدون افت اطلاعات فشرده شد."
+            : "فایل با GZIP سطح ۹ فشرده شد؛ محتوای اصلی بدون تغییر باقی می‌ماند.";
+        }
+
+        const optimizedBlob = new Blob([optimizedBytes], { type: outputType });
+        if (optimizedBlob.size >= file.size) {
+          makeCompressionResult(file, file.name, file.size,
+            "این فایل با روش بدون افت، کوچک‌تر نشد؛ نسخه اصلی بدون تغییر نگه داشته شد تا حجم یا کیفیت بدتر نشود.");
+        } else {
+          makeCompressionResult(optimizedBlob, outputName, file.size, engineStatus);
+        }
       } catch (error) {
         compressionOutputSize.textContent = "—";
         compressionSavedSize.textContent = "—";
-        compressionStatus.textContent = "پردازش فایل انجام نشد. ممکن است فایل برای حافظه این دستگاه بزرگ باشد.";
+        compressionDownload.hidden = true;
+        compressionStatus.textContent = "این فایل با موتور تخصصی فعلی قابل بهینه‌سازی نبود؛ فایل اصلی دست‌نخورده باقی مانده است. جزئیات: " + (error && error.message ? error.message : "خطای ناشناخته");
       }
     });
     window.addEventListener("beforeunload", () => {
