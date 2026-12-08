@@ -70,10 +70,7 @@
     .home-screen.hidden { display: none; }
     .compression-screen { display:none; position:fixed; inset:0; z-index:31; background:#fff; }
     .compression-screen.active { display:block; }
-    .compression-title { position:absolute; top:28px; left:50%; right:auto; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 24px); box-sizing:border-box; margin:0; padding:2px 18px 7px; border:2px solid #3478d4; color:#3478d4; font:900 clamp(23px,6.5vw,30px) "Vazir",Tahoma,sans-serif; text-align:center; line-height:1.55; text-shadow:0 1px 0 #2866b8,0 2px 0 #20579f,0 3px 0 #194984,0 5px 8px rgba(25,73,132,.2); }
-    .compression-title::before, .compression-title::after { content:""; position:absolute; top:50%; width:calc((100vw - 100%)/2); height:0; border-top:2px solid #3478d4; }
-    .compression-title::before { right:100%; }
-    .compression-title::after { left:100%; }
+    .compression-title { position:absolute; top:28px; left:50%; right:auto; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 24px); box-sizing:border-box; margin:0; padding:2px 18px 7px; border:3px solid transparent; border-radius:18px; background:linear-gradient(#fff,#fff) padding-box, conic-gradient(from var(--my-projects-border-angle,0deg),#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff,#ff3158) border-box; animation:my-projects-border-spin .8s linear infinite; color:#3478d4; font:900 clamp(23px,6.5vw,30px) "Vazir",Tahoma,sans-serif; text-align:center; line-height:1.55; text-shadow:0 1px 0 #2866b8,0 2px 0 #20579f,0 3px 0 #194984,0 5px 8px rgba(25,73,132,.2); }
     .compression-about-tool { position:absolute; top:105px; left:50%; transform:translateX(-50%); display:flex; align-items:center; justify-content:center; padding:7px 12px; border:1.5px solid #3478d4; border-radius:8px; background:#3478d4; color:#fff; font:600 13px "Vazir",Tahoma,sans-serif; white-space:nowrap; cursor:pointer; }
     .compression-about-tool svg { width:17px; height:17px; flex:none; stroke:currentColor; stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round; }
     .compression-about-tool { flex-direction:column; gap:1px; } .compression-button-chevron { display:block; width:25px; height:25px; flex:none; stroke:#fff; stroke-width:2.8; fill:none; stroke-linecap:round; stroke-linejoin:round; }
