@@ -832,6 +832,21 @@
     .blank-builder-screen.start-page-mode .start-page-image-card { display:flex; }
     .start-page-divider { display:none; position:absolute; top:290px; right:0; left:0; width:100%; border:0; border-top:2px solid #3478d4; }
     .blank-builder-screen.start-page-mode .start-page-divider { display:block; }
+    .start-page-font-picker { width:100%; min-height:38px; margin-top:9px; padding:7px 11px; display:flex; align-items:center; justify-content:space-between; gap:8px; border:1px solid #d6e3f5; border-radius:9px; background:#f7faff; color:#2868b8; font:700 12px Vazir,Tahoma,sans-serif; cursor:pointer; }
+    .start-page-font-picker small { max-width:58%; overflow:hidden; color:#71839b; font:500 10px Vazir,Tahoma,sans-serif; text-overflow:ellipsis; white-space:nowrap; }
+    .start-page-font-modal { position:fixed; inset:0; z-index:180; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(15,31,54,.42); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .2s ease,visibility .2s ease; }
+    .start-page-font-modal.is-open { opacity:1; visibility:visible; pointer-events:auto; }
+    .start-page-font-dialog { width:min(100%,420px); max-height:min(78dvh,620px); overflow:auto; padding:18px; border:1px solid #e3ebf6; border-radius:18px; background:#fff; box-shadow:0 18px 55px rgba(13,38,72,.2); direction:rtl; }
+    .start-page-font-dialog-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .start-page-font-dialog h3 { margin:0; color:#245d9f; font:800 16px Vazir,Tahoma,sans-serif; }
+    .start-page-font-dialog-head button { width:32px; height:32px; border:0; border-radius:9px; background:#f0f5fc; color:#45617f; font-size:23px; cursor:pointer; }
+    .start-page-font-dialog p { margin:8px 0 14px; color:#718096; font:500 11px/1.9 Vazir,Tahoma,sans-serif; }
+    .start-page-font-list { display:grid; gap:8px; }
+    .start-page-font-option { width:100%; min-height:54px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border:1px solid #e1e9f4; border-radius:11px; background:#fff; color:#26364a; text-align:right; cursor:pointer; }
+    .start-page-font-option.is-active { border-color:#3478d4; background:#f2f7ff; box-shadow:inset 0 0 0 1px #3478d4; }
+    .start-page-font-option strong { font:700 13px Vazir,Tahoma,sans-serif; }
+    .start-page-font-option small { color:#718096; font:500 10px Vazir,Tahoma,sans-serif; }
+    .start-page-font-reset { width:100%; min-height:42px; margin-top:12px; border:1px solid #3478d4; border-radius:10px; background:#fff; color:#2868b8; font:700 12px Vazir,Tahoma,sans-serif; cursor:pointer; }
     .start-page-text-card { display:none; position:absolute; top:314px; right:20px; left:20px; height:88px; padding:18px 10px 8px; border:3px solid #5b78ff; border-radius:10px; background:#fff; }
     .start-page-text-card-title { position:absolute; top:0; right:24px; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; height:24px; padding:0 8px; background:#fff; color:#5b78ff; font:700 12px/1 "Vazir",Tahoma,sans-serif; white-space:nowrap; direction:rtl; z-index:2; box-sizing:border-box; }
     .start-page-text-input { display:block; width:100%; height:100%; padding:0 4px; border:0; outline:0; resize:none; background:transparent; color:#26364a; text-align:right; direction:rtl; font:500 14px/1.8 "Vazir",Tahoma,sans-serif; }
@@ -1201,7 +1216,7 @@
     <div id="projectInfoError" role="alert" aria-live="polite" style="display:none;max-width:480px;width:100%;margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff1f1;border:1px solid #f3caca;color:#a52828;font-size:13px;line-height:1.9;text-align:right"></div>
   </main>
   <div class="project-success-message" id="projectSuccessMessage" role="status" aria-live="polite">پروژه شما با موفقیت ساخته شد ✅</div>
-  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><button class="blank-builder-back-button" id="builderStartPageBackButton" type="button" aria-label="بازگشت به صفحه قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button><input id="startPageImageInput" type="file" accept="image/*" hidden><button class="start-page-image-card" id="startPageImageCard" type="button" aria-label="انتخاب تصویر برای صفحه شروع"><span>افزودن تصویر برای صفحه شروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><img id="startPageImagePreview" alt="پیش‌نمایش تصویر انتخاب‌شده" hidden></button><hr class="start-page-divider" aria-hidden="true"><div class="start-page-text-card"><span class="start-page-text-card-title">متن صفحه</span><textarea id="startPageTextInput" class="start-page-text-input" placeholder="متن موردنظرت را وارد کن..." aria-label="متن صفحه"></textarea></div><div class="start-page-preview" id="startPageTextPreview" aria-live="polite">پیش‌نمایش متن اینجا نمایش داده می‌شود</div><div class="start-page-font-control"><label for="startPageFontSize">اندازه متن</label><input id="startPageFontSize" type="range" min="12" max="36" step="1" value="18"><output id="startPageFontSizeValue" for="startPageFontSize">18px</output></div><div class="start-page-duration-control"><label for="startPageDuration">مدت زمان نمایش</label><input id="startPageDuration" type="range" min="1" max="10" step="1" value="3"><output id="startPageDurationValue" for="startPageDuration">۳ ثانیه</output></div><hr class="start-page-lower-divider" aria-hidden="true"><div class="start-page-lower-square" aria-label="افزودن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></div><span class="start-page-lower-label">رنگ متن</span><div class="start-page-lower-bg-square" aria-label="افزودن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></div><span class="start-page-lower-bg-label">رنگ پس زمینه</span><div class="start-page-color-modal" id="startPageColorModal" aria-hidden="true">
+  <main class="blank-builder-screen" id="blankBuilderScreen" aria-label="محیط ساخت" aria-hidden="true"><button class="blank-builder-back-button" id="builderStartPageBackButton" type="button" aria-label="بازگشت به صفحه قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button><input id="startPageImageInput" type="file" accept="image/*" hidden><button class="start-page-image-card" id="startPageImageCard" type="button" aria-label="انتخاب تصویر برای صفحه شروع"><span>افزودن تصویر برای صفحه شروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><img id="startPageImagePreview" alt="پیش‌نمایش تصویر انتخاب‌شده" hidden></button><hr class="start-page-divider" aria-hidden="true"><div class="start-page-text-card"><span class="start-page-text-card-title">متن صفحه</span><textarea id="startPageTextInput" class="start-page-text-input" placeholder="متن موردنظرت را وارد کن..." aria-label="متن صفحه"></textarea><button type="button" class="start-page-font-picker" id="startPageFontPicker"><span>فونت دلخواه</span><small id="startPageFontStatus">فونت پیش‌فرض</small></button></div><div class="start-page-font-modal" id="startPageFontModal" aria-hidden="true"><section class="start-page-font-dialog" role="dialog" aria-modal="true" aria-labelledby="startPageFontTitle"><div class="start-page-font-dialog-head"><h3 id="startPageFontTitle">انتخاب فونت متن صفحه</h3><button type="button" id="startPageFontClose" aria-label="بستن">×</button></div><p>یک فونت از فایل‌های فونتت انتخاب کن؛ پیش‌نمایش متن هم‌زمان به‌روزرسانی می‌شود.</p><div class="start-page-font-list" id="startPageFontList"></div><button type="button" class="start-page-font-reset" id="startPageFontReset">استفاده از فونت پیش‌فرض</button></section></div><div class="start-page-preview" id="startPageTextPreview" aria-live="polite">پیش‌نمایش متن اینجا نمایش داده می‌شود</div><div class="start-page-font-control"><label for="startPageFontSize">اندازه متن</label><input id="startPageFontSize" type="range" min="12" max="36" step="1" value="18"><output id="startPageFontSizeValue" for="startPageFontSize">18px</output></div><div class="start-page-duration-control"><label for="startPageDuration">مدت زمان نمایش</label><input id="startPageDuration" type="range" min="1" max="10" step="1" value="3"><output id="startPageDurationValue" for="startPageDuration">۳ ثانیه</output></div><hr class="start-page-lower-divider" aria-hidden="true"><div class="start-page-lower-square" aria-label="افزودن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></div><span class="start-page-lower-label">رنگ متن</span><div class="start-page-lower-bg-square" aria-label="افزودن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></div><span class="start-page-lower-bg-label">رنگ پس زمینه</span><div class="start-page-color-modal" id="startPageColorModal" aria-hidden="true">
       <section class="start-page-color-dialog" role="dialog" aria-modal="true" aria-labelledby="startPageColorTitle">
         <h3 id="startPageColorTitle">انتخاب رنگ</h3>
         <div class="start-page-color-wheel" id="startPageColorWheel" role="slider" aria-label="چرخ انتخاب رنگ" aria-valuemin="0" aria-valuemax="360" tabindex="0"><span class="start-page-color-marker" id="startPageColorMarker"></span></div>
@@ -2507,12 +2522,19 @@
     const startPageStorageKey = "appFlowStartPage_v1";
     let startPageImageBlob = null;
     let startPageImageObjectUrl = null;
+    let startPageAppliedFontId = null;
+    const startPageFontPicker = document.getElementById("startPageFontPicker");
+    const startPageFontStatus = document.getElementById("startPageFontStatus");
+    const startPageFontModal = document.getElementById("startPageFontModal");
+    const startPageFontList = document.getElementById("startPageFontList");
+    const closeStartPageFontModal = () => { startPageFontModal.classList.remove("is-open"); startPageFontModal.setAttribute("aria-hidden","true"); };
     const saveStartPageSettings = async () => {
       try {
         await writeBuilderData("startPageSettings", {
           imageBlob: startPageImagePreview.hidden ? null : startPageImageBlob,
           text: startPageTextInput.value,
           fontSize: startPageFontSize.value,
+          fontId: startPageAppliedFontId,
           duration: startPageDuration.value,
           textColor: startPageTextPreview.style.color,
           backgroundColor: startPageTextPreview.style.backgroundColor
@@ -2539,6 +2561,19 @@
         if (typeof saved.text === "string") startPageTextInput.value = saved.text;
         startPageTextPreview.textContent = startPageTextInput.value || "پیش‌نمایش متن اینجا نمایش داده می‌شود";
         if (saved.fontSize) startPageFontSize.value = saved.fontSize;
+        if (saved.fontId) {
+          startPageAppliedFontId = String(saved.fontId);
+          const fontRecords = (await getMyFilesRecords()).filter(record => record.type === "font");
+          const selectedFont = fontRecords.find(record => String(record.id) === startPageAppliedFontId);
+          if (selectedFont) {
+            const family = await loadCustomFontRecord(selectedFont);
+            startPageTextPreview.style.fontFamily = '"' + family + '", sans-serif';
+            startPageFontStatus.textContent = selectedFont.displayName || selectedFont.originalName || "فونت انتخاب‌شده";
+          } else {
+            startPageAppliedFontId = null;
+            startPageFontStatus.textContent = "فونت ذخیره‌شده پیدا نشد";
+          }
+        }
         startPageFontSizeValue.value = startPageFontSize.value + "px";
         blankBuilderScreen.style.setProperty("--start-page-font-size", startPageFontSize.value + "px");
         if (saved.duration) startPageDuration.value = saved.duration;
@@ -2571,6 +2606,64 @@
         }
       } catch (error) {}
     })();
+    async function renderStartPageFontOptions() {
+      startPageFontList.replaceChildren();
+      const records = (await getMyFilesRecords()).filter(record => record.type === "font").sort((a,b) => b.createdAt - a.createdAt);
+      if (!records.length) {
+        const empty = document.createElement("div");
+        empty.className = "builder-font-empty";
+        empty.textContent = "هنوز فونتی در فایل‌های من نداری. ابتدا از بخش فایل‌های من یک فونت اضافه کن.";
+        startPageFontList.appendChild(empty);
+        return;
+      }
+      records.forEach(record => {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = "start-page-font-option" + (String(record.id) === String(startPageAppliedFontId) ? " is-active" : "");
+        const info = document.createElement("span");
+        const name = document.createElement("strong");
+        name.textContent = record.displayName || record.originalName || "فونت";
+        const detail = document.createElement("small");
+        detail.textContent = (record.originalName || "").split(".").pop().toUpperCase() + " · " + (record.size / 1024).toFixed(1) + " KB";
+        info.append(name,detail);
+        const status = document.createElement("small");
+        status.textContent = String(record.id) === String(startPageAppliedFontId) ? "انتخاب‌شده ✓" : "انتخاب";
+        option.append(info,status);
+        option.addEventListener("click", async () => {
+          option.disabled = true;
+          status.textContent = "در حال بارگذاری…";
+          try {
+            const family = await loadCustomFontRecord(record);
+            startPageAppliedFontId = String(record.id);
+            startPageTextPreview.style.fontFamily = '"' + family + '", sans-serif';
+            startPageFontStatus.textContent = record.displayName || record.originalName || "فونت انتخاب‌شده";
+            await saveStartPageSettings();
+            await renderStartPageFontOptions();
+          } catch (error) {
+            status.textContent = "خطا";
+            window.alert(error.message || "بارگذاری فونت انجام نشد.");
+          } finally {
+            option.disabled = false;
+          }
+        });
+        startPageFontList.appendChild(option);
+      });
+    }
+    startPageFontPicker.addEventListener("click", async () => {
+      startPageFontModal.classList.add("is-open");
+      startPageFontModal.setAttribute("aria-hidden","false");
+      try { await renderStartPageFontOptions(); }
+      catch (error) { startPageFontList.textContent = "خواندن فونت‌ها انجام نشد."; }
+    });
+    document.getElementById("startPageFontClose").addEventListener("click",closeStartPageFontModal);
+    startPageFontModal.addEventListener("click",event => { if (event.target === startPageFontModal) closeStartPageFontModal(); });
+    document.getElementById("startPageFontReset").addEventListener("click",async () => {
+      startPageAppliedFontId = null;
+      startPageTextPreview.style.fontFamily = "";
+      startPageFontStatus.textContent = "فونت پیش‌فرض";
+      await saveStartPageSettings();
+      closeStartPageFontModal();
+    });
     startPageDuration.addEventListener("input", () => {
       startPageDurationValue.value = `${startPageDuration.value} ثانیه`;
       blankBuilderScreen.style.setProperty("--start-page-display-duration", `${startPageDuration.value}s`);
@@ -3089,6 +3182,7 @@
       builderLivePreviewSplashText.hidden = !splashText;
       builderLivePreviewSplashText.style.color = startPageTextPreview.style.color || "#26364a";
       builderLivePreviewSplashText.style.fontSize = startPageFontSize.value + "px";
+      builderLivePreviewSplashText.style.fontFamily = startPageTextPreview.style.fontFamily || "";
       builderLivePreviewSplash.style.background = startPageTextPreview.style.backgroundColor || "#fff";
       builderLivePreviewSplash.hidden = !splashConfigured;
       blankBuilderScreen.classList.remove("start-page-mode");
