@@ -20,6 +20,20 @@
       letter-spacing: -0.055em; line-height: 1.2; text-align: center;
       text-shadow: 0 1px 0 #2866b8, 0 2px 0 #20579f, 0 3px 0 #194984, 0 5px 7px rgba(25, 73, 132, 0.2);
     }
+    /* A soft purple highlight travels around the App Flow letter shapes only. */
+    h1 {
+      animation:appflow-purple-text-orbit 5s ease-in-out infinite;
+      will-change:filter;
+    }
+    @keyframes appflow-purple-text-orbit {
+      0%,100% { filter:drop-shadow(0 -2px 2px rgba(118,82,216,.82)); }
+      25% { filter:drop-shadow(2px 0 2px rgba(118,82,216,.82)); }
+      50% { filter:drop-shadow(0 2px 2px rgba(118,82,216,.82)); }
+      75% { filter:drop-shadow(-2px 0 2px rgba(118,82,216,.82)); }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      h1 { animation:none; filter:drop-shadow(0 0 2px rgba(118,82,216,.55)); }
+    }
     .menu-button {
       position: absolute; top: 4px; left: 16px; width: 27px; height: 27px;
       padding: 0; border: 0; background: transparent; color: #3478d4;
