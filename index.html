@@ -2252,7 +2252,7 @@
     restoreBuilderElements();
     document.addEventListener("pointerdown", event => {
       if (!(event.target instanceof Element) || activePhoneDrag) return;
-      if (event.target.closest("#builderDeleteElement, #builderCustomizationTab")) return;
+      if (event.target.closest("#builderDeleteElement, #builderCustomizationTab, #builderCustomizationPanel, #builderCustomizationBackdrop, #builderSizeBlankScreen")) return;
       let selectedElement = event.target.closest(selectablePhoneElement);
       const previouslySelected = selectedPhoneElement && phoneScreen.contains(selectedPhoneElement) ? selectedPhoneElement : null;
       const insidePhone = selectedElement && phoneScreen.contains(selectedElement);
