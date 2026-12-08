@@ -333,7 +333,7 @@
     .project-info-screen { display:none; width:100%; min-height:100dvh; padding:34px 16px 28px; flex-direction:column; align-items:center; font-family:"Vazir",Tahoma,sans-serif; }
     .project-info-screen.active { display:flex; }
     .info-heading { position:relative; width:100%; max-width:480px; min-height:48px; display:flex; align-items:center; justify-content:center; margin:0 0 24px; }
-    .info-title { margin:0; color:#3478d4; font-size:22px; font-weight:800; text-align:center; }
+    .info-title { box-sizing:border-box; max-width:calc(100% - 64px); margin:0; padding:5px 16px 7px; border:3px solid transparent; border-radius:18px; background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--my-projects-border-angle,0deg),#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff,#ff3158) border-box; animation:my-projects-border-spin .8s linear infinite; color:#3478d4; font:900 clamp(22px,6.2vw,30px)/1.5 "Vazir",Tahoma,sans-serif; text-align:center; text-shadow:0 1px 0 #2866b8,0 2px 0 #245da9,0 3px 0 #1f5295,0 4px 0 #194783,0 5px 0 #153d70,0 7px 10px rgba(30,85,155,.32); }
     .back-button { position:absolute; left:0; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:42px; height:42px; padding:0; border:0; border-radius:50%; background:transparent; color:#3478d4; cursor:pointer; }
     .back-button svg { width:24px; height:24px; display:block; }
     .info-fields { width:100%; max-width:480px; display:flex; flex-direction:column; gap:16px; }
