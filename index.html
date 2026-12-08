@@ -519,7 +519,7 @@
     .phone-sample-text { position:absolute; top:50px; left:50%; right:auto; width:max-content; max-width:calc(100% - 24px); padding:2px 12px; transform:translateX(-50%); z-index:2; color:#000; font:700 18px "Vazir",Tahoma,sans-serif; text-align:center; pointer-events:auto; cursor:grab; touch-action:none; user-select:none; }
     .phone-sample-text.is-dragging { cursor:grabbing; }
     .phone-element-selected { outline:2px dashed #3478d4; outline-offset:2px; touch-action:none; }
-    .phone-element-selected::after { content:""; position:absolute; right:0; bottom:0; z-index:10; width:22px; height:22px; box-sizing:border-box; border:2px solid #fff; border-radius:6px 0 0 0; background:#3478d4; box-shadow:0 0 0 1px #3478d4; cursor:nwse-resize; touch-action:none; pointer-events:auto; }
+    .phone-element-selected::after { content:none !important; display:none !important; }
     .phone-element-selected.is-resizing { outline:2px dashed #3478d4; user-select:none; cursor:nwse-resize; }
     .android-phone-screen {
       position:relative;
@@ -2223,7 +2223,7 @@
       const handleSize = 22;
       const resizeHandleHit = event.clientX >= elementRect.right - handleSize && event.clientX <= elementRect.right && event.clientY >= elementRect.bottom - handleSize && event.clientY <= elementRect.bottom;
       if (resizeHandleHit) {
-        activePhoneResize = { element:selectedElement, pointerId:event.pointerId, startX:event.clientX, startY:event.clientY, startWidth:elementRect.width, startHeight:elementRect.height };
+        activePhoneResize = { element:selectedElement, pointerId:event.pointerId, startX:event.clientX, startY:event.clientY, startWidth:elementRect.width, startHeight:elementRect.height, startFontSize:parseFloat(getComputedStyle(selectedElement).fontSize) || 18, isText:selectedElement.classList.contains("phone-sample-text") };
         selectedElement.classList.add("is-resizing");
         try { selectedElement.setPointerCapture(event.pointerId); } catch (error) {}
         event.preventDefault();
@@ -2260,6 +2260,11 @@
         const height = Math.min(maxHeight, Math.max(minHeight, resize.startHeight + event.clientY - resize.startY));
         resize.element.style.width = width + "px";
         resize.element.style.height = height + "px";
+        if (resize.isText) {
+          const fontScale = width / Math.max(1, resize.startWidth);
+          const fontSize = Math.min(72, Math.max(8, resize.startFontSize * fontScale));
+          resize.element.style.fontSize = fontSize + "px";
+        }
         event.preventDefault();
         return;
       }
