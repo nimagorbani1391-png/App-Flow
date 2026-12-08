@@ -518,9 +518,9 @@
     }
     .phone-sample-text { position:absolute; top:50px; left:50%; right:auto; width:max-content; max-width:calc(100% - 24px); padding:2px 12px; transform:translateX(-50%); z-index:2; color:#000; font:700 18px "Vazir",Tahoma,sans-serif; text-align:center; pointer-events:auto; cursor:grab; touch-action:none; user-select:none; }
     .phone-sample-text.is-dragging { cursor:grabbing; }
-    .phone-element-selected { outline:2px dashed #3478d4; outline-offset:2px; }
-    .phone-element-selected::after { content:""; position:absolute; right:0; bottom:0; z-index:5; width:22px; height:22px; border:2px solid #fff; border-radius:6px 0 0 0; background:#3478d4; box-shadow:0 0 0 1px #3478d4; cursor:nwse-resize; touch-action:none; }
-    .phone-element-selected.is-resizing { outline:2px dashed #3478d4; user-select:none; }
+    .phone-element-selected { outline:2px dashed #3478d4; outline-offset:2px; touch-action:none; }
+    .phone-element-selected::after { content:""; position:absolute; right:0; bottom:0; z-index:10; width:22px; height:22px; box-sizing:border-box; border:2px solid #fff; border-radius:6px 0 0 0; background:#3478d4; box-shadow:0 0 0 1px #3478d4; cursor:nwse-resize; touch-action:none; pointer-events:auto; }
+    .phone-element-selected.is-resizing { outline:2px dashed #3478d4; user-select:none; cursor:nwse-resize; }
     .android-phone-screen {
       position:relative;
       width:100%;
@@ -2167,10 +2167,12 @@
     }
     const builderElementsStorageKey = "appFlowBuilderElements_v1";
     const saveBuilderElements = async () => {
-      const elements = Array.from(phoneScreen.querySelectorAll(".phone-added-item")).map(element => ({
-        className: element.className.replace(/\s*phone-element-selected\s*/g, " ").replace(/\s*is-dragging\s*/g, " ").trim(),
+      const elements = Array.from(phoneScreen.querySelectorAll(".phone-added-item, [data-builder-element]")).map(element => ({
+        tagName: element.tagName.toLowerCase(),
+        className: element.className.replace(/\s*phone-element-selected\s*/g, " ").replace(/\s*is-dragging\s*/g, " ").replace(/\s*is-resizing\s*/g, " ").trim(),
         text: element.textContent,
-        style: element.style.cssText
+        style: element.style.cssText,
+        attributes: Array.from(element.attributes).filter(attribute => /^(src|alt|title|href|role|aria-[\w-]+|data-[\w-]+)$/.test(attribute.name)).map(attribute => [attribute.name, attribute.value])
       }));
       try {
         await writeBuilderData("builderElements", elements);
@@ -2190,10 +2192,15 @@
         if (!Array.isArray(savedElements)) return;
         savedElements.forEach(saved => {
           if (!saved || typeof saved.text !== "string" || typeof saved.className !== "string") return;
-          const element = document.createElement("div");
+          const allowedTags = new Set(["div","span","p","button","img","a","input","textarea"]);
+          const tagName = typeof saved.tagName === "string" && allowedTags.has(saved.tagName.toLowerCase()) ? saved.tagName.toLowerCase() : "div";
+          const element = document.createElement(tagName);
           element.className = saved.className;
-          if (!element.classList.contains("phone-added-item")) return;
-          element.textContent = saved.text;
+          if (!element.classList.contains("phone-added-item") && !element.hasAttribute("data-builder-element")) return;
+          if (tagName !== "img" && tagName !== "input" && tagName !== "textarea") element.textContent = saved.text;
+          if (Array.isArray(saved.attributes)) saved.attributes.forEach(attribute => {
+            if (Array.isArray(attribute) && attribute.length === 2 && /^(src|alt|title|href|role|aria-[\w-]+|data-[\w-]+)$/.test(attribute[0])) element.setAttribute(attribute[0], String(attribute[1]));
+          });
           if (typeof saved.style === "string") element.style.cssText = saved.style;
           phoneScreen.appendChild(element);
         });
@@ -2201,6 +2208,7 @@
     };
     restoreBuilderElements();
     document.addEventListener("pointerdown", event => {
+      if (!(event.target instanceof Element) || activePhoneDrag || activePhoneResize) return;
       if (event.target.closest("#builderDeleteElement, #builderCustomizationTab")) return;
       const selectedElement = event.target.closest(selectablePhoneElement);
       const insidePhone = selectedElement && phoneScreen.contains(selectedElement);
@@ -2212,10 +2220,12 @@
       if (event.button !== undefined && event.button !== 0) return;
       const screenRect = phoneScreen.getBoundingClientRect();
       const elementRect = selectedElement.getBoundingClientRect();
-      const resizeHandleHit = event.clientX >= elementRect.right - 26 && event.clientY >= elementRect.bottom - 26;
+      const handleSize = 22;
+      const resizeHandleHit = event.clientX >= elementRect.right - handleSize && event.clientX <= elementRect.right && event.clientY >= elementRect.bottom - handleSize && event.clientY <= elementRect.bottom;
       if (resizeHandleHit) {
         activePhoneResize = { element:selectedElement, pointerId:event.pointerId, startX:event.clientX, startY:event.clientY, startWidth:elementRect.width, startHeight:elementRect.height };
         selectedElement.classList.add("is-resizing");
+        try { selectedElement.setPointerCapture(event.pointerId); } catch (error) {}
         event.preventDefault();
         return;
       }
@@ -2232,17 +2242,22 @@
         offsetY: event.clientY - elementRect.top
       };
       selectedElement.classList.add("is-dragging");
+      try { selectedElement.setPointerCapture(event.pointerId); } catch (error) {}
       event.preventDefault();
     });
     document.addEventListener("pointermove", event => {
       if (activePhoneResize && event.pointerId === activePhoneResize.pointerId) {
         const resize = activePhoneResize;
         const screenRect = phoneScreen.getBoundingClientRect();
+        const contentRight = screenRect.left + phoneScreen.clientLeft + phoneScreen.clientWidth;
+        const contentBottom = screenRect.top + phoneScreen.clientTop + phoneScreen.clientHeight;
         const elementRect = resize.element.getBoundingClientRect();
-        const maxWidth = Math.max(36, screenRect.right - elementRect.left);
-        const maxHeight = Math.max(28, screenRect.bottom - elementRect.top);
-        const width = Math.min(maxWidth, Math.max(36, resize.startWidth + event.clientX - resize.startX));
-        const height = Math.min(maxHeight, Math.max(28, resize.startHeight + event.clientY - resize.startY));
+        const maxWidth = Math.max(1, contentRight - elementRect.left);
+        const maxHeight = Math.max(1, contentBottom - elementRect.top);
+        const minWidth = Math.min(36, maxWidth);
+        const minHeight = Math.min(28, maxHeight);
+        const width = Math.min(maxWidth, Math.max(minWidth, resize.startWidth + event.clientX - resize.startX));
+        const height = Math.min(maxHeight, Math.max(minHeight, resize.startHeight + event.clientY - resize.startY));
         resize.element.style.width = width + "px";
         resize.element.style.height = height + "px";
         event.preventDefault();
@@ -2251,10 +2266,12 @@
       if (!activePhoneDrag || event.pointerId !== activePhoneDrag.pointerId) return;
       const element = activePhoneDrag.element;
       const screenRect = phoneScreen.getBoundingClientRect();
+      const contentLeft = screenRect.left + phoneScreen.clientLeft;
+      const contentTop = screenRect.top + phoneScreen.clientTop;
       const maxLeft = Math.max(0, phoneScreen.clientWidth - element.offsetWidth);
       const maxTop = Math.max(0, phoneScreen.clientHeight - element.offsetHeight);
-      const left = Math.min(maxLeft, Math.max(0, event.clientX - screenRect.left - activePhoneDrag.offsetX));
-      const top = Math.min(maxTop, Math.max(0, event.clientY - screenRect.top - activePhoneDrag.offsetY));
+      const left = Math.min(maxLeft, Math.max(0, event.clientX - contentLeft - activePhoneDrag.offsetX));
+      const top = Math.min(maxTop, Math.max(0, event.clientY - contentTop - activePhoneDrag.offsetY));
       element.style.left = left + "px";
       element.style.top = top + "px";
       event.preventDefault();
@@ -2273,6 +2290,7 @@
     };
     document.addEventListener("pointerup", finishPhoneDrag);
     document.addEventListener("pointercancel", finishPhoneDrag);
+    document.addEventListener("lostpointercapture", finishPhoneDrag);
     const builderTextOverlay = document.getElementById("builderTextOverlay");
     const builderTextInput = document.getElementById("builderTextInput");
     const builderTextCancel = document.getElementById("builderTextCancel");
