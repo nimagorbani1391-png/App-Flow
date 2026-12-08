@@ -125,6 +125,15 @@
     .my-projects-screen.active { display:block; }
     .my-projects-title { position:absolute; top:18px; left:50%; transform:translateX(-50%); box-sizing:border-box; width:max-content; max-width:calc(100% - 32px); margin:0; padding:8px 22px; border:3px solid transparent; border-radius:18px; background:linear-gradient(#fff,#fff) padding-box, conic-gradient(from var(--my-projects-border-angle,0deg),#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff,#ff3158) border-box; animation:my-projects-border-spin .8s linear infinite; color:#3478d4; font-family:"Poppins",Arial,sans-serif; font-size:clamp(32px,9vw,44px); font-weight:800; letter-spacing:-.045em; line-height:1.5; text-align:center; direction:ltr; text-shadow:0 1px 0 #2866b8, 0 2px 0 #245da9, 0 3px 0 #1f5295, 0 4px 0 #194783, 0 5px 0 #153d70, 0 7px 10px rgba(30,85,155,.32); }
     .my-projects-separator { position:absolute; top:124px; left:28px; right:28px; height:0; border-top:1px solid #3478d4; opacity:.85; }
+    .my-projects-list { position:absolute; top:145px; left:16px; right:16px; bottom:20px; overflow-y:auto; display:flex; flex-direction:column; gap:14px; padding-bottom:18px; }
+    .my-project-card { border:1.5px solid #222; border-radius:17px; background:#fff; padding:15px; box-shadow:0 3px 10px rgba(0,0,0,.07); direction:rtl; color:#20242b; }
+    .my-project-card h2 { margin:0 0 12px; color:#2468c4; font-size:21px; font-weight:800; overflow-wrap:anywhere; }
+    .my-project-meta { display:grid; grid-template-columns:1fr 1fr; gap:7px 12px; font-size:12px; line-height:1.8; }
+    .my-project-meta strong { color:#343b47; }
+    .my-project-actions { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px; }
+    .my-project-actions button { min-height:41px; border:1px solid #3478d4; border-radius:11px; background:#fff; color:#2468c4; font:700 13px inherit; }
+    .my-project-actions .enter-project { grid-column:1/-1; background:#3478d4; color:#fff; }
+    .my-project-empty { margin:28px 4px; color:#727987; text-align:center; font-size:14px; }
     @property --my-projects-border-angle { syntax:"<angle>"; initial-value:0deg; inherits:false; }
     @keyframes my-projects-border-spin { to { --my-projects-border-angle:360deg; } }
     @media (prefers-reduced-motion:reduce) { .my-projects-title { animation:none; background:linear-gradient(#fff,#fff) padding-box, linear-gradient(90deg,#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff) border-box; } .project-tile { animation:none; background:linear-gradient(#3478d4,#3478d4) padding-box,linear-gradient(90deg,#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff) border-box; } }
@@ -984,7 +993,7 @@
     </div>
   </div>
   </main>
-<main class="my-projects-screen" id="myProjectsScreen" aria-label="پروژه‌های من" aria-hidden="true"><h1 class="my-projects-title">My Project</h1><div class="my-projects-separator" aria-hidden="true"></div></main>
+<main class="my-projects-screen" id="myProjectsScreen" aria-label="پروژه‌های من" aria-hidden="true"><h1 class="my-projects-title">My Project</h1><div class="my-projects-separator" aria-hidden="true"></div><section class="my-projects-list" id="myProjectsList" aria-live="polite"></section></main>
 <main class="compression-screen" id="compressionScreen" aria-label="فشرده‌ساز حرفه‌ای" aria-hidden="true">
   <h1 class="compression-title">فشرده ساز حرفه ای</h1>
   <div class="compression-animation-overlay" id="compressionAnimationOverlay" hidden aria-hidden="true">
@@ -1776,7 +1785,7 @@
       compressionScreen.setAttribute("aria-hidden", "false");
       history.pushState({ page: "compression" }, "");
     });
-    myProjectsButton.addEventListener("click", () => {
+    myProjectsButton.addEventListener("click", () => { renderMyProjects();
       sessionStorage.removeItem(builderSessionKey);
       setMenuOpen(false);
       homeScreen.classList.add("hidden");
@@ -1803,13 +1812,116 @@
       clearProjectInfoError();
       updateInfoButton();
     }));
-    saveProjectInfoButton.addEventListener("click", () => {
+    const myProjectsList = document.getElementById("myProjectsList");
+    let projectsDatabasePromise;
+    function openProjectsDatabase() {
+      if (projectsDatabasePromise) return projectsDatabasePromise;
+      projectsDatabasePromise = new Promise((resolve, reject) => {
+        const request = indexedDB.open("AppFlowProjects", 1);
+        request.onupgradeneeded = () => {
+          if (!request.result.objectStoreNames.contains("projects")) request.result.createObjectStore("projects", { keyPath:"id" });
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error("بازکردن فهرست پروژه‌ها ناموفق بود."));
+      });
+      return projectsDatabasePromise;
+    }
+    async function getSavedProjects() {
+      const db = await openProjectsDatabase();
+      return new Promise((resolve, reject) => {
+        const request = db.transaction("projects","readonly").objectStore("projects").getAll();
+        request.onsuccess = () => resolve((request.result || []).sort((a,b) => b.createdAt-a.createdAt));
+        request.onerror = () => reject(request.error);
+      });
+    }
+    async function saveProjectRecord(project) {
+      const db = await openProjectsDatabase();
+      return new Promise((resolve,reject) => {
+        const tx = db.transaction("projects","readwrite");
+        tx.objectStore("projects").put(project);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+    function formatProjectDate(timestamp) {
+      try { return new Intl.DateTimeFormat("fa-IR",{year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(timestamp)); }
+      catch (error) { return new Date(timestamp).toLocaleDateString(); }
+    }
+    async function estimateProjectSize(projectId) {
+      try {
+        const db = await openBuilderDataDatabase();
+        return await new Promise(resolve => {
+          const request = db.transaction("data","readonly").objectStore("data").getAll();
+          request.onsuccess = () => {
+            const prefix = projectId + ":";
+            const records = (request.result || []).filter(item => item.key.startsWith(prefix));
+            const bytes = new Blob([JSON.stringify(records)]).size;
+            resolve(bytes);
+          };
+          request.onerror = () => resolve(0);
+        });
+      } catch (error) { return 0; }
+    }
+    function formatProjectSize(bytes) {
+      if (!bytes) return "هنوز داده‌ای ثبت نشده";
+      return bytes < 1024*1024 ? (bytes/1024).toFixed(1)+" کیلوبایت" : (bytes/1024/1024).toFixed(2)+" مگابایت";
+    }
+    async function renderMyProjects() {
+      try {
+        const projects = await getSavedProjects();
+        myProjectsList.innerHTML = "";
+        if (!projects.length) {
+          myProjectsList.innerHTML = '<p class="my-project-empty">هنوز پروژه‌ای نساخته‌اید.</p>';
+          return;
+        }
+        for (const project of projects) {
+          const size = await estimateProjectSize(project.id);
+          const card = document.createElement("article");
+          card.className = "my-project-card";
+          const heading = document.createElement("h2"); heading.textContent = project.name;
+          const meta = document.createElement("div"); meta.className = "my-project-meta";
+          const fields = [
+            ["حجم اطلاعات",formatProjectSize(size)],["تاریخ ایجاد",formatProjectDate(project.createdAt)],
+            ["کد نسخه",String(project.versionCode)],["نام نسخه",project.versionName],
+            ["نام بسته",project.packageName]
+          ];
+          fields.forEach(([label,value]) => { const item=document.createElement("div"); const strong=document.createElement("strong"); strong.textContent=label+" : "; item.append(strong,document.createTextNode(value)); meta.appendChild(item); });
+          const actions=document.createElement("div"); actions.className="my-project-actions";
+          const backup=document.createElement("button"); backup.type="button"; backup.textContent="پشتیبان‌گیری";
+          backup.addEventListener("click", async () => {
+            const db=await openBuilderDataDatabase();
+            const records=await new Promise((resolve,reject)=>{const req=db.transaction("data","readonly").objectStore("data").getAll();req.onsuccess=()=>resolve(req.result.filter(item=>item.key.startsWith(project.id+":")));req.onerror=()=>reject(req.error);});
+            const payload={project, data:records.map(item=>({key:item.key.slice(project.id.length+1),value:item.value}))};
+            const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+            const url=URL.createObjectURL(blob); const link=document.createElement("a"); link.href=url; link.download=project.name.replace(/[^a-zA-Z0-9-_\u0600-\u06FF]/g,"_")+"-backup.json"; link.click(); URL.revokeObjectURL(url);
+          });
+          const edit=document.createElement("button"); edit.type="button"; edit.textContent="تغییر اطلاعات";
+          edit.addEventListener("click",()=>{ editingProjectId=project.id; projectName.value=project.name; packageName.value=project.packageName; versionName.value=project.versionName; versionCode.value=project.versionCode; document.querySelector(".info-title").textContent="تغییر اطلاعات پروژه"; myProjectsScreen.classList.remove("active"); myProjectsScreen.setAttribute("aria-hidden","true"); projectInfoScreen.classList.add("active"); projectInfoScreen.setAttribute("aria-hidden","false"); history.pushState({page:"project-info"},""); });
+          const enter=document.createElement("button"); enter.type="button"; enter.className="enter-project"; enter.textContent="ورود به پروژه";
+          enter.addEventListener("click",async()=>{activeAppFlowProjectId=project.id;localStorage.setItem("appFlowActiveProjectId",project.id);builderProjectName.textContent=project.name;phoneScreen.querySelectorAll(".phone-added-item").forEach(el=>el.remove());await restoreBuilderElements();myProjectsScreen.classList.remove("active");myProjectsScreen.setAttribute("aria-hidden","true");blankBuilderScreen.classList.add("active");blankBuilderScreen.setAttribute("aria-hidden","false");history.pushState({page:"builder"},"");});
+          actions.append(backup,edit,enter); card.append(heading,meta,actions); myProjectsList.appendChild(card);
+        }
+      } catch (error) { myProjectsList.innerHTML='<p class="my-project-empty">بارگذاری پروژه‌ها انجام نشد. دوباره تلاش کنید.</p>'; }
+    }
+    let editingProjectId = null;
+    myProjectsButton.addEventListener("click", () => { window.setTimeout(renderMyProjects,0); });
+
+    saveProjectInfoButton.addEventListener("click", async () => {
       clearProjectInfoError();
       const packageError = getPackageNameError(packageName.value);
       if (!projectName.value.trim()) return showProjectInfoError("نام پروژه را وارد نکرده‌اید.");
       if (packageError) return showProjectInfoError("خطا در نام بسته: " + packageError + " نمونه صحیح: ir.my.app.flow");
       if (!versionName.value.trim()) return showProjectInfoError("نام نسخه را وارد نکرده‌اید؛ مثلاً 1.0.");
       if (!/^\d+$/.test(versionCode.value) || Number(versionCode.value) < 1) return showProjectInfoError("کد نسخه باید یک عدد صحیح بزرگ‌تر از صفر باشد؛ مثلاً 1.");
+      const now = Date.now();
+      const projectRecord = { id:editingProjectId || (window.crypto && crypto.randomUUID ? crypto.randomUUID() : "project-"+now+"-"+Math.random().toString(36).slice(2)), name:projectName.value.trim(), packageName:packageName.value.trim(), versionName:versionName.value.trim(), versionCode:Number(versionCode.value), createdAt:editingProjectId ? (await getSavedProjects()).find(item=>item.id===editingProjectId)?.createdAt || now : now, updatedAt:now };
+      try { await saveProjectRecord(projectRecord); }
+      catch (error) { return showProjectInfoError("ذخیره پروژه در حافظه دستگاه ناموفق بود. فضای ذخیره‌سازی را بررسی کنید."); }
+      activeAppFlowProjectId = projectRecord.id;
+      localStorage.setItem("appFlowActiveProjectId", projectRecord.id);
+      editingProjectId = null;
+      document.querySelector(".info-title").textContent = "اطلاعات پروژه";
+      phoneScreen?.querySelectorAll(".phone-added-item").forEach(element => element.remove());
       builderProjectName.textContent = projectName.value.trim();
       projectInfoScreen.classList.remove("active");
       projectInfoScreen.setAttribute("aria-hidden", "true");
@@ -1885,6 +1997,8 @@
     let selectedPhoneElement = null;
     const updateDeleteButton = () => { builderDeleteElement.disabled = !selectedPhoneElement; };
     const builderDataDatabaseName = "AppFlowBuilderData";
+    let activeAppFlowProjectId = localStorage.getItem("appFlowActiveProjectId") || "";
+    const scopedBuilderDataKey = key => (activeAppFlowProjectId || "legacy") + ":" + key;
     let builderDataDatabasePromise;
     function openBuilderDataDatabase() {
       if (builderDataDatabasePromise) return builderDataDatabasePromise;
@@ -1903,7 +2017,7 @@
     async function readBuilderData(key) {
       const database = await openBuilderDataDatabase();
       return new Promise((resolve, reject) => {
-        const request = database.transaction("data", "readonly").objectStore("data").get(key);
+        const request = database.transaction("data", "readonly").objectStore("data").get(scopedBuilderDataKey(key));
         request.onsuccess = () => resolve(request.result ? request.result.value : null);
         request.onerror = () => reject(request.error);
       });
@@ -1912,7 +2026,7 @@
       const database = await openBuilderDataDatabase();
       return new Promise((resolve, reject) => {
         const transaction = database.transaction("data", "readwrite");
-        transaction.objectStore("data").put({ key, value });
+        transaction.objectStore("data").put({ key:scopedBuilderDataKey(key), value });
         transaction.oncomplete = resolve;
         transaction.onerror = () => reject(transaction.error);
         transaction.onabort = () => reject(transaction.error || new Error("ذخیره‌سازی ناموفق بود."));
