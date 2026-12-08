@@ -124,6 +124,7 @@
     .my-projects-screen { display:none; position:fixed; inset:0; z-index:32; background:#fff; }
     .my-projects-screen.active { display:block; }
     .my-projects-title { position:absolute; top:18px; left:50%; transform:translateX(-50%); box-sizing:border-box; width:max-content; max-width:calc(100% - 32px); margin:0; padding:8px 22px; border:3px solid transparent; border-radius:18px; background:linear-gradient(#fff,#fff) padding-box, conic-gradient(from var(--my-projects-border-angle,0deg),#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff,#ff3158) border-box; animation:my-projects-border-spin .8s linear infinite; color:#3478d4; font-family:"Poppins",Arial,sans-serif; font-size:clamp(32px,9vw,44px); font-weight:800; letter-spacing:-.045em; line-height:1.5; text-align:center; direction:ltr; text-shadow:0 1px 0 #2866b8, 0 2px 0 #245da9, 0 3px 0 #1f5295, 0 4px 0 #194783, 0 5px 0 #153d70, 0 7px 10px rgba(30,85,155,.32); }
+    .my-projects-separator { position:absolute; top:124px; left:28px; right:28px; height:0; border-top:1px solid #3478d4; opacity:.85; }
     @property --my-projects-border-angle { syntax:"<angle>"; initial-value:0deg; inherits:false; }
     @keyframes my-projects-border-spin { to { --my-projects-border-angle:360deg; } }
     @media (prefers-reduced-motion:reduce) { .my-projects-title { animation:none; background:linear-gradient(#fff,#fff) padding-box, linear-gradient(90deg,#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff) border-box; } .project-tile { animation:none; background:linear-gradient(#3478d4,#3478d4) padding-box,linear-gradient(90deg,#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff) border-box; } }
@@ -983,7 +984,7 @@
     </div>
   </div>
   </main>
-<main class="my-projects-screen" id="myProjectsScreen" aria-label="پروژه‌های من" aria-hidden="true"><h1 class="my-projects-title">My Project</h1></main>
+<main class="my-projects-screen" id="myProjectsScreen" aria-label="پروژه‌های من" aria-hidden="true"><h1 class="my-projects-title">My Project</h1><div class="my-projects-separator" aria-hidden="true"></div></main>
 <main class="compression-screen" id="compressionScreen" aria-label="فشرده‌ساز حرفه‌ای" aria-hidden="true">
   <h1 class="compression-title">فشرده ساز حرفه ای</h1>
   <div class="compression-animation-overlay" id="compressionAnimationOverlay" hidden aria-hidden="true">
