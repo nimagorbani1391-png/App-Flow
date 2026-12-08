@@ -2801,6 +2801,8 @@
       }
       applyBuilderAnimation(pendingBuilderAnimationName,count);
       closeBuilderAnimationDuration();
+      closeBuilderAnimationsScreen();
+      if (history.state && history.state.appFlowAnimations) history.back();
     });
     builderAnimationDurationPanel.addEventListener("click",event => {
       if(event.target === builderAnimationDurationPanel) closeBuilderAnimationDuration();
