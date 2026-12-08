@@ -37,6 +37,9 @@
     body.menu-open .menu-icon .line-bottom { transform: translateY(-6px) rotate(-45deg); }
     .separator { width: 100%; margin-top: 4px; border-top: 2px solid #3478d4; }
     .project-tile {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       text-decoration: none;
       margin-inline: auto;
       width: calc(100% - 32px);
@@ -48,8 +51,7 @@
       justify-content: center;
       border: 3px solid transparent;
       border-radius: 13px;
-      background: linear-gradient(#3478d4,#3478d4) padding-box, conic-gradient(from var(--my-projects-border-angle,0deg),#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff,#ff3158) border-box;
-      animation: my-projects-border-spin .8s linear infinite;
+      background: #3478d4;
       color: #fff;
       font-family: "Vazir", Tahoma, sans-serif;
       font-size: 18px;
@@ -57,6 +59,26 @@
       text-align: center;
       box-shadow: 0 3px 9px rgba(25, 73, 132, 0.18);
     }
+    .project-tile::before {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      inset: -70%;
+      background: conic-gradient(#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff,#ff3158);
+      animation: tile-border-rotate 2.4s linear infinite;
+      transform: translateZ(0);
+      pointer-events: none;
+    }
+    .project-tile::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 3px;
+      border-radius: 10px;
+      background: #3478d4;
+      pointer-events: none;
+    }
+    @keyframes tile-border-rotate { to { transform: translateZ(0) rotate(360deg); } }
     .project-tile + .project-tile { margin-top: 12px; }
     .project-tile { position:relative; gap:12px; padding:14px 62px 14px 18px; }
     .project-tile-icon { position:absolute; top:50%; right:14px; width:36px; height:36px; display:grid; place-items:center; transform:translateY(-50%); border:1px solid rgba(255,255,255,.42); border-radius:12px; background:rgba(255,255,255,.17); color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(15,45,90,.12); }
@@ -138,7 +160,7 @@
     .my-project-empty { margin:28px 4px; color:#727987; text-align:center; font-size:14px; }
     @property --my-projects-border-angle { syntax:"<angle>"; initial-value:0deg; inherits:false; }
     @keyframes my-projects-border-spin { to { --my-projects-border-angle:360deg; } }
-    @media (prefers-reduced-motion:reduce) { .my-projects-title { animation:none; background:linear-gradient(#fff,#fff) padding-box, linear-gradient(90deg,#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff) border-box; } .project-tile { animation:none; background:linear-gradient(#3478d4,#3478d4) padding-box,linear-gradient(90deg,#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff) border-box; } }
+    @media (prefers-reduced-motion:reduce) { .my-projects-title { animation:none; background:linear-gradient(#fff,#fff) padding-box, linear-gradient(90deg,#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff) border-box; } .project-tile::before { animation:none; background:linear-gradient(90deg,#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff); } }
     .my-files-screen { display:none; position:fixed; inset:0; z-index:30; background:#fff; }
     .my-files-screen.active { display:block; }
     .my-files-add-button { position:absolute; top:16px; right:16px; width:160px; height:48px; display:flex; align-items:center; justify-content:center; gap:9px; border:0; border-radius:10px; background:#3478d4; color:#fff; font:700 16px "Vazir",Tahoma,sans-serif; box-shadow:0 3px 9px rgba(25,73,132,.18); cursor:pointer; }
@@ -238,8 +260,8 @@
     .menu-divider { width: calc(100% - 32px); margin: 0 16px; border-top: 1px solid #dce6f3; }
     body.menu-open .menu-backdrop, body.add-panel-open .menu-backdrop { opacity: 1; visibility: visible; transition: opacity 220ms ease, visibility 0s; }
     body.menu-open .menu-panel { transform: translate3d(0, 0, 0); }
-    body.menu-open .home-screen > .project-tile,
-    body.menu-open .home-shortcuts-row .project-tile { animation-play-state: paused; }
+    body.menu-open .home-screen > .project-tile::before,
+    body.menu-open .home-shortcuts-row .project-tile::before { animation-play-state: paused; }
     body.add-panel-open .add-panel { transform: translateX(0); }
     /* Mobile-first visual editor */
     .workspace-screen { display:none; margin:0; min-height:100dvh; height:100dvh; padding:0 12px 92px; align-items:center; justify-content:center; background:#f3f7ff; overflow:hidden; }
