@@ -915,12 +915,13 @@
     .blank-builder-settings svg { width:21px; height:21px; stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
     .builder-elements-list.is-open { max-height:100%; opacity:1; visibility:visible; overflow-y:auto; transform:none; }
   
-    /* Final rainbow border override for every main home card */
+    /* Rainbow animation is restricted to the card borders; interiors stay opaque and unchanged in style. */
     .home-screen > .project-tile,
     .home-shortcuts-row .project-tile {
       box-sizing:border-box !important;
       border:3px solid transparent !important;
-      background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(229,240,255,.58)) padding-box,
+      background:
+        linear-gradient(145deg,#ffffff,#f0f6ff) padding-box,
         conic-gradient(from var(--my-projects-border-angle,0deg),#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff,#ff3158) border-box !important;
       animation:my-projects-border-spin .8s linear infinite !important;
     }
@@ -928,7 +929,8 @@
       .home-screen > .project-tile,
       .home-shortcuts-row .project-tile {
         animation:none !important;
-        background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(229,240,255,.58)) padding-box,
+        background:
+          linear-gradient(145deg,#ffffff,#f0f6ff) padding-box,
           linear-gradient(90deg,#ff3158,#ff9f1c,#ffe34d,#38d978,#20c7e8,#426bff,#b64dff) border-box !important;
       }
     }
