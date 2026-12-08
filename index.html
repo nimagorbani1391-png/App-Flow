@@ -598,6 +598,25 @@
 
 
 
+
+    .builder-animation-duration-panel { display:none; position:fixed; inset:0; z-index:5; background:#0005; align-items:center; justify-content:center; padding:18px; }
+    .builder-animation-duration-panel.active { display:flex; }
+    .builder-animation-duration-card { width:min(100%,390px); padding:22px 18px; border:1px solid #e3eaf4; border-radius:18px; background:#fff; box-shadow:0 18px 55px #10294a30; direction:rtl; font-family:Vazir,Tahoma,sans-serif; }
+    .builder-animation-duration-card h3 { margin:0 0 5px; color:#245fa9; font:800 18px/1.8 Vazir,Tahoma,sans-serif; }
+    .builder-animation-duration-card p { margin:0 0 16px; color:#75849a; font:500 12px/1.8 Vazir,Tahoma,sans-serif; }
+    .builder-animation-duration-choice { display:flex; align-items:center; gap:9px; min-height:47px; margin:8px 0; padding:10px 12px; border:1px solid #e1e8f2; border-radius:11px; color:#34445a; font:600 13px Vazir,Tahoma,sans-serif; }
+    .builder-animation-duration-choice input { accent-color:#3478d4; width:17px; height:17px; }
+    .builder-animation-repeat-wrap { display:none; margin:12px 0; }
+    .builder-animation-repeat-wrap.active { display:block; }
+    .builder-animation-repeat-wrap label { display:block; margin-bottom:7px; color:#53657c; font:600 12px Vazir,Tahoma,sans-serif; }
+    .builder-animation-repeat-input { width:100%; height:47px; padding:0 13px; border:1px solid #cbd9ea; border-radius:11px; outline:none; direction:ltr; text-align:center; font:700 17px Vazir,Tahoma,sans-serif; }
+    .builder-animation-repeat-input:focus { border-color:#3478d4; box-shadow:0 0 0 3px #3478d41c; }
+    .builder-animation-duration-actions { display:flex; gap:9px; margin-top:17px; }
+    .builder-animation-duration-actions button { flex:1; min-height:44px; border-radius:11px; font:700 13px Vazir,Tahoma,sans-serif; cursor:pointer; }
+    .builder-animation-duration-cancel { border:1px solid #dce5f0; background:#fff; color:#617187; }
+    .builder-animation-duration-confirm { border:0; background:#3478d4; color:#fff; }
+    .builder-animation-duration-error { min-height:18px; margin-top:5px; color:#d04444; font:500 11px Vazir,Tahoma,sans-serif; }
+
     .builder-animations-content { width:min(100%,560px); margin:0 auto; padding:76px 16px 30px; direction:rtl; font-family:Vazir,Tahoma,sans-serif; }
     .builder-animations-content h2 { margin:0; color:#245fa9; font:800 23px/1.8 Vazir,Tahoma,sans-serif; }
     .builder-animations-content p { margin:3px 0 18px; color:#7b899b; font:500 13px/1.9 Vazir,Tahoma,sans-serif; }
@@ -1271,8 +1290,25 @@
         <p>یک انیمیشن انتخاب کن؛ نتیجه بلافاصله روی عنصر انتخاب‌شده اعمال می‌شود.</p>
         <div class="builder-animations-grid" id="builderAnimationsGrid"></div>
         <button class="builder-animation-remove" id="builderAnimationRemove" type="button">حذف انیمیشن از عنصر</button>
-        <p class="builder-animation-note">انیمیشن انتخاب‌شده به‌صورت خودکار روی عنصر اعمال و همراه پروژه ذخیره می‌شود. برای هر عنصر می‌توان یک انیمیشن فعال داشت.</p>
+        <p class="builder-animation-note">پس از انتخاب افکت، تعداد دفعات اجرای آن را تعیین کن. تنظیمات به‌صورت خودکار ذخیره می‌شوند.</p>
       </main>
+      <div class="builder-animation-duration-panel" id="builderAnimationDurationPanel" aria-hidden="true">
+        <div class="builder-animation-duration-card" role="dialog" aria-modal="true" aria-labelledby="builderAnimationDurationTitle">
+          <h3 id="builderAnimationDurationTitle">مدت زمان نمایش عنصر</h3>
+          <p>مشخص کن انیمیشن چند بار اجرا شود.</p>
+          <label class="builder-animation-duration-choice"><input type="radio" name="builderAnimationRepeatMode" value="infinite" checked> بی‌نهایت</label>
+          <label class="builder-animation-duration-choice"><input type="radio" name="builderAnimationRepeatMode" value="custom"> دلخواه؛ تعیین تعداد تکرار</label>
+          <div class="builder-animation-repeat-wrap" id="builderAnimationRepeatWrap">
+            <label for="builderAnimationRepeatCount">تعداد دفعات تکرار</label>
+            <input class="builder-animation-repeat-input" id="builderAnimationRepeatCount" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="مثلاً 5">
+            <div class="builder-animation-duration-error" id="builderAnimationDurationError"></div>
+          </div>
+          <div class="builder-animation-duration-actions">
+            <button type="button" class="builder-animation-duration-cancel" id="builderAnimationDurationCancel">انصراف</button>
+            <button type="button" class="builder-animation-duration-confirm" id="builderAnimationDurationConfirm">اعمال انیمیشن</button>
+          </div>
+        </div>
+      </div>
     </section>
     <section class="builder-performance-blank-screen" id="builderPerformanceBlankScreen" aria-hidden="true"><h2 class="builder-performance-question">میخواهی با لمس عنصر ، چه اتفاقی بیفتد؟</h2><div class="builder-performance-grid" id="builderPerformanceGrid"><div class="builder-performance-card"><span class="builder-performance-card-number">01</span><span class="builder-performance-card-label">باز کردن صفحه جدید</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">02</span><span class="builder-performance-card-label">نمایش پیام</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">03</span><span class="builder-performance-card-label">باز کردن لینک</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">04</span><span class="builder-performance-card-label">نمایش عنصر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">05</span><span class="builder-performance-card-label">شماره‌گیری تلفن</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">06</span><span class="builder-performance-card-label">کپی متن</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">07</span><span class="builder-performance-card-label">پخش صدا</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">08</span><span class="builder-performance-card-label">بازگشت به صفحه قبل</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">09</span><span class="builder-performance-card-label">نمایش تصویر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">10</span><span class="builder-performance-card-label">تغییر تصویر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">11</span><span class="builder-performance-card-label">دریافت ورودی از کاربر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">12</span><span class="builder-performance-card-label">باز کردن گالری</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">13</span><span class="builder-performance-card-label">ذخیره اطلاعات</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">14</span><span class="builder-performance-card-label">لرزش گوشی</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">15</span><span class="builder-performance-card-label">درخواست اجازه دسترسی</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">16</span><span class="builder-performance-card-label">اشتراک‌گذاری تصویر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">17</span><span class="builder-performance-card-label">پخش ویدیو</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">18</span><span class="builder-performance-card-label">بستن صفحه فعلی</span></div></div></section>
     <div class="blank-builder-bottom-bar"><button class="blank-builder-tab-performance" id="builderPerformanceTab" type="button">عملکرد</button><button class="blank-builder-tab-performance" id="builderCustomizationTab" type="button">شخصی سازی</button><button class="blank-builder-tab-performance" id="builderStartPageTab" type="button">صفحه شروع</button></div>
@@ -2710,17 +2746,65 @@
         if (status) status.textContent = active ? "فعال ✓" : "برای اعمال لمس کن";
       });
     }
-    function applyBuilderAnimation(name) {
+    const builderAnimationDurationPanel = document.getElementById("builderAnimationDurationPanel");
+    const builderAnimationRepeatWrap = document.getElementById("builderAnimationRepeatWrap");
+    const builderAnimationRepeatCount = document.getElementById("builderAnimationRepeatCount");
+    const builderAnimationDurationError = document.getElementById("builderAnimationDurationError");
+    let pendingBuilderAnimationName = "";
+    function closeBuilderAnimationDuration() {
+      builderAnimationDurationPanel.classList.remove("active");
+      builderAnimationDurationPanel.setAttribute("aria-hidden","true");
+      pendingBuilderAnimationName = "";
+    }
+    function openBuilderAnimationDuration(name) {
       const element = selectedPhoneElement && phoneScreen.contains(selectedPhoneElement) ? selectedPhoneElement : null;
-      if (!element) {
-        alert("اول یک عنصر را انتخاب کن!");
-        closeBuilderAnimationsScreen();
-        return;
-      }
-      element.style.animation = name ? name + " 1.5s ease-in-out infinite" : "none";
+      if (!element) { alert("اول یک عنصر را انتخاب کن!"); closeBuilderAnimationsScreen(); return; }
+      pendingBuilderAnimationName = name;
+      const currentCount = element.style.animationIterationCount || "infinite";
+      const custom = currentCount !== "infinite";
+      builderAnimationDurationPanel.querySelector('input[value="custom"]').checked = custom;
+      builderAnimationDurationPanel.querySelector('input[value="infinite"]').checked = !custom;
+      builderAnimationRepeatWrap.classList.toggle("active",custom);
+      builderAnimationRepeatCount.value = custom ? currentCount : "";
+      builderAnimationDurationError.textContent = "";
+      builderAnimationDurationPanel.classList.add("active");
+      builderAnimationDurationPanel.setAttribute("aria-hidden","false");
+      if(custom) builderAnimationRepeatCount.focus();
+    }
+    function applyBuilderAnimation(name, iterationCount) {
+      const element = selectedPhoneElement && phoneScreen.contains(selectedPhoneElement) ? selectedPhoneElement : null;
+      if (!element) { alert("اول یک عنصر را انتخاب کن!"); closeBuilderAnimationsScreen(); return; }
+      element.style.animation = name ? name + " 1.5s ease-in-out " + iterationCount : "none";
       saveBuilderElements();
       refreshBuilderAnimationSelection();
     }
+    builderAnimationDurationPanel.querySelectorAll('input[name="builderAnimationRepeatMode"]').forEach(input => {
+      input.addEventListener("change", () => {
+        const custom = builderAnimationDurationPanel.querySelector('input[name="builderAnimationRepeatMode"]:checked').value === "custom";
+        builderAnimationRepeatWrap.classList.toggle("active",custom);
+        builderAnimationDurationError.textContent = "";
+        if(custom) builderAnimationRepeatCount.focus();
+      });
+    });
+    document.getElementById("builderAnimationDurationCancel").addEventListener("click",closeBuilderAnimationDuration);
+    document.getElementById("builderAnimationDurationConfirm").addEventListener("click",() => {
+      const mode = builderAnimationDurationPanel.querySelector('input[name="builderAnimationRepeatMode"]:checked').value;
+      let count = "infinite";
+      if(mode === "custom") {
+        const raw = builderAnimationRepeatCount.value.trim();
+        if(!/^[0-9]+$/.test(raw) || !Number.isSafeInteger(Number(raw)) || Number(raw)<1) {
+          builderAnimationDurationError.textContent = "یک عدد صحیح بزرگ‌تر از صفر وارد کن.";
+          builderAnimationRepeatCount.focus();
+          return;
+        }
+        count = String(Number(raw));
+      }
+      applyBuilderAnimation(pendingBuilderAnimationName,count);
+      closeBuilderAnimationDuration();
+    });
+    builderAnimationDurationPanel.addEventListener("click",event => {
+      if(event.target === builderAnimationDurationPanel) closeBuilderAnimationDuration();
+    });
     builderAnimationOptions.forEach(([label,name],index) => {
       const option = document.createElement("button");
       option.type = "button";
@@ -2738,10 +2822,10 @@
       status.textContent = "برای اعمال لمس کن";
       preview.appendChild(sample);
       option.append(preview,title,status);
-      option.addEventListener("click", () => applyBuilderAnimation("af-" + name));
+      option.addEventListener("click", () => openBuilderAnimationDuration("af-" + name));
       builderAnimationsGrid.appendChild(option);
     });
-    builderAnimationRemove.addEventListener("click", () => applyBuilderAnimation(""));
+    builderAnimationRemove.addEventListener("click", () => applyBuilderAnimation("", "infinite"));
     builderAnimationsAction.addEventListener("click", () => {
       if (!selectedPhoneElement || !phoneScreen.contains(selectedPhoneElement)) {
         setBuilderCustomizationOpen(false);
