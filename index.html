@@ -597,6 +597,27 @@
     .builder-performance-blank-screen.active { display:block; }
     .builder-size-blank-screen { display:none; position:fixed; inset:0; z-index:130; width:100%; min-height:100dvh; background:#fff; }
     .builder-size-blank-screen.active { display:block; }
+    .builder-size-content { width:min(100%,520px); margin:0 auto; padding:76px 18px 28px; color:#172b4d; font-family:"Vazirmatn","Vazir",Tahoma,sans-serif; }
+    .builder-size-heading { display:flex; align-items:center; justify-content:space-between; margin:4px 0 25px; }
+    .builder-size-heading h2 { margin:0; color:#172b4d; font-size:25px; font-weight:800; }
+    .builder-size-heading p { margin:4px 0 0; color:#8491a4; font-size:12px; }
+    .builder-size-heading-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:13px; background:#eef4ff; color:#3478d4; font-size:25px; font-weight:700; transform:rotate(45deg); }
+    .builder-size-section-title { margin:22px 2px 10px; color:#34445c; font-size:14px; font-weight:800; }
+    .builder-size-control-card { min-width:0; padding:17px 16px 14px; border:1px solid #e6edf7; border-radius:17px; background:#f6f9fe; }
+    .builder-size-control-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
+    .builder-size-control-heading label { color:#35445a; font-size:13px; font-weight:700; }
+    .builder-size-control-heading output { color:#2563c7; font:800 17px/1.3 "Vazirmatn","Vazir",Tahoma,sans-serif; direction:ltr; white-space:nowrap; }
+    .builder-size-range { display:block; width:100%; height:24px; margin:0; accent-color:#3478d4; cursor:pointer; touch-action:pan-y; }
+    .builder-size-range-ends { display:flex; justify-content:space-between; margin-top:3px; color:#9aa6b7; font-size:10px; }
+    .builder-size-dimensions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .builder-size-dimensions .builder-size-control-card { padding:15px 12px 12px; }
+    .builder-size-dimensions .builder-size-control-heading { align-items:flex-start; flex-direction:column; gap:6px; margin-bottom:8px; }
+    .builder-size-dimensions .builder-size-control-heading output { font-size:16px; }
+    .builder-size-radius-card { margin-top:13px; }
+    .builder-size-footnote { margin:20px 4px 0; color:#8793a4; font-size:11px; line-height:1.9; text-align:center; }
+    #builderSizeFontCard[hidden] { display:none; }
+    @media(max-width:380px) { .builder-size-content { padding-inline:14px; } .builder-size-heading h2 { font-size:23px; } .builder-size-control-card { padding-inline:13px; } }
+
     .builder-size-blank-back { position:absolute; top:calc(14px + env(safe-area-inset-top,0px)); right:16px; width:40px; height:40px; display:grid; place-items:center; border:0; border-radius:12px; background:#f1f5fa; color:#3478d4; font:400 27px/1 Arial,sans-serif; cursor:pointer; }
     @media (max-width:380px) { .builder-performance-question { margin:18px 12px 0; padding:9px 10px; font-size:17px; } .builder-performance-grid { gap:7px; padding-inline:10px; margin-top:13px; } .builder-performance-card { min-height:68px; padding:7px 4px; } }
     .blank-builder-bottom-bar {
@@ -1158,7 +1179,27 @@
         <button class="builder-customization-action" type="button">انیمیشن ها</button>
       </div>
     </section>
-    <section class="builder-size-blank-screen" id="builderSizeBlankScreen" aria-hidden="true"><button class="builder-size-blank-back" id="builderSizeBlankBack" type="button" aria-label="بازگشت">×</button></section>
+    <section class="builder-size-blank-screen" id="builderSizeBlankScreen" aria-hidden="true">
+      <button class="builder-size-blank-back" id="builderSizeBlankBack" type="button" aria-label="بازگشت">×</button>
+      <main class="builder-size-content" dir="rtl">
+        <header class="builder-size-heading"><div><h2>اندازه‌ها</h2><p>تنظیم دقیق عنصر انتخاب‌شده</p></div><span class="builder-size-heading-icon" aria-hidden="true">↗</span></header>
+        <section class="builder-size-control-card builder-size-font-card" id="builderSizeFontCard">
+          <div class="builder-size-control-heading"><label for="builderSizeFont">اندازه متن</label><output id="builderSizeFontValue">۱۸ px</output></div>
+          <input class="builder-size-range" id="builderSizeFont" type="range" min="8" max="72" value="18">
+          <div class="builder-size-range-ends"><span>کوچک</span><span>بزرگ</span></div>
+        </section>
+        <h3 class="builder-size-section-title">ابعاد عنصر</h3>
+        <div class="builder-size-dimensions">
+          <section class="builder-size-control-card"><div class="builder-size-control-heading"><label for="builderSizeWidth">عرض</label><output id="builderSizeWidthValue">۱۴۰ px</output></div><input class="builder-size-range" id="builderSizeWidth" type="range" min="20" max="320" value="140"></section>
+          <section class="builder-size-control-card"><div class="builder-size-control-heading"><label for="builderSizeHeight">ارتفاع</label><output id="builderSizeHeightValue">۵۰ px</output></div><input class="builder-size-range" id="builderSizeHeight" type="range" min="20" max="600" value="50"></section>
+        </div>
+        <section class="builder-size-control-card builder-size-radius-card">
+          <div class="builder-size-control-heading"><label for="builderSizeRadius">گردی گوشه‌ها</label><output id="builderSizeRadiusValue">۸ px</output></div>
+          <input class="builder-size-range" id="builderSizeRadius" type="range" min="0" max="40" value="8">
+        </section>
+        <p class="builder-size-footnote">تغییرات مستقیماً روی پیش‌نمایش گوشی اعمال و در پروژه ذخیره می‌شوند.</p>
+      </main>
+    </section>
     <section class="builder-performance-blank-screen" id="builderPerformanceBlankScreen" aria-hidden="true"><h2 class="builder-performance-question">میخواهی با لمس عنصر ، چه اتفاقی بیفتد؟</h2><div class="builder-performance-grid" id="builderPerformanceGrid"><div class="builder-performance-card"><span class="builder-performance-card-number">01</span><span class="builder-performance-card-label">باز کردن صفحه جدید</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">02</span><span class="builder-performance-card-label">نمایش پیام</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">03</span><span class="builder-performance-card-label">باز کردن لینک</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">04</span><span class="builder-performance-card-label">نمایش عنصر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">05</span><span class="builder-performance-card-label">شماره‌گیری تلفن</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">06</span><span class="builder-performance-card-label">کپی متن</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">07</span><span class="builder-performance-card-label">پخش صدا</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">08</span><span class="builder-performance-card-label">بازگشت به صفحه قبل</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">09</span><span class="builder-performance-card-label">نمایش تصویر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">10</span><span class="builder-performance-card-label">تغییر تصویر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">11</span><span class="builder-performance-card-label">دریافت ورودی از کاربر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">12</span><span class="builder-performance-card-label">باز کردن گالری</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">13</span><span class="builder-performance-card-label">ذخیره اطلاعات</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">14</span><span class="builder-performance-card-label">لرزش گوشی</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">15</span><span class="builder-performance-card-label">درخواست اجازه دسترسی</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">16</span><span class="builder-performance-card-label">اشتراک‌گذاری تصویر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">17</span><span class="builder-performance-card-label">پخش ویدیو</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">18</span><span class="builder-performance-card-label">بستن صفحه فعلی</span></div></div></section>
     <div class="blank-builder-bottom-bar"><button class="blank-builder-tab-performance" id="builderPerformanceTab" type="button">عملکرد</button><button class="blank-builder-tab-performance" id="builderCustomizationTab" type="button">شخصی سازی</button><button class="blank-builder-tab-performance" id="builderStartPageTab" type="button">صفحه شروع</button></div>
     <section class="builder-live-preview" id="builderLivePreview" aria-hidden="true" aria-label="پیش‌نمایش زنده اپلیکیشن">
@@ -2219,6 +2260,7 @@
         phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => element.classList.remove("phone-element-selected"));
         selectedPhoneElement = null;
         updateDeleteButton();
+        updateBuilderSizeControls();
         return;
       }
       phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => {
@@ -2227,6 +2269,7 @@
       selectedPhoneElement = selectedElement;
       selectedElement.classList.add("phone-element-selected");
       updateDeleteButton();
+      updateBuilderSizeControls();
       if (event.button !== undefined && event.button !== 0) return;
       const screenRect = phoneScreen.getBoundingClientRect();
       const contentLeft = screenRect.left + phoneScreen.clientLeft;
@@ -2569,11 +2612,65 @@
     const builderSizeAction = document.getElementById("builderSizeAction");
     const builderSizeBlankScreen = document.getElementById("builderSizeBlankScreen");
     const builderSizeBlankBack = document.getElementById("builderSizeBlankBack");
+
+    const builderSizeFontCard = document.getElementById("builderSizeFontCard");
+    const builderSizeFont = document.getElementById("builderSizeFont");
+    const builderSizeWidth = document.getElementById("builderSizeWidth");
+    const builderSizeHeight = document.getElementById("builderSizeHeight");
+    const builderSizeRadius = document.getElementById("builderSizeRadius");
+    const builderSizeFontValue = document.getElementById("builderSizeFontValue");
+    const builderSizeWidthValue = document.getElementById("builderSizeWidthValue");
+    const builderSizeHeightValue = document.getElementById("builderSizeHeightValue");
+    const builderSizeRadiusValue = document.getElementById("builderSizeRadiusValue");
+    const builderSizeNumber = value => new Intl.NumberFormat("fa-IR").format(Math.round(Number(value) || 0));
+    function updateBuilderSizeControls() {
+      const element = selectedPhoneElement && phoneScreen.contains(selectedPhoneElement) ? selectedPhoneElement : null;
+      if (!element) return;
+      const style = getComputedStyle(element);
+      const isText = element.matches(".phone-added-text, .phone-sample-text") || (element.children.length === 0 && element.textContent.trim().length > 0);
+      builderSizeFontCard.hidden = !isText;
+      const fontSize = Math.round(parseFloat(style.fontSize) || 18);
+      const width = Math.round(element.getBoundingClientRect().width);
+      const height = Math.round(element.getBoundingClientRect().height);
+      const radius = Math.round(parseFloat(style.borderTopLeftRadius) || 0);
+      builderSizeFont.value = String(Math.max(8,Math.min(72,fontSize)));
+      builderSizeWidth.value = String(Math.max(20,Math.min(320,width)));
+      builderSizeHeight.value = String(Math.max(20,Math.min(600,height)));
+      builderSizeRadius.value = String(Math.max(0,Math.min(40,radius)));
+      builderSizeFontValue.textContent = builderSizeNumber(builderSizeFont.value) + " px";
+      builderSizeWidthValue.textContent = builderSizeNumber(builderSizeWidth.value) + " px";
+      builderSizeHeightValue.textContent = builderSizeNumber(builderSizeHeight.value) + " px";
+      builderSizeRadiusValue.textContent = builderSizeNumber(builderSizeRadius.value) + " px";
+    }
+    function applyBuilderSizeChange(property, value) {
+      const element = selectedPhoneElement && phoneScreen.contains(selectedPhoneElement) ? selectedPhoneElement : null;
+      if (!element) {
+        window.alert("اول یک عنصر را انتخاب کن!");
+        closeBuilderSizeBlankScreen();
+        return;
+      }
+      element.style[property] = value + "px";
+      if (property === "fontSize") builderSizeFontValue.textContent = builderSizeNumber(value) + " px";
+      if (property === "width") builderSizeWidthValue.textContent = builderSizeNumber(value) + " px";
+      if (property === "height") builderSizeHeightValue.textContent = builderSizeNumber(value) + " px";
+      if (property === "borderRadius") builderSizeRadiusValue.textContent = builderSizeNumber(value) + " px";
+      saveBuilderElements();
+    }
+    builderSizeFont.addEventListener("input", () => applyBuilderSizeChange("fontSize",builderSizeFont.value));
+    builderSizeWidth.addEventListener("input", () => applyBuilderSizeChange("width",builderSizeWidth.value));
+    builderSizeHeight.addEventListener("input", () => applyBuilderSizeChange("height",builderSizeHeight.value));
+    builderSizeRadius.addEventListener("input", () => applyBuilderSizeChange("borderRadius",builderSizeRadius.value));
     function closeBuilderSizeBlankScreen() {
       builderSizeBlankScreen.classList.remove("active");
       builderSizeBlankScreen.setAttribute("aria-hidden", "true");
     }
     builderSizeAction.addEventListener("click", () => {
+      if (!selectedPhoneElement || !phoneScreen.contains(selectedPhoneElement)) {
+        window.alert("اول یک عنصر را انتخاب کن!");
+        setBuilderCustomizationOpen(false);
+        return;
+      }
+      updateBuilderSizeControls();
       setBuilderCustomizationOpen(false);
       builderSizeBlankScreen.classList.add("active");
       builderSizeBlankScreen.setAttribute("aria-hidden", "false");
