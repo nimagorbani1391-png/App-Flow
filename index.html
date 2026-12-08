@@ -20,30 +20,7 @@
       letter-spacing: -0.055em; line-height: 1.2; text-align: center;
       text-shadow: 0 1px 0 #2866b8, 0 2px 0 #20579f, 0 3px 0 #194984, 0 5px 7px rgba(25, 73, 132, 0.2);
     }
-    /* Thin purple dash travels directly along each letter outline. */
-    .appflow-title-svg {
-      display:block;
-      width:clamp(220px,72vw,360px);
-      height:auto;
-      overflow:visible;
-      filter:drop-shadow(0 1px 0 #2866b8) drop-shadow(0 2px 0 #20579f) drop-shadow(0 3px 0 #194984) drop-shadow(0 5px 7px rgba(25,73,132,.2));
-    }
-    .appflow-title-outline {
-      fill:#3478d4;
-      stroke:#7652D8;
-      stroke-width:2.1;
-      stroke-linejoin:round;
-      stroke-linecap:round;
-      stroke-dasharray:9 7;
-      animation:appflow-letter-outline-travel 3.8s linear infinite;
-      paint-order:stroke fill;
-    }
-    @keyframes appflow-letter-outline-travel {
-      to { stroke-dashoffset:-64; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      .appflow-title-outline { animation:none; stroke-dasharray:none; }
-    }
+    /* Original clean App Flow title styling restored. */
     .menu-button {
       position: absolute; top: 4px; left: 16px; width: 27px; height: 27px;
       padding: 0; border: 0; background: transparent; color: #3478d4;
@@ -976,7 +953,7 @@
         <path class="line-bottom" d="M4 18h16"/>
       </svg>
     </button>
-    <h1 aria-label="App Flow"><svg class="appflow-title-svg" viewBox="0 0 360 90" role="img" aria-labelledby="appflow-title-svg-label"><title id="appflow-title-svg-label">App Flow</title><text class="appflow-title-outline" x="180" y="65" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-3" textLength="300" lengthAdjust="spacingAndGlyphs">App Flow</text></svg></h1>
+    <h1>App Flow</h1>
   </div>
   <div class="separator" aria-hidden="true"></div>
   <button class="project-tile" id="newProjectButton" type="button">
