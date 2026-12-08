@@ -2210,20 +2210,56 @@
     document.addEventListener("pointerdown", event => {
       if (!(event.target instanceof Element) || activePhoneDrag || activePhoneResize) return;
       if (event.target.closest("#builderDeleteElement, #builderCustomizationTab")) return;
-      const selectedElement = event.target.closest(selectablePhoneElement);
+      let selectedElement = event.target.closest(selectablePhoneElement);
+      const previouslySelected = selectedPhoneElement && phoneScreen.contains(selectedPhoneElement) ? selectedPhoneElement : null;
+      const previousRect = previouslySelected ? previouslySelected.getBoundingClientRect() : null;
+      const resizeZone = 26;
+      const resizeFromOutline = !!(previousRect &&
+        event.clientX >= previousRect.right - resizeZone &&
+        event.clientX <= previousRect.right + resizeZone &&
+        event.clientY >= previousRect.bottom - resizeZone &&
+        event.clientY <= previousRect.bottom + resizeZone);
+      if (!selectedElement && resizeFromOutline) selectedElement = previouslySelected;
       const insidePhone = selectedElement && phoneScreen.contains(selectedElement);
-      phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => element.classList.remove("phone-element-selected"));
-      if (!insidePhone) { selectedPhoneElement = null; updateDeleteButton(); return; }
+      if (!insidePhone) {
+        phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => element.classList.remove("phone-element-selected"));
+        selectedPhoneElement = null;
+        updateDeleteButton();
+        return;
+      }
+      phoneScreen.querySelectorAll(".phone-element-selected").forEach(element => {
+        if (element !== selectedElement) element.classList.remove("phone-element-selected");
+      });
       selectedPhoneElement = selectedElement;
       selectedElement.classList.add("phone-element-selected");
       updateDeleteButton();
       if (event.button !== undefined && event.button !== 0) return;
       const screenRect = phoneScreen.getBoundingClientRect();
+      const contentLeft = screenRect.left + phoneScreen.clientLeft;
+      const contentTop = screenRect.top + phoneScreen.clientTop;
       const elementRect = selectedElement.getBoundingClientRect();
-      const handleSize = 22;
-      const resizeHandleHit = event.clientX >= elementRect.right - handleSize && event.clientX <= elementRect.right && event.clientY >= elementRect.bottom - handleSize && event.clientY <= elementRect.bottom;
+      const resizeHandleHit = resizeFromOutline || (
+        event.clientX >= elementRect.right - resizeZone &&
+        event.clientX <= elementRect.right + resizeZone &&
+        event.clientY >= elementRect.bottom - resizeZone &&
+        event.clientY <= elementRect.bottom + resizeZone
+      );
       if (resizeHandleHit) {
-        activePhoneResize = { element:selectedElement, pointerId:event.pointerId, startX:event.clientX, startY:event.clientY, startWidth:elementRect.width, startHeight:elementRect.height, startFontSize:parseFloat(getComputedStyle(selectedElement).fontSize) || 18, isText:selectedElement.classList.contains("phone-sample-text") };
+        const isText = selectedElement.classList.contains("phone-sample-text");
+        selectedElement.style.left = (elementRect.left - contentLeft) + "px";
+        selectedElement.style.top = (elementRect.top - contentTop) + "px";
+        selectedElement.style.right = "auto";
+        selectedElement.style.transform = "none";
+        activePhoneResize = {
+          element:selectedElement,
+          pointerId:event.pointerId,
+          startX:event.clientX,
+          startY:event.clientY,
+          startWidth:elementRect.width,
+          startHeight:elementRect.height,
+          startFontSize:parseFloat(getComputedStyle(selectedElement).fontSize) || 18,
+          isText
+        };
         selectedElement.classList.add("is-resizing");
         try { selectedElement.setPointerCapture(event.pointerId); } catch (error) {}
         event.preventDefault();
@@ -2259,11 +2295,15 @@
         const width = Math.min(maxWidth, Math.max(minWidth, resize.startWidth + event.clientX - resize.startX));
         const height = Math.min(maxHeight, Math.max(minHeight, resize.startHeight + event.clientY - resize.startY));
         resize.element.style.width = width + "px";
-        resize.element.style.height = height + "px";
         if (resize.isText) {
-          const fontScale = width / Math.max(1, resize.startWidth);
+          const widthScale = width / Math.max(1, resize.startWidth);
+          const heightScale = height / Math.max(1, resize.startHeight);
+          const fontScale = Math.max(widthScale, heightScale);
           const fontSize = Math.min(72, Math.max(8, resize.startFontSize * fontScale));
           resize.element.style.fontSize = fontSize + "px";
+          resize.element.style.height = "auto";
+        } else {
+          resize.element.style.height = height + "px";
         }
         event.preventDefault();
         return;
