@@ -355,6 +355,7 @@
     .info-input { width:100%; height:54px; padding:0 15px; border:1.5px solid #d5e2f3; border-radius:12px; outline:none; background:#fff; color:#26364a; font:16px "Vazir",Tahoma,sans-serif; text-align:right; direction:auto; }
     .info-input::placeholder { color:#9aa9bb; }
     .info-input:focus { border-color:#3478d4; box-shadow:0 0 0 3px rgba(52,120,212,.10); }
+    .info-input.is-invalid { border-color:#d94b55; box-shadow:0 0 0 3px rgba(217,75,85,.10); }
     .info-submit { width:100%; max-width:480px; min-height:54px; margin-top:24px; border:0; border-radius:12px; background:#3478d4; color:#fff; font:700 17px "Vazir",Tahoma,sans-serif; box-shadow:0 3px 9px rgba(25,73,132,.18); cursor:pointer; }
     .info-submit:disabled { opacity:.48; cursor:default; box-shadow:none; }
     .project-success-message {
@@ -1061,10 +1062,10 @@
         <input class="info-input" id="packageName" type="text" placeholder="مثلاً ir.my.app.flow" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="255" dir="ltr">
       </label>
       <label class="info-field">نام نسخه
-        <input class="info-input" id="versionName" type="text" inputmode="decimal" placeholder="مثلاً 1.0" autocomplete="off" dir="ltr">
+        <input class="info-input" id="versionName" type="text" inputmode="text" maxlength="50" placeholder="مثلاً 1.0" autocomplete="off" dir="ltr">
       </label>
       <label class="info-field">کد نسخه
-        <input class="info-input" id="versionCode" type="number" min="1" step="1" placeholder="مثلاً 1" inputmode="numeric" dir="ltr">
+        <input class="info-input" id="versionCode" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="مثلاً 1" autocomplete="off" dir="ltr">
       </label>
     </div>
     <button class="info-submit" id="saveProjectInfoButton" type="button">ثبت اطلاعات پروژه</button>
@@ -1428,6 +1429,7 @@
     const blankBuilderScreen = document.getElementById("blankBuilderScreen");
     const builderSessionKey = "appFlowActiveBuilder";
     const projectSuccessMessage = document.getElementById("projectSuccessMessage");
+    let isSavingProjectInfo = false;
     document.querySelector(".info-title").textContent = "اطلاعات پروژه";
 
     function showHomeScreen() {
@@ -1499,6 +1501,15 @@
     });
     function showProjectInfo() {
       sessionStorage.removeItem(builderSessionKey);
+      editingProjectId = null;
+      projectName.value = "";
+      packageName.value = "";
+      versionName.value = "";
+      versionCode.value = "";
+      builderProjectName.textContent = "";
+      document.querySelector(".info-title").textContent = "اطلاعات پروژه";
+      clearProjectInfoError();
+      updateInfoButton();
       homeScreen.classList.add("hidden");
       projectInfoScreen.classList.add("active");
       projectInfoScreen.setAttribute("aria-hidden", "false");
@@ -1506,32 +1517,41 @@
       projectName.focus();
     }
     function getPackageNameError(value) {
-      if (!value.trim()) return "نام بسته را وارد نکرده‌اید.";
+      if (!value) return "نام بسته را وارد نکرده‌اید.";
       if (value !== value.trim()) return "ابتدا و انتهای نام بسته نباید فاصله داشته باشد.";
-      if (/[^a-zA-Z0-9.]/.test(value)) return "نام بسته فقط می‌تواند شامل حروف انگلیسی، عدد و نقطه باشد؛ زیرخط و فاصله مجاز نیستند.";
-      if (value !== value.toLowerCase()) return "تمام حروف نام بسته باید انگلیسی و کوچک باشند؛ مثلاً ir.my.app.";
+      if (value.length > 255) return "طول نام بسته نباید بیشتر از ۲۵۵ نویسه باشد.";
+      if (!/^[a-z][a-z0-9_.]*$/.test(value)) return "نام بسته باید با حرف انگلیسی کوچک شروع شود و فقط از حروف کوچک، عدد، زیرخط و نقطه تشکیل شود.";
       const parts = value.split(".");
-      if (parts.length < 2) return "نام بسته باید حداقل دو بخش داشته باشد که با نقطه جدا شوند؛ مثلاً ir.myapp.";
+      if (parts.length < 2) return "نام بسته باید حداقل دو بخش داشته باشد؛ مثلاً ir.my.app.flow.";
       if (parts.some(part => !part)) return "بین بخش‌های نام بسته نباید نقطه خالی یا پشت‌سرهم وجود داشته باشد.";
-      if (parts.some(part => !/^[a-z]/.test(part))) return "هر بخش نام بسته باید با یک حرف انگلیسی شروع شود؛ بخش‌ها نمی‌توانند با عدد یا زیرخط شروع شوند.";
-      if (parts.some(part => !/^[a-z][a-z0-9]*$/.test(part))) return "بعد از حرف اول هر بخش، فقط حروف انگلیسی کوچک و عدد مجاز است.";
+      if (parts.some(part => !/^[a-z][a-z0-9_]*$/.test(part))) return "هر بخش نام بسته باید با یک حرف انگلیسی شروع شود؛ زیرخط فقط بعد از حرف اول مجاز است.";
       return "";
     }
     function isValidPackageName(value) {
       return !getPackageNameError(value);
     }
     function updateInfoButton() {
-      saveProjectInfoButton.disabled = false;
+      saveProjectInfoButton.disabled = isSavingProjectInfo;
+      saveProjectInfoButton.textContent = isSavingProjectInfo ? "در حال ثبت اطلاعات…" : "ثبت اطلاعات پروژه";
     }
-    function showProjectInfoError(message) {
+    function showProjectInfoError(message, input) {
       const error = document.getElementById("projectInfoError");
       error.textContent = message;
       error.style.display = "block";
+      if (input) {
+        input.classList.add("is-invalid");
+        input.setAttribute("aria-invalid", "true");
+        input.focus();
+      }
     }
     function clearProjectInfoError() {
       const error = document.getElementById("projectInfoError");
       error.textContent = "";
       error.style.display = "none";
+      [projectName, packageName, versionName, versionCode].forEach(input => {
+        input.classList.remove("is-invalid");
+        input.removeAttribute("aria-invalid");
+      });
     }
     newProjectButton.addEventListener("click", showProjectInfo);
     const compressionAboutButton = document.getElementById("compressionAboutButton");
@@ -1810,10 +1830,18 @@
       if (history.state && history.state.page === "project-info") history.back();
       else showHomeScreen();
     });
-    [projectName, packageName, versionName, versionCode].forEach(input => input.addEventListener("input", () => {
-      clearProjectInfoError();
-      updateInfoButton();
-    }));
+    [projectName, packageName, versionName, versionCode].forEach(input => {
+      input.addEventListener("input", () => {
+        clearProjectInfoError();
+        updateInfoButton();
+      });
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          saveProjectInfoButton.click();
+        }
+      });
+    });
     const myProjectsList = document.getElementById("myProjectsList");
     let projectsDatabasePromise;
     function openProjectsDatabase() {
@@ -1923,7 +1951,7 @@
             const url=URL.createObjectURL(blob); const link=document.createElement("a"); link.href=url; link.download=project.name.replace(/[^a-zA-Z0-9-_\u0600-\u06FF]/g,"_")+"-backup.json"; link.click(); URL.revokeObjectURL(url);
           });
           const edit=document.createElement("button"); edit.type="button"; edit.textContent="تغییر اطلاعات";
-          edit.addEventListener("click",()=>{ editingProjectId=project.id; projectName.value=project.name; packageName.value=project.packageName; versionName.value=project.versionName; versionCode.value=project.versionCode; document.querySelector(".info-title").textContent="تغییر اطلاعات پروژه"; myProjectsScreen.classList.remove("active"); myProjectsScreen.setAttribute("aria-hidden","true"); projectInfoScreen.classList.add("active"); projectInfoScreen.setAttribute("aria-hidden","false"); history.pushState({page:"project-info"},""); });
+          edit.addEventListener("click",()=>{ editingProjectId=project.id; projectName.value=project.name || ""; packageName.value=project.packageName || ""; versionName.value=project.versionName || ""; versionCode.value=String(project.versionCode ?? ""); clearProjectInfoError(); updateInfoButton(); document.querySelector(".info-title").textContent="تغییر اطلاعات پروژه"; myProjectsScreen.classList.remove("active"); myProjectsScreen.setAttribute("aria-hidden","true"); projectInfoScreen.classList.add("active"); projectInfoScreen.setAttribute("aria-hidden","false"); history.pushState({page:"project-info"},""); projectName.focus(); });
           const remove=document.createElement("button"); remove.type="button"; remove.className="delete-project"; remove.textContent="حذف پروژه";
           remove.addEventListener("click",async()=>{
             if (!window.confirm("آیا از حذف پروژه «"+project.name+"» مطمئن هستید؟ تمام اطلاعات ذخیره‌شده همین پروژه نیز حذف می‌شود.")) return;
@@ -1942,30 +1970,57 @@
     let editingProjectId = null;
 
     saveProjectInfoButton.addEventListener("click", async () => {
+      if (isSavingProjectInfo) return;
       clearProjectInfoError();
-      const packageError = getPackageNameError(packageName.value);
-      if (!projectName.value.trim()) return showProjectInfoError("نام پروژه را وارد نکرده‌اید.");
-      if (packageError) return showProjectInfoError("خطا در نام بسته: " + packageError + " نمونه صحیح: ir.my.app.flow");
-      if (!versionName.value.trim()) return showProjectInfoError("نام نسخه را وارد نکرده‌اید؛ مثلاً 1.0.");
-      if (!/^\d+$/.test(versionCode.value) || Number(versionCode.value) < 1) return showProjectInfoError("کد نسخه باید یک عدد صحیح بزرگ‌تر از صفر باشد؛ مثلاً 1.");
+      const projectNameValue = projectName.value.trim();
+      const packageNameValue = packageName.value;
+      const versionNameValue = versionName.value.trim();
+      const versionCodeValue = versionCode.value;
+      if (!projectNameValue) return showProjectInfoError("نام پروژه را وارد نکرده‌اید.", projectName);
+      if (projectNameValue.length > 40 || /[\u0000-\u001F\u007F]/.test(projectNameValue)) return showProjectInfoError("نام پروژه باید حداکثر ۴۰ نویسه و بدون کاراکتر کنترلی باشد.", projectName);
+      const packageError = getPackageNameError(packageNameValue);
+      if (packageError) return showProjectInfoError("خطا در نام بسته: " + packageError + " نمونه صحیح: ir.my.app.flow", packageName);
+      if (!versionNameValue) return showProjectInfoError("نام نسخه را وارد نکرده‌اید؛ مثلاً 1.0.", versionName);
+      if (versionNameValue.length > 50 || /[\u0000-\u001F\u007F]/.test(versionNameValue)) return showProjectInfoError("نام نسخه باید حداکثر ۵۰ نویسه و بدون کاراکتر کنترلی باشد.", versionName);
+      if (!/^\d{1,10}$/.test(versionCodeValue) || !Number.isSafeInteger(Number(versionCodeValue)) || Number(versionCodeValue) < 1 || Number(versionCodeValue) > 2100000000) return showProjectInfoError("کد نسخه باید عدد صحیحی بین ۱ تا ۲٬۱۰۰٬۰۰۰٬۰۰۰ باشد.", versionCode);
+      isSavingProjectInfo = true;
+      updateInfoButton();
       const now = Date.now();
-      const projectRecord = { id:editingProjectId || (window.crypto && crypto.randomUUID ? crypto.randomUUID() : "project-"+now+"-"+Math.random().toString(36).slice(2)), name:projectName.value.trim(), packageName:packageName.value.trim(), versionName:versionName.value.trim(), versionCode:Number(versionCode.value), createdAt:editingProjectId ? (await getSavedProjects()).find(item=>item.id===editingProjectId)?.createdAt || now : now, updatedAt:now };
-      try { await saveProjectRecord(projectRecord); }
-      catch (error) { return showProjectInfoError("ذخیره پروژه در حافظه دستگاه ناموفق بود. فضای ذخیره‌سازی را بررسی کنید."); }
+      let projectRecord;
+      try {
+        const previousProjects = editingProjectId ? await getSavedProjects() : [];
+        const previousProject = previousProjects.find(item => item.id === editingProjectId);
+        projectRecord = {
+          id: editingProjectId || (window.crypto && crypto.randomUUID ? crypto.randomUUID() : "project-" + now + "-" + Math.random().toString(36).slice(2)),
+          name: projectNameValue,
+          packageName: packageNameValue,
+          versionName: versionNameValue,
+          versionCode: Number(versionCodeValue),
+          createdAt: previousProject?.createdAt || now,
+          updatedAt: now
+        };
+        await saveProjectRecord(projectRecord);
+      } catch (error) {
+        isSavingProjectInfo = false;
+        updateInfoButton();
+        return showProjectInfoError("ذخیره اطلاعات پروژه در حافظه دستگاه ناموفق بود. دوباره تلاش کنید.", null);
+      }
       activeAppFlowProjectId = projectRecord.id;
-      localStorage.setItem("appFlowActiveProjectId", projectRecord.id);
+      try { localStorage.setItem("appFlowActiveProjectId", projectRecord.id); } catch (error) {}
       editingProjectId = null;
       document.querySelector(".info-title").textContent = "اطلاعات پروژه";
       phoneScreen?.querySelectorAll(".phone-added-item").forEach(element => element.remove());
-      builderProjectName.textContent = projectName.value.trim();
+      builderProjectName.textContent = projectNameValue;
       projectInfoScreen.classList.remove("active");
       projectInfoScreen.setAttribute("aria-hidden", "true");
       blankBuilderScreen.classList.add("active");
       blankBuilderScreen.setAttribute("aria-hidden", "false");
-      sessionStorage.setItem(builderSessionKey, "true");
+      try { sessionStorage.setItem(builderSessionKey, "true"); } catch (error) {}
       projectSuccessMessage.classList.add("show");
       window.setTimeout(() => projectSuccessMessage.classList.remove("show"), 1500);
       history.pushState({ page: "builder" }, "");
+      isSavingProjectInfo = false;
+      updateInfoButton();
     });
     window.addEventListener("popstate", event => {
       myProjectsScreen.classList.remove("active");
@@ -1991,6 +2046,15 @@
         projectInfoScreen.setAttribute("aria-hidden", "true");
         blankBuilderScreen.classList.remove("active");
         blankBuilderScreen.setAttribute("aria-hidden", "true");
+      } else if (event.state && event.state.page === "my-projects") {
+        homeScreen.classList.add("hidden");
+        projectInfoScreen.classList.remove("active");
+        projectInfoScreen.setAttribute("aria-hidden", "true");
+        blankBuilderScreen.classList.remove("active");
+        blankBuilderScreen.setAttribute("aria-hidden", "true");
+        myProjectsScreen.classList.add("active");
+        myProjectsScreen.setAttribute("aria-hidden", "false");
+        renderMyProjects();
       } else if (event.state && event.state.page === "my-files") {
         homeScreen.classList.add("hidden");
         myFilesScreen.classList.add("active");
