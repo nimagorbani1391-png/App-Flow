@@ -2359,7 +2359,7 @@
         });
       } catch (error) {}
     };
-    restoreBuilderElements();
+    const builderElementsRestorePromise = restoreBuilderElements();
     document.addEventListener("pointerdown", event => {
       if (!(event.target instanceof Element) || activePhoneDrag) return;
       if (event.target.closest("#builderDeleteElement, #builderCustomizationTab, #builderCustomizationPanel, #builderCustomizationBackdrop, #builderSizeBlankScreen, #builderFontsScreen, #builderAnimationsScreen")) return;
@@ -2851,6 +2851,7 @@
     const builderFontsBack = document.getElementById("builderFontsBack");
     const builderFontsList = document.getElementById("builderFontsList");
     const loadedCustomFontFaces = new Map();
+    const customFontObjectUrls = new Map();
     function closeBuilderFontsScreen() {
       builderFontsScreen.classList.remove("active");
       builderFontsScreen.setAttribute("aria-hidden", "true");
@@ -2860,13 +2861,37 @@
       if (!["ttf","otf","woff","woff2"].includes(extension)) throw new Error("فرمت این فایل فونت پشتیبانی نمی‌شود.");
       const family = "AppFlowCustomFont" + record.id;
       if (!loadedCustomFontFaces.has(family)) {
-        const face = new FontFace(family, "url(" + URL.createObjectURL(record.blob) + ")");
-        await face.load();
-        document.fonts.add(face);
-        loadedCustomFontFaces.set(family, face);
+        const objectUrl = URL.createObjectURL(record.blob);
+        const face = new FontFace(family, "url(" + objectUrl + ")");
+        try {
+          await face.load();
+          document.fonts.add(face);
+          loadedCustomFontFaces.set(family, face);
+          customFontObjectUrls.set(family, objectUrl);
+        } catch (error) {
+          URL.revokeObjectURL(objectUrl);
+          throw error;
+        }
       }
       return family;
     }
+    async function restoreAppliedCustomFonts() {
+      const [records] = await Promise.all([getMyFilesRecords()]);
+      const fontRecords = records.filter(record => record.type === "font");
+      const elements = phoneScreen.querySelectorAll("[data-appflow-font-id]");
+      for (const element of elements) {
+        const record = fontRecords.find(item => String(item.id) === element.getAttribute("data-appflow-font-id"));
+        if (!record) continue;
+        try {
+          const family = await loadCustomFontRecord(record);
+          element.style.fontFamily = '"' + family + '", sans-serif';
+          element.querySelectorAll("*").forEach(child => { child.style.fontFamily = "inherit"; });
+        } catch (error) {
+          console.warn("App Flow: بازیابی فونت انجام نشد.", error);
+        }
+      }
+    }
+    builderElementsRestorePromise.then(restoreAppliedCustomFonts).catch(error => console.warn("App Flow: بازیابی فونت‌ها ناموفق بود.", error));
     async function renderBuilderFonts() {
       builderFontsList.replaceChildren();
       try {
@@ -2903,6 +2928,8 @@
             try {
               const family = await loadCustomFontRecord(record);
               element.style.fontFamily = '"' + family + '", sans-serif';
+              element.setAttribute("data-appflow-font-id", String(record.id));
+              element.querySelectorAll("*").forEach(child => { child.style.fontFamily = "inherit"; });
               saveBuilderElements();
               action.textContent = "اعمال شد ✓";
             } catch (error) {
