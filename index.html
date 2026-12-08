@@ -595,6 +595,9 @@
     .builder-performance-card-number { color:#7c8ba1; font:600 10px/1 Vazir,Tahoma,sans-serif; }
     .builder-performance-card-label { width:100%; min-width:0; max-height:3.1em; overflow:hidden; overflow-wrap:anywhere; word-break:normal; color:#26364a; font:700 14px/1.48 Vazir,Tahoma,sans-serif; text-align:center; }
     .builder-performance-blank-screen.active { display:block; }
+    .builder-size-blank-screen { display:none; position:fixed; inset:0; z-index:130; width:100%; min-height:100dvh; background:#fff; }
+    .builder-size-blank-screen.active { display:block; }
+    .builder-size-blank-back { position:absolute; top:calc(14px + env(safe-area-inset-top,0px)); right:16px; width:40px; height:40px; display:grid; place-items:center; border:0; border-radius:12px; background:#f1f5fa; color:#3478d4; font:400 27px/1 Arial,sans-serif; cursor:pointer; }
     @media (max-width:380px) { .builder-performance-question { margin:18px 12px 0; padding:9px 10px; font-size:17px; } .builder-performance-grid { gap:7px; padding-inline:10px; margin-top:13px; } .builder-performance-card { min-height:68px; padding:7px 4px; } }
     .blank-builder-bottom-bar {
       position:absolute;
@@ -1148,13 +1151,14 @@
       </header>
       <div class="builder-customization-actions">
         <button class="builder-customization-action" type="button">رنگ ها</button>
-        <button class="builder-customization-action" type="button">اندازه ها</button>
+        <button class="builder-customization-action" id="builderSizeAction" type="button">اندازه ها</button>
       </div>
       <div class="builder-customization-actions">
         <button class="builder-customization-action" type="button">فونت ها</button>
         <button class="builder-customization-action" type="button">انیمیشن ها</button>
       </div>
     </section>
+    <section class="builder-size-blank-screen" id="builderSizeBlankScreen" aria-hidden="true"><button class="builder-size-blank-back" id="builderSizeBlankBack" type="button" aria-label="بازگشت">×</button></section>
     <section class="builder-performance-blank-screen" id="builderPerformanceBlankScreen" aria-hidden="true"><h2 class="builder-performance-question">میخواهی با لمس عنصر ، چه اتفاقی بیفتد؟</h2><div class="builder-performance-grid" id="builderPerformanceGrid"><div class="builder-performance-card"><span class="builder-performance-card-number">01</span><span class="builder-performance-card-label">باز کردن صفحه جدید</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">02</span><span class="builder-performance-card-label">نمایش پیام</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">03</span><span class="builder-performance-card-label">باز کردن لینک</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">04</span><span class="builder-performance-card-label">نمایش عنصر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">05</span><span class="builder-performance-card-label">شماره‌گیری تلفن</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">06</span><span class="builder-performance-card-label">کپی متن</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">07</span><span class="builder-performance-card-label">پخش صدا</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">08</span><span class="builder-performance-card-label">بازگشت به صفحه قبل</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">09</span><span class="builder-performance-card-label">نمایش تصویر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">10</span><span class="builder-performance-card-label">تغییر تصویر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">11</span><span class="builder-performance-card-label">دریافت ورودی از کاربر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">12</span><span class="builder-performance-card-label">باز کردن گالری</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">13</span><span class="builder-performance-card-label">ذخیره اطلاعات</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">14</span><span class="builder-performance-card-label">لرزش گوشی</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">15</span><span class="builder-performance-card-label">درخواست اجازه دسترسی</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">16</span><span class="builder-performance-card-label">اشتراک‌گذاری تصویر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">17</span><span class="builder-performance-card-label">پخش ویدیو</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">18</span><span class="builder-performance-card-label">بستن صفحه فعلی</span></div></div></section>
     <div class="blank-builder-bottom-bar"><button class="blank-builder-tab-performance" id="builderPerformanceTab" type="button">عملکرد</button><button class="blank-builder-tab-performance" id="builderCustomizationTab" type="button">شخصی سازی</button><button class="blank-builder-tab-performance" id="builderStartPageTab" type="button">صفحه شروع</button></div>
     <section class="builder-live-preview" id="builderLivePreview" aria-hidden="true" aria-label="پیش‌نمایش زنده اپلیکیشن">
@@ -2562,6 +2566,24 @@
       setBuilderCustomizationOpen(!builderCustomizationPanel.classList.contains("is-open"));
     });
     builderCustomizationClose.addEventListener("click", () => setBuilderCustomizationOpen(false));
+    const builderSizeAction = document.getElementById("builderSizeAction");
+    const builderSizeBlankScreen = document.getElementById("builderSizeBlankScreen");
+    const builderSizeBlankBack = document.getElementById("builderSizeBlankBack");
+    function closeBuilderSizeBlankScreen() {
+      builderSizeBlankScreen.classList.remove("active");
+      builderSizeBlankScreen.setAttribute("aria-hidden", "true");
+    }
+    builderSizeAction.addEventListener("click", () => {
+      setBuilderCustomizationOpen(false);
+      builderSizeBlankScreen.classList.add("active");
+      builderSizeBlankScreen.setAttribute("aria-hidden", "false");
+      history.pushState({ appFlowSizeBlank: true }, "");
+    });
+    builderSizeBlankBack.addEventListener("click", () => {
+      closeBuilderSizeBlankScreen();
+      if (history.state && history.state.appFlowSizeBlank) history.back();
+    });
+    window.addEventListener("popstate", closeBuilderSizeBlankScreen);
     builderCustomizationBackdrop.addEventListener("click", () => setBuilderCustomizationOpen(false));
     document.getElementById("builderStartPageTab").addEventListener("click", () => setBuilderCustomizationOpen(false));
     const builderPreviewButton = document.querySelector(".blank-builder-preview");
