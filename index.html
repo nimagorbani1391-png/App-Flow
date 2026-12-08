@@ -595,6 +595,20 @@
     .builder-performance-card-number { color:#7c8ba1; font:600 10px/1 Vazir,Tahoma,sans-serif; }
     .builder-performance-card-label { width:100%; min-width:0; max-height:3.1em; overflow:hidden; overflow-wrap:anywhere; word-break:normal; color:#26364a; font:700 14px/1.48 Vazir,Tahoma,sans-serif; text-align:center; }
     .builder-performance-blank-screen.active { display:block; }
+
+    .builder-fonts-screen { display:none; position:fixed; inset:0; z-index:132; overflow-y:auto; background:#fff; }
+    .builder-fonts-screen.active { display:block; }
+    .builder-fonts-back { position:fixed; top:14px; left:14px; z-index:2; width:40px; height:40px; border:1px solid #e4ebf5; border-radius:12px; background:#fff; color:#3478d4; font:28px/1 Vazir,Tahoma,sans-serif; cursor:pointer; }
+    .builder-fonts-content { width:min(100%,560px); margin:0 auto; padding:76px 18px 28px; direction:rtl; font-family:Vazir,Tahoma,sans-serif; }
+    .builder-fonts-content h2 { margin:0; color:#245fa9; font:800 23px/1.8 Vazir,Tahoma,sans-serif; }
+    .builder-fonts-content p { margin:3px 0 20px; color:#7b899b; font:500 13px/1.9 Vazir,Tahoma,sans-serif; }
+    .builder-font-option { width:100%; min-height:66px; display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 10px; padding:12px 15px; border:1px solid #e2eaf5; border-radius:13px; background:#fff; color:#26364a; text-align:right; cursor:pointer; }
+    .builder-font-option:active { background:#f4f8ff; }
+    .builder-font-option strong { display:block; font:700 14px/1.8 Vazir,Tahoma,sans-serif; }
+    .builder-font-option span { display:block; color:#8492a5; font:500 11px/1.8 Vazir,Tahoma,sans-serif; }
+    .builder-font-option em { color:#3478d4; font:700 12px Vazir,Tahoma,sans-serif; font-style:normal; }
+    .builder-font-empty { padding:18px; border:1px dashed #cbd9ec; border-radius:13px; color:#78879a; text-align:center; font:500 13px/2 Vazir,Tahoma,sans-serif; }
+
     .builder-size-blank-screen { display:none; position:fixed; inset:0; z-index:130; width:100%; min-height:100dvh; background:#fff; }
     .builder-size-blank-screen.active { display:block; }
     .builder-size-content { width:min(100%,520px); margin:0 auto; padding:76px 18px 28px; color:#172b4d; font-family:"Vazirmatn","Vazir",Tahoma,sans-serif; }
@@ -1175,7 +1189,7 @@
         <button class="builder-customization-action" id="builderSizeAction" type="button">اندازه ها</button>
       </div>
       <div class="builder-customization-actions">
-        <button class="builder-customization-action" type="button">فونت ها</button>
+        <button class="builder-customization-action" id="builderFontsAction" type="button">فونت ها</button>
         <button class="builder-customization-action" type="button">انیمیشن ها</button>
       </div>
     </section>
@@ -1198,6 +1212,14 @@
           <input class="builder-size-range" id="builderSizeRadius" type="range" min="0" max="40" value="8">
         </section>
         <p class="builder-size-footnote">تغییرات مستقیماً روی پیش‌نمایش گوشی اعمال و در پروژه ذخیره می‌شوند.</p>
+      </main>
+    </section>
+    <section class="builder-fonts-screen" id="builderFontsScreen" aria-hidden="true">
+      <button class="builder-fonts-back" id="builderFontsBack" type="button" aria-label="بازگشت">×</button>
+      <main class="builder-fonts-content">
+        <h2>فونت‌ها</h2>
+        <p>یک فونت از فایل‌های من انتخاب کن تا روی عنصر انتخاب‌شده اعمال شود.</p>
+        <div id="builderFontsList"><div class="builder-font-empty">در حال بارگذاری فونت‌ها…</div></div>
       </main>
     </section>
     <section class="builder-performance-blank-screen" id="builderPerformanceBlankScreen" aria-hidden="true"><h2 class="builder-performance-question">میخواهی با لمس عنصر ، چه اتفاقی بیفتد؟</h2><div class="builder-performance-grid" id="builderPerformanceGrid"><div class="builder-performance-card"><span class="builder-performance-card-number">01</span><span class="builder-performance-card-label">باز کردن صفحه جدید</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">02</span><span class="builder-performance-card-label">نمایش پیام</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">03</span><span class="builder-performance-card-label">باز کردن لینک</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">04</span><span class="builder-performance-card-label">نمایش عنصر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">05</span><span class="builder-performance-card-label">شماره‌گیری تلفن</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">06</span><span class="builder-performance-card-label">کپی متن</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">07</span><span class="builder-performance-card-label">پخش صدا</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">08</span><span class="builder-performance-card-label">بازگشت به صفحه قبل</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">09</span><span class="builder-performance-card-label">نمایش تصویر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">10</span><span class="builder-performance-card-label">تغییر تصویر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">11</span><span class="builder-performance-card-label">دریافت ورودی از کاربر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">12</span><span class="builder-performance-card-label">باز کردن گالری</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">13</span><span class="builder-performance-card-label">ذخیره اطلاعات</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">14</span><span class="builder-performance-card-label">لرزش گوشی</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">15</span><span class="builder-performance-card-label">درخواست اجازه دسترسی</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">16</span><span class="builder-performance-card-label">اشتراک‌گذاری تصویر</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">17</span><span class="builder-performance-card-label">پخش ویدیو</span></div><div class="builder-performance-card"><span class="builder-performance-card-number">18</span><span class="builder-performance-card-label">بستن صفحه فعلی</span></div></div></section>
@@ -2252,7 +2274,7 @@
     restoreBuilderElements();
     document.addEventListener("pointerdown", event => {
       if (!(event.target instanceof Element) || activePhoneDrag) return;
-      if (event.target.closest("#builderDeleteElement, #builderCustomizationTab, #builderCustomizationPanel, #builderCustomizationBackdrop, #builderSizeBlankScreen")) return;
+      if (event.target.closest("#builderDeleteElement, #builderCustomizationTab, #builderCustomizationPanel, #builderCustomizationBackdrop, #builderSizeBlankScreen, #builderFontsScreen")) return;
       let selectedElement = event.target.closest(selectablePhoneElement);
       const previouslySelected = selectedPhoneElement && phoneScreen.contains(selectedPhoneElement) ? selectedPhoneElement : null;
       const insidePhone = selectedElement && phoneScreen.contains(selectedElement);
@@ -2609,6 +2631,100 @@
       setBuilderCustomizationOpen(!builderCustomizationPanel.classList.contains("is-open"));
     });
     builderCustomizationClose.addEventListener("click", () => setBuilderCustomizationOpen(false));
+
+    const builderFontsAction = document.getElementById("builderFontsAction");
+    const builderFontsScreen = document.getElementById("builderFontsScreen");
+    const builderFontsBack = document.getElementById("builderFontsBack");
+    const builderFontsList = document.getElementById("builderFontsList");
+    const loadedCustomFontFaces = new Map();
+    function closeBuilderFontsScreen() {
+      builderFontsScreen.classList.remove("active");
+      builderFontsScreen.setAttribute("aria-hidden", "true");
+    }
+    async function loadCustomFontRecord(record) {
+      const extension = (record.originalName || record.displayName || "").split(".").pop().toLowerCase();
+      if (!["ttf","otf","woff","woff2"].includes(extension)) throw new Error("فرمت این فایل فونت پشتیبانی نمی‌شود.");
+      const family = "AppFlowCustomFont" + record.id;
+      if (!loadedCustomFontFaces.has(family)) {
+        const face = new FontFace(family, "url(" + URL.createObjectURL(record.blob) + ")");
+        await face.load();
+        document.fonts.add(face);
+        loadedCustomFontFaces.set(family, face);
+      }
+      return family;
+    }
+    async function renderBuilderFonts() {
+      builderFontsList.replaceChildren();
+      try {
+        const records = (await getMyFilesRecords()).filter(record => record.type === "font").sort((a,b) => b.createdAt - a.createdAt);
+        if (!records.length) {
+          const empty = document.createElement("div");
+          empty.className = "builder-font-empty";
+          empty.textContent = "هنوز فونتی در فایل‌های من ذخیره نکرده‌ای. ابتدا یک فایل با نوع «فونت» اضافه کن.";
+          builderFontsList.appendChild(empty);
+          return;
+        }
+        records.forEach(record => {
+          const option = document.createElement("button");
+          option.type = "button";
+          option.className = "builder-font-option";
+          const info = document.createElement("div");
+          const name = document.createElement("strong");
+          name.textContent = record.displayName || record.originalName || "فونت";
+          const format = document.createElement("span");
+          format.textContent = (record.originalName || "").split(".").pop().toUpperCase() + " · " + (record.size / 1024).toFixed(1) + " KB";
+          const action = document.createElement("em");
+          action.textContent = "انتخاب";
+          info.append(name, format);
+          option.append(info, action);
+          option.addEventListener("click", async () => {
+            const element = selectedPhoneElement && phoneScreen.contains(selectedPhoneElement) ? selectedPhoneElement : null;
+            if (!element) {
+              alert("اول یک عنصر را انتخاب کن!");
+              closeBuilderFontsScreen();
+              return;
+            }
+            action.textContent = "در حال اعمال…";
+            option.disabled = true;
+            try {
+              const family = await loadCustomFontRecord(record);
+              element.style.fontFamily = '"' + family + '", sans-serif';
+              saveBuilderElements();
+              action.textContent = "اعمال شد ✓";
+            } catch (error) {
+              action.textContent = "خطا";
+              alert(error.message || "بارگذاری فونت انجام نشد.");
+            } finally {
+              option.disabled = false;
+            }
+          });
+          builderFontsList.appendChild(option);
+        });
+      } catch (error) {
+        const empty = document.createElement("div");
+        empty.className = "builder-font-empty";
+        empty.textContent = "خواندن فونت‌های فایل‌های من ممکن نیست.";
+        builderFontsList.appendChild(empty);
+      }
+    }
+    builderFontsAction.addEventListener("click", async () => {
+      if (!selectedPhoneElement || !phoneScreen.contains(selectedPhoneElement)) {
+        setBuilderCustomizationOpen(false);
+        alert("اول یک عنصر را انتخاب کن!");
+        return;
+      }
+      setBuilderCustomizationOpen(false);
+      builderFontsScreen.classList.add("active");
+      builderFontsScreen.setAttribute("aria-hidden", "false");
+      await renderBuilderFonts();
+      history.pushState({ appFlowFonts: true }, "");
+    });
+    builderFontsBack.addEventListener("click", () => {
+      closeBuilderFontsScreen();
+      if (history.state && history.state.appFlowFonts) history.back();
+    });
+    window.addEventListener("popstate", closeBuilderFontsScreen);
+
     const builderSizeAction = document.getElementById("builderSizeAction");
     const builderSizeBlankScreen = document.getElementById("builderSizeBlankScreen");
     const builderSizeBlankBack = document.getElementById("builderSizeBlankBack");
