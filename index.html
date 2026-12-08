@@ -14,14 +14,12 @@
     body { display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; padding-top: 11px; background: transparent; }
     .heading { position: relative; width: 100%; display: flex; justify-content: center; align-items: center; }
     h1 {
-      display:flex; align-items:center; justify-content:center; gap:clamp(7px,2vw,13px);
-      margin:0; padding:0 12px 8px; color:#3478d4;
-      font-family:"Poppins",Arial,sans-serif;
-      font-size:clamp(2rem,8.6vw,4rem); font-weight:800;
-      letter-spacing:-0.055em; line-height:1.2; text-align:center; white-space:nowrap;
-      text-shadow:0 1px 0 #2866b8,0 2px 0 #20579f,0 3px 0 #194984,0 5px 7px rgba(25,73,132,.2);
+      margin: 0; padding: 0 16px 8px; color: #3478d4;
+      font-family: "Poppins", Arial, sans-serif;
+      font-size: clamp(2.25rem, 9vw, 4rem); font-weight: 800;
+      letter-spacing: -0.055em; line-height: 1.2; text-align: center;
+      text-shadow: 0 1px 0 #2866b8, 0 2px 0 #20579f, 0 3px 0 #194984, 0 5px 7px rgba(25, 73, 132, 0.2);
     }
-    .heading-brand-mark { display:block; width:clamp(34px,8.4vw,52px); height:clamp(34px,8.4vw,52px); flex:0 0 auto; filter:drop-shadow(0 2px 2px rgba(25,73,132,.16)); }
     /* Original clean App Flow title styling restored. */
     .menu-button {
       position: absolute; top: 4px; left: 16px; width: 27px; height: 27px;
@@ -955,15 +953,7 @@
         <path class="line-bottom" d="M4 18h16"/>
       </svg>
     </button>
-    <h1><span>App</span><svg class="heading-brand-mark" viewBox="0 0 64 64" role="img" aria-label="App Flow" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="brandMarkBlue" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#5CA0F2"/><stop offset="1" stop-color="#1856A5"/></linearGradient></defs>
-      <circle cx="32" cy="32" r="29" fill="#fff" stroke="url(#brandMarkBlue)" stroke-width="4"/>
-      <circle cx="32" cy="32" r="23.5" fill="#EAF3FF"/>
-      <path d="M18.5 42.5 29.2 19.5c1.1-2.4 4.5-2.4 5.6 0l10.7 23" fill="none" stroke="#2369BD" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M23.7 33.8h16.6" fill="none" stroke="#2369BD" stroke-width="4.2" stroke-linecap="round"/>
-      <path d="M38.2 39.7c3.8 0 6.7-1.5 8.4-4.6" fill="none" stroke="#69A8F5" stroke-width="3.4" stroke-linecap="round"/>
-      <circle cx="47.2" cy="31.4" r="3.2" fill="#69A8F5"/>
-    </svg><span>Flow</span></h1>
+    <h1>App Flow</h1>
   </div>
   <div class="separator" aria-hidden="true"></div>
   <button class="project-tile" id="newProjectButton" type="button">
