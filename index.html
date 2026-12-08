@@ -586,6 +586,8 @@
       .android-phone { width:min(300px, calc(100% - 10px)); height:min(600px, calc(100% - 16px)); border-radius:0; }
       .android-phone-screen { border-radius:0; }
     }
+    .builder-performance-blank-screen { display:none; position:fixed; inset:0; z-index:120; background:#fff; }
+    .builder-performance-blank-screen.active { display:block; }
     .blank-builder-bottom-bar {
       position:absolute;
       right:0;
@@ -1144,6 +1146,7 @@
         <button class="builder-customization-action" type="button">انیمیشن ها</button>
       </div>
     </section>
+    <section class="builder-performance-blank-screen" id="builderPerformanceBlankScreen" aria-hidden="true"></section>
     <div class="blank-builder-bottom-bar"><button class="blank-builder-tab-performance" id="builderPerformanceTab" type="button">عملکرد</button><button class="blank-builder-tab-performance" id="builderCustomizationTab" type="button">شخصی سازی</button><button class="blank-builder-tab-performance" id="builderStartPageTab" type="button">صفحه شروع</button></div>
     <section class="builder-live-preview" id="builderLivePreview" aria-hidden="true" aria-label="پیش‌نمایش زنده اپلیکیشن">
       <button class="builder-live-preview-back" id="builderPreviewBack" type="button" aria-label="بازگشت">‹</button>
@@ -2480,12 +2483,19 @@
       builderElementsList.classList.add("is-open");
       builderElementsList.setAttribute("aria-hidden", "false");
     });
-    [document.getElementById("builderPerformanceTab")].forEach(tab => {
-      tab.addEventListener("click", () => {
-        blankBuilderScreen.classList.remove("start-page-mode");
-        setBuilderCustomizationOpen(false);
-      });
+    const builderPerformanceBlankScreen = document.getElementById("builderPerformanceBlankScreen");
+    function closeBuilderPerformanceBlankScreen() {
+      builderPerformanceBlankScreen.classList.remove("active");
+      builderPerformanceBlankScreen.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("builderPerformanceTab").addEventListener("click", () => {
+      blankBuilderScreen.classList.remove("start-page-mode");
+      setBuilderCustomizationOpen(false);
+      builderPerformanceBlankScreen.classList.add("active");
+      builderPerformanceBlankScreen.setAttribute("aria-hidden", "false");
+      history.pushState({ appFlowPerformanceBlank: true }, "");
     });
+    window.addEventListener("popstate", closeBuilderPerformanceBlankScreen);
     const builderCustomizationTab = document.getElementById("builderCustomizationTab");
     const builderCustomizationPanel = document.getElementById("builderCustomizationPanel");
     const builderCustomizationBackdrop = document.getElementById("builderCustomizationBackdrop");
